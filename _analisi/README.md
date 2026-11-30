@@ -139,8 +139,11 @@ massa potència estadística.
 - `eleccions/index.html`: HTML, CSS i JavaScript sense dependències externes. Llegeix
   `eleccions/dades/fluxos_2023_2026.json` (de `03`) i `eleccions/dades/perfils.json`
   (de `04`), que els scripts regeneren quan s'executen amb les carpetes per defecte.
-- Al principi, un titular per a PP, PSOE, Vox, Ara Més Front Ampli i la participació;
+- Estil editorial (fons blanc, Newsreader per al text i Libre Franklin per als gràfics,
+  de Google Fonts; pestanyes de text en lloc de botons). Es manté la barra del blog.
+- Al principi, "Les claus": PP, PSOE, Vox, Ara Més Front Ampli i la participació;
   totes les xifres es calculen dels dos JSON.
+- Targeta per a xarxes: `eleccions/targeta.png` (1200×630), generada amb `05_targeta.R`.
 - Sankey en SVG: selector de partit amb panell de detall, "Amaga els que repeteixen",
   tooltip per flux i taula completa. No es dibuixen els fluxos de menys de 1.000 vots.
 - Tipus de secció: selector de variable, "Vot del 29-N" / "Canvi des de 2023", ressaltat

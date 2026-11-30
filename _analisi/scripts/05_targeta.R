@@ -28,30 +28,26 @@ DEST <- c("PP", "PSOE", "Vox", "Ara Més Front Ampli", "SALF", "Abstenció")
 f <- f[f$origen %in% ORIG & f$desti %in% DEST & f$vots >= 3000, ]
 
 W <- 1200; H <- 630
-agg_png(sortida, width = W, height = H, units = "px", background = "#faf9f6")
+agg_png(sortida, width = W, height = H, units = "px", background = "#ffffff")
 par(mar = c(0, 0, 0, 0))
 plot.new(); plot.window(xlim = c(0, W), ylim = c(H, 0), xaxs = "i", yaxs = "i")
 
-# barra superior, com la del blog
-rect(0, 0, W, 64, col = "#2d2016", border = NA)
-text(56, 33, "Pau Torres · ", adj = c(0, 0.5), col = "white", cex = 1.9, family = "Georgia")
-text(56 + strwidth("Pau Torres · ", cex = 1.9, family = "Georgia"), 33, "Blog",
-     adj = c(0, 0.5), col = "#d97706", cex = 1.9, family = "Georgia", font = 3)
-
-# text
-text(56, 140, "ELECCIONS GENERALS · ILLES BALEARS", adj = c(0, 0.5), col = "#b45309",
-     cex = 1.45, family = "Arial", font = 2)
-text(56, 230, "D'on ve el vot", adj = c(0, 0.5), col = "#2d2016", cex = 5.2, family = "Georgia", font = 2)
-text(56, 315, "del 29-N?", adj = c(0, 0.5), col = "#2d2016", cex = 5.2, family = "Georgia", font = 2)
-sub <- c("Transferències de vot entre 2023 i 2026,", "estimades a partir de 662 seccions censals,",
-         "i com vota cada tipus de barri.")
-for (i in seq_along(sub)) text(56, 400 + (i - 1) * 40, sub[i], adj = c(0, 0.5), col = "#555555",
-                               cex = 1.75, family = "Arial")
-text(56, 572, "pautorres.cat/eleccions", adj = c(0, 0.5), col = "#b45309", cex = 1.6,
-     family = "Arial", font = 2)
+# mateix estil que la pàgina: fons blanc, avantítol vermell, títol serif negre
+rect(56, 52, 1144, 55, col = "#111111", border = NA)
+text(56, 112, "Eleccions generals 2026", adj = c(0, 0.5), col = "#b3261e",
+     cex = 1.6, family = "Arial", font = 2)
+text(56, 200, "D'on ve el vot", adj = c(0, 0.5), col = "#111111", cex = 5.2, family = "Georgia", font = 2)
+text(56, 285, "del 29-N", adj = c(0, 0.5), col = "#111111", cex = 5.2, family = "Georgia", font = 2)
+text(56, 370, "a Balears?", adj = c(0, 0.5), col = "#111111", cex = 5.2, family = "Georgia", font = 2)
+sub <- c("Transferències de vot entre 2023 i 2026,", "estimades a partir de 662 seccions censals.")
+for (i in seq_along(sub)) text(56, 455 + (i - 1) * 38, sub[i], adj = c(0, 0.5), col = "#3a3a3a",
+                               cex = 1.75, family = "Georgia")
+rect(56, 548, 600, 549, col = "#e3e3e3", border = NA)
+text(56, 580, "Pau Torres · pautorres.cat/eleccions", adj = c(0, 0.5), col = "#6b6b6b", cex = 1.5,
+     family = "Arial")
 
 # sankey simplificat
-x0 <- 740; x1 <- 1065; nw <- 14; top <- 110; bot <- 590; gap <- 10
+x0 <- 760; x1 <- 1060; nw <- 10; top <- 125; bot <- 595; gap <- 10
 vo <- tapply(f$vots, factor(f$origen, ORIG), sum); vo <- vo[!is.na(vo)]
 vd <- tapply(f$vots, factor(f$desti, DEST), sum); vd <- vd[!is.na(vd)]
 k <- (bot - top - gap * (max(length(vo), length(vd)) - 1)) / sum(f$vots)
@@ -78,8 +74,8 @@ for (i in seq_len(nrow(f))) {
 }
 for (n in names(NO)) rect(x0, NO[[n]]["y"], x0 + nw, NO[[n]]["y"] + NO[[n]]["h"], col = COLOR[[n]], border = NA)
 for (n in names(ND)) rect(x1, ND[[n]]["y"], x1 + nw, ND[[n]]["y"] + ND[[n]]["h"], col = COLOR[[n]], border = NA)
-text(x0 + nw / 2, 92, "2023", col = "#2d2016", cex = 1.4, family = "Arial", font = 2)
-text(x1 + nw / 2, 92, "29-N", col = "#2d2016", cex = 1.4, family = "Arial", font = 2)
+text(x0 + nw / 2, 106, "2023", col = "#111111", cex = 1.4, family = "Arial", font = 2)
+text(x1 + nw / 2, 106, "29-N", col = "#111111", cex = 1.4, family = "Arial", font = 2)
 etiqueta <- c("Ara Més Front Ampli" = "AMFA")
 for (n in names(NO)) text(x0 - 10, NO[[n]]["y"] + NO[[n]]["h"] / 2, n, adj = c(1, 0.5),
                           col = "#222222", cex = 1.4, family = "Arial", font = 2)
