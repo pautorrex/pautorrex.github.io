@@ -20,7 +20,8 @@
 #   transferencies_unitats.csv        secció -> unitat d'anàlisi
 #   transferencies_<metode>.csv       matriu en vots i en % de l'origen (format llarg)
 #   transferencies_resum.csv          HETe (índex d'error) i nombre d'unitats per mètode
-#   fluxos_2023_2026.json             fluxos de tslphom per al gràfic de la web
+#   transferencies_illes.csv          matriu de tslphom per a Balears i per a cada illa
+#   fluxos_2023_2026.json             el mateix, per al gràfic de la web
 
 suppressPackageStartupMessages({
   library(data.table)
@@ -55,7 +56,7 @@ e2 <- agrupa(e2, "G2026")
 # noms per mostrar (el grup ESQUERRA té nom diferent a cada elecció)
 noms1 <- c(PP = "PP", PSOE = "PSOE", VOX = "Vox", ESQUERRA = "Sumar", ALTRES = "Altres",
            BLANC_NUL = "Blanc i nul", ABSTENCIO = "Abstenció")
-noms2 <- c(PP = "PP", PSOE = "PSOE", VOX = "Vox", ESQUERRA = "Front Amplio", SALF = "SALF",
+noms2 <- c(PP = "PP", PSOE = "PSOE", VOX = "Vox", ESQUERRA = "Ara Més Front Ampli", SALF = "SALF",
            ALTRES = "Altres", BLANC_NUL = "Blanc i nul", ABSTENCIO = "Abstenció")
 
 # --- 2. Unitats comunes ----------------------------------------------------------------
@@ -136,21 +137,55 @@ cat("Fluxos que canvien >= 5 punts entre alguna estimació:\n")
 print(d[pmax(abs(lp - ts), abs(ts - mu)) >= 5][order(-abs(ts - mu))][,
         lapply(.SD, function(v) if (is.numeric(v)) round(v, 1) else v)])
 
-# --- 5. JSON per a la web ---------------------------------------------------------------
+# --- 5. Per illa ------------------------------------------------------------------------
+# tslphom ajusta una matriu a cada unitat (VTM.votes.units, J x K x I). La matriu d'una
+# illa és la suma de les de les seves unitats: és coherent amb el total de Balears i no
+# cal estimar res a part (Formentera sola tindria massa poques seccions).
+illa_de <- function(cm) fcase(
+  cm %in% c("07002", "07015", "07023", "07032", "07037", "07052", "07064", "07902"), "Menorca",
+  cm %in% c("07026", "07046", "07048", "07050", "07054"), "Eivissa",
+  cm == "07024", "Formentera",
+  default = "Mallorca")
+U <- r_ts$VTM.votes.units
+stopifnot(dim(U)[3] == nrow(X))
+illa_u <- illa_de(substr(rownames(X), 1, 5))
+
+ambit <- function(nom, sel) {
+  v <- apply(U[, , sel, drop = FALSE], c(1, 2), sum)
+  ll <- llarg(v, "tslphom")[round(vots) > 0]
+  list(nom = nom, unitats = sum(sel),
+       cens_2023 = as.integer(sum(X[sel, ])), cens_2026 = as.integer(sum(Y[sel, ])),
+       vots_2023 = as.list(colSums(X[sel, , drop = FALSE])),      # resultats reals
+       vots_2026 = as.list(colSums(Y[sel, , drop = FALSE])),
+       fluxos = ll[, .(origen, desti, vots = round(vots), pct_origen = round(pct_origen, 1))])
+}
+ambits <- c(list(ambit("Illes Balears", rep(TRUE, nrow(X)))),
+            lapply(c("Mallorca", "Menorca", "Eivissa", "Formentera"),
+                   function(i) ambit(i, illa_u == i)))
+
+# comprovació: la suma de les unitats reprodueix la matriu global
+tot_u <- apply(U, c(1, 2), sum)
+stopifnot(isTRUE(all.equal(unname(tot_u[rownames(r_ts$VTM.votes), colnames(r_ts$VTM.votes)]),
+                           unname(as.matrix(r_ts$VTM.votes)), tolerance = 1e-6)))
+cat("\nPer illa (unitats, cens 2026):\n")
+for (a in ambits) cat(sprintf("  %-14s %4d unitats  %7d cens\n", a$nom, a$unitats, a$cens_2026))
+fwrite(rbindlist(lapply(ambits, function(a) cbind(ambit = a$nom, a$fluxos))),
+       file.path(dir_sort, "transferencies_illes.csv"))
+
+# --- 6. JSON per a la web ---------------------------------------------------------------
 # Tots els fluxos (la web decideix quins dibuixa); també es copia a /eleccions/dades/.
-f <- res$tslphom[round(vots) > 0]
 js <- list(
   font = "Estimació pròpia amb lphom::tslphom (Pavía i Romero). 2023: SEA; 2026: elDiario.es (provisional).",
-  unitats = nrow(X), HETe = round(r_ts$HETe, 2),
-  cens_2023 = as.integer(sum(X)), cens_2026 = as.integer(sum(Y)),
-  vots_2023 = as.list(colSums(X)), vots_2026 = as.list(colSums(Y)),   # resultats reals
+  HETe = round(r_ts$HETe, 2),
   origen = as.list(unique(res$tslphom$origen)), desti = as.list(unique(res$tslphom$desti)),
-  fluxos = f[, .(origen, desti, vots = round(vots), pct_origen = round(pct_origen, 1))]
+  camps_fluxos = list("origen", "desti", "vots", "pct_origen"),   # cada flux és una llista
+  ambits = ambits
 )
-write_json(js, file.path(dir_sort, "fluxos_2023_2026.json"), auto_unbox = TRUE, pretty = TRUE)
+desa <- function(f) write_json(js, f, auto_unbox = TRUE, dataframe = "values", digits = NA)
+desa(file.path(dir_sort, "fluxos_2023_2026.json"))
 dir_web <- file.path(script_dir, "..", "..", "eleccions", "dades")
 if (length(args) < 2) {   # només quan s'executa amb les carpetes per defecte del repositori
   dir.create(dir_web, recursive = TRUE, showWarnings = FALSE)
-  write_json(js, file.path(dir_web, "fluxos_2023_2026.json"), auto_unbox = TRUE, pretty = TRUE)
+  desa(file.path(dir_web, "fluxos_2023_2026.json"))
 }
 cat("\nFet:", normalizePath(dir_sort), "\n")

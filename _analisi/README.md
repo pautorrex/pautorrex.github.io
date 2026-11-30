@@ -1,7 +1,7 @@
 # Eleccions a les Illes Balears: anàlisi
 
 Anàlisi de transferències de vot i geografia electoral de les generals a Balears
-(2023 → 29-N 2026), inspirada en <https://paugrau.cat/eleccions/>.
+(2023 → 29-N 2026), per a tot Balears i per illes.
 
 Aquesta carpeta comença per `_`, així que GitHub Pages (Jekyll) **no la publica**.
 La pàgina web anirà a `/eleccions/`.
@@ -78,7 +78,7 @@ fan servir tal qual i les que han canviat s'agreguen al grup mínim que les cont
 - **Contrast:** `lphom` (una sola matriu, HETe = 8,69) i `tslphom` amb els 67 municipis.
 - Ràtio grans (% de l'origen, tslphom per seccions):
 
-| De 2023 → a 2026 | PP | PSOE | Vox | F. Amplio | Abstenció |
+| De 2023 → a 2026 | PP | PSOE | Vox | Ara Més Front Ampli | Abstenció |
 |---|---|---|---|---|---|
 | PP | **94,9** | 0,4 | 2,7 | 0,2 | 0,5 |
 | PSOE | 7,7 | **74,6** | 7,8 | 0,2 | 0,4 |
@@ -95,17 +95,36 @@ i **Nous al cens** són poc fiables (pocs vots, molt sensibles a les unitats): n
 d'interpretar. Són estimacions ecològiques, no fluxos observats, i no tenen intervals
 de confiança. Es poden calcular amb `lphom::confidence_intervals_pjk` (bootstrap).
 
+### Per illes
+
+La matriu de cada illa és la suma de les matrius per unitat de `tslphom`
+(`VTM.votes.units`). Quadra amb els resultats reals de cada illa i amb el total de
+Balears, però totes parteixen de la matriu global: **les diferències entre illes
+queden esmorteïdes** (p. ex. Altres → PSOE surt 44,7% a totes). Estimar cada illa per
+separat es va provar i és massa inestable fora de Mallorca: a Eivissa (74 unitats)
+sortia Sumar → Vox 24%, i a Menorca (55) Vox → PP 12%. Formentera (6 unitats) no es
+pot estimar sola. Mallorca per separat surt pràcticament igual que agregada.
+
+| Illa | Unitats | Cens 2026 |
+|---|---|---|
+| Mallorca | 527 | 644.847 |
+| Menorca | 55 | 75.785 |
+| Eivissa | 74 | 100.554 |
+| Formentera | 6 | 7.372 |
+
 ## Pàgina web (`/eleccions/`)
 
 - `eleccions/index.html`: HTML, CSS i JavaScript sense dependències externes. Llegeix
   `eleccions/dades/fluxos_2023_2026.json`, que `03_transferencies.R` regenera quan
   s'executa amb les carpetes per defecte.
-- Sankey dibuixat en SVG; no s'hi dibuixen els fluxos de menys de 1.000 vots (són a la
-  taula). Té un selector de partit amb panell de detall, l'opció "Amaga els que
-  repeteixen", un tooltip per flux i la taula completa. Els textos del principi es
-  calculen a partir del JSON.
+- JSON: `ambits` (Illes Balears, Mallorca, Menorca, Eivissa, Formentera), cadascun amb
+  cens, resultats reals i fluxos; cada flux és `[origen, desti, vots, pct_origen]`.
+- Sankey dibuixat en SVG. Selector d'illa i de partit (amb panell de detall), opció
+  "Amaga els que repeteixen", tooltip per flux i taula completa. No es dibuixen els
+  fluxos de menys d'un ~0,12% del cens (1.000 vots a Balears, 9 a Formentera); són a
+  la taula. Els textos del principi són sempre de tot Balears i es calculen del JSON.
 - Colors (validats per a daltonisme amb `--pairs all`): PP `#1A5FA8`, PSOE `#B8192F`,
-  Vox `#7DBE3C`, Sumar / Front Amplio `#D873B8`, SALF `#A87A0C`; la resta, grisos.
+  Vox `#7DBE3C`, Sumar / Ara Més Front Ampli `#D873B8`, SALF `#A87A0C`; la resta, grisos.
   Vox i Sumar no arriben a 3:1 de contrast amb el fons: per això totes les barres
   porten etiqueta i hi ha la taula.
 - Per provar-la en local cal un servidor (el `fetch` no funciona amb `file://`), per
@@ -113,7 +132,7 @@ de confiança. Es poden calcular amb `lphom::confidence_intervals_pjk` (bootstra
 
 ## Següents passos
 
-1. Verificar `partits_balears.csv` (sobretot on va Més a cada elecció).
+1. Verificar `partits_balears.csv` (on va Més a 2016 i 2023; el 2026 és Ara Més Front Ampli).
 2. Intervals de confiança de la matriu (`confidence_intervals_pjk`).
 3. Variables socioeconòmiques per secció (INE: atles de renda, cens 2021; IBESTAT; turisme).
 4. Quintils per tipus de secció i model `xgboost` + SHAP.
