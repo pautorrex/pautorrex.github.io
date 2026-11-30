@@ -44,10 +44,11 @@
   nav.top .back{color:rgba(255,255,255,.8);font-family:var(--sans);font-size:.85rem;text-decoration:none;white-space:nowrap;}
   nav.top .back:hover{color:#fff;}
 
-  .cap{max-width:680px;margin:0 auto;padding:0 1.25rem;}
-  .ample{max-width:960px;margin:0 auto;padding:0 1.25rem;}
+  /* una sola columna per al text i els gràfics (amb 1,25rem de marge lateral) */
+  .cap,.ample{max-width:calc(740px + 2.5rem);margin-left:auto;margin-right:auto;padding-left:1.25rem;padding-right:1.25rem;}
 
-  header.article{padding:3.2rem 0 1.6rem;}
+  header.article{padding-top:3.2rem;padding-bottom:1.6rem;}
+  .nw{white-space:nowrap;}
   .kicker{font-family:var(--sans);font-size:.85rem;font-weight:700;color:#b3261e;margin-bottom:.9rem;}
   h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.2rem,5.6vw,3.25rem);line-height:1.06;letter-spacing:-.012em;margin-bottom:1rem;}
   .deck{font-size:1.32rem;line-height:1.42;color:var(--ink2);margin-bottom:1.4rem;}
@@ -56,17 +57,17 @@
 
   .claus-titol{font-family:var(--sans);font-size:.95rem;font-weight:700;margin:2rem 0 .4rem;}
   ul.claus{list-style:none;}
-  ul.claus li{font-size:1.12rem;line-height:1.55;padding:.85rem 0;border-bottom:1px solid var(--rule);}
+  ul.claus li{font-size:1.16rem;line-height:1.55;padding:.85rem 0;border-bottom:1px solid var(--rule);}
   ul.claus li:last-child{border-bottom:0;}
   ul.claus .qui{font-family:var(--sans);font-weight:700;font-size:.98rem;}
   ul.claus .qui::before{content:'';display:inline-block;width:.62em;height:.62em;background:var(--c);margin-right:.4em;vertical-align:.02em;}
 
-  article p.text{font-size:1.16rem;line-height:1.62;color:var(--ink2);margin-bottom:1.1rem;}
+  article p.text{font-size:1.22rem;line-height:1.62;color:var(--ink2);margin-bottom:1.1rem;}
   h2{font-family:var(--serif);font-weight:600;font-size:1.9rem;line-height:1.15;margin:3.4rem 0 1rem;}
 
   figure{margin:2rem auto 0;}
   .fig-titol{font-family:var(--sans);font-size:1.05rem;font-weight:700;margin-bottom:.3rem;}
-  .fig-sub{font-family:var(--sans);font-size:.88rem;color:var(--muted);line-height:1.5;margin-bottom:1rem;max-width:680px;}
+  .fig-sub{font-family:var(--sans);font-size:.88rem;color:var(--muted);line-height:1.5;margin-bottom:1rem;}
   .fig-font{font-family:var(--sans);font-size:.76rem;color:var(--muted);line-height:1.5;margin-top:.7rem;padding-top:.55rem;border-top:1px solid var(--rule);}
 
   .controls{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem 1.05rem;margin-bottom:.55rem;font-family:var(--sans);}
@@ -109,7 +110,7 @@
   td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;}
   tr.petit td{color:var(--muted);}
 
-  p.nota{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--muted);margin-top:1.1rem;max-width:680px;}
+  p.nota{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--muted);margin-top:1.1rem;}
 
   .metodologia{margin-top:3.4rem;padding-top:1.4rem;border-top:2px solid var(--ink);}
   .metodologia h2{font-size:1.35rem;margin:0 0 .9rem;}
@@ -144,7 +145,7 @@
 <article>
   <header class="article cap">
     <p class="kicker">Eleccions generals 2026</p>
-    <h1>D'on ve el vot del 29-N a Balears?</h1>
+    <h1>D'on ve el vot del <span class="nw">29-N</span> a Balears?</h1>
     <p class="deck">Vox creix amb antics abstencionistes i votants socialistes, el PP reté gairebé tot el seu electorat i el PSOE compensa les fugues amb gent que el 2023 no va votar. Una estimació a partir dels resultats de <span data-unitats>662</span> seccions censals.</p>
     <p class="byline"><b>Pau Torres</b> · 30 de novembre de 2026</p>
 
@@ -164,7 +165,7 @@
   </section>
 
   <figure class="ample" aria-labelledby="titol-sankey">
-    <p class="fig-titol" id="titol-sankey">Com es mouen els vots entre 2023 i el 29-N</p>
+    <p class="fig-titol" id="titol-sankey">Com es mouen els vots entre 2023 i el <span class="nw">29-N</span></p>
     <p class="fig-sub">Vots estimats de cada opció de juliol de 2023 (a l'esquerra) cap a la del 29-N (a la dreta). Tria un partit o toca un flux per veure'n el detall.</p>
     <div class="controls" id="controls" role="group" aria-label="Tria un partit"><span class="lbl">Partit</span></div>
     <div class="grafic sankey" id="sankey"><div class="tip" id="tip" role="status"></div></div>
