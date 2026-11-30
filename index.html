@@ -47,10 +47,10 @@
 
   .hero-bg{position:relative;overflow:hidden;isolation:isolate;border-bottom:1px solid var(--border);}
   /* el fons s'amplia un 6% per banda per amagar la vora negra de l'escaneig */
-  .hero-bg::before{content:'';position:absolute;inset:-6%;z-index:-1;background:linear-gradient(90deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.88) 45%,rgba(255,255,255,.55) 100%),url('map.jpg') center/cover no-repeat;}
+  .hero-bg::before{content:'';position:absolute;inset:-6%;z-index:-1;background:linear-gradient(90deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.8) 45%,rgba(255,255,255,.42) 100%),url('map.jpg') center/cover no-repeat;}
   .hero-credit{position:absolute;right:14px;bottom:10px;font-family:'Arial',sans-serif;font-size:.68rem;color:var(--muted);background:rgba(255,255,255,.75);padding:2px 6px;border-radius:4px;}
   @media(max-width:700px){
-    .hero-bg::before{background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,.9)),url('map.jpg') center/cover no-repeat;}
+    .hero-bg::before{background:linear-gradient(rgba(255,255,255,.84),rgba(255,255,255,.84)),url('map.jpg') center/cover no-repeat;}
     .hero-credit{position:static;display:block;margin:0 1rem .75rem;text-align:right;background:none;padding:0;font-size:.62rem;}
   }
   #hero{min-height:80vh;display:flex;flex-direction:column;justify-content:center;max-width:860px;margin:0 auto;padding:4rem 2rem;}

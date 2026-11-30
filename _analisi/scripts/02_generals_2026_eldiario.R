@@ -1,5 +1,6 @@
 # 02_generals_2026_eldiario.R
-# Resultats PROVISIONALS de les generals del 29-N 2026 a les Illes Balears, per municipi.
+# Resultats PROVISIONALS de les generals del 29-N 2026 a les Illes Balears,
+# per secció censal i per municipi.
 #
 # Font: API de resultats d'elDiario.es (la mateixa que fa servir el seu mapa
 #       municipi a municipi). Escrutini provisional de la nit electoral, no l'oficial.
@@ -8,13 +9,20 @@
 #   https://elecciones-api.eldiario.es/data/<AAMM>/congreso_municipios_0499.json?compressed=1
 #   https://elecciones-api.eldiario.es/data/<AAMM>/congreso_partidos.json?compressed=1
 #   (0499 = comunitat 04, Illes Balears; AAMM = 2611 per al 29-N, 2307 per a juliol 2023)
+#   https://datos.eldiario.es/elecciones/generales/2611/noche/datos/censales/datos-censales-generales-2611.csv
+#   (per secció censal, tot l'Estat; és el que alimenta el seu mapa de seccions)
 #
 # Ús:  Rscript 02_generals_2026_eldiario.R [carpeta_brutes] [carpeta_netes]
 #
 # Sortides (a carpeta_netes):
-#   generals_2026_municipis.csv  format llarg, mateixes columnes que generals_seccions.csv
-#                                (sense cod_seccio): una fila per municipi x candidatura
+#   generals_2026_seccions.csv   format llarg, mateixes columnes que generals_seccions.csv
+#                                (municipi buit): una fila per secció x candidatura
+#   generals_2026_municipis.csv  el mateix, per municipi (sense cod_seccio)
 #   validacio_2023_eldiario_sea.csv  2023 segons elDiario vs. SEA agregat a municipi
+#
+# Comprovacions: la suma de seccions ha de coincidir amb el total municipal, i el
+# CSV de seccions de 2023 coincideix secció per secció amb l'SEA (votants).
+# El 2026 hi ha 686 seccions (17 de noves i 1 que desapareix respecte a 2023).
 #
 # Les codificacions de partit d'elDiario canvien a cada elecció: per això es desa la sigla.
 
@@ -68,6 +76,46 @@ g26 <- llegeix("2611", "G2026", "2026-11-29", refresca = TRUE)
 setcolorder(g26, c("eleccio", "data", "cod_mun", "cens", "sigles", "vots", "escrutat_pct"))
 setorder(g26, cod_mun, -vots)
 fwrite(g26, file.path(dir_netes, "generals_2026_municipis.csv"))
+
+# --- Per secció censal -----------------------------------------------------------------
+llegeix_seccions <- function(aamm, eleccio, data, refresca = FALSE) {
+  desti <- file.path(dir_brutes, sprintf("censales_%s.csv", aamm))
+  if (refresca || !file.exists(desti))
+    download.file(sprintf(
+      "https://datos.eldiario.es/elecciones/generales/2611/noche/datos/censales/datos-censales-generales-%s.csv",
+      aamm), desti, mode = "wb", quiet = TRUE)
+  p <- fromJSON(file.path(dir_brutes, sprintf("partits_%s.json", aamm)))
+  x <- fread(desti, sep = ";", colClasses = "character")[substr(cusec, 1, 2) == "07"]
+  num <- setdiff(names(x), "cusec")
+  x[, (num) := lapply(.SD, function(v) { v <- as.integer(v); v[is.na(v)] <- 0L; v }), .SDcols = num]
+  pc <- setdiff(num, c("censo", "votantes", "blanco", "nulos"))
+  ll <- melt(x[, c("cusec", pc), with = FALSE], id.vars = "cusec",
+             variable.name = "codi", value.name = "vots", variable.factor = FALSE)
+  pres <- ll[, .(t = sum(vots)), by = codi][t > 0, codi]
+  ll <- ll[codi %in% pres]
+  ll[, sigles := vapply(codi, function(c) if (is.null(p[[c]])) c else p[[c]]$sigla, "")]
+  cand <- ll[, .(cand = sum(vots)), by = cusec]
+  x <- merge(x, cand, by = "cusec")
+  stopifnot(all(x$votantes == x$cand + x$blanco + x$nulos))
+  ext <- rbind(x[, .(cusec, sigles = "BLANC", vots = blanco)],
+               x[, .(cusec, sigles = "NUL", vots = nulos)],
+               x[, .(cusec, sigles = "ABSTENCIO", vots = censo - votantes)])
+  r <- merge(x[, .(cusec, cens = censo)], rbind(ll[, .(cusec, sigles, vots)], ext), by = "cusec")
+  r[, .(eleccio = eleccio, data = data, cod_seccio = cusec, cod_mun = substr(cusec, 1, 5),
+        municipi = NA_character_, cens, sigles, vots)]
+}
+
+s26 <- llegeix_seccions("2611", "G2026", "2026-11-29", refresca = TRUE)
+setorder(s26, cod_seccio, -vots)
+# han de coincidir amb el fitxer municipal
+cmp <- merge(s26[, .(s = sum(vots)), by = .(cod_mun, sigles)],
+             g26[, .(m = sum(vots)), by = .(cod_mun, sigles)], by = c("cod_mun", "sigles"), all = TRUE)
+if (cmp[is.na(s) | is.na(m) | s != m, .N] > 0) {
+  warning("Seccions i municipis no quadren a ", cmp[is.na(s) | is.na(m) | s != m, .N], " files")
+  print(cmp[is.na(s) | is.na(m) | s != m])
+}
+fwrite(s26, file.path(dir_netes, "generals_2026_seccions.csv"))
+cat(sprintf("Seccions 2026: %d\n", uniqueN(s26$cod_seccio)))
 
 cat("29-N 2026, Illes Balears (provisional)\n")
 cat(sprintf("  municipis: %d   escrutat mínim: %.2f%%\n", uniqueN(g26$cod_mun), min(g26$escrutat_pct)))

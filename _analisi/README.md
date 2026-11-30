@@ -22,7 +22,7 @@ Els fitxers descarregats van a `dades/brutes/` (ignorat per git) i els nets a `d
 | Dades | Font | Nivell | Llicència / nota |
 |---|---|---|---|
 | Generals 2016, abr. 2019, nov. 2019, 2023 | Spanish Electoral Archive (Pavía, Aybar i Pérez), [doi:10.7910/DVN/0GPRYW](https://doi.org/10.7910/DVN/0GPRYW) | secció censal | CC-BY 4.0. Oficial (Interior) |
-| Generals 29-N 2026 | API d'elDiario.es (`elecciones-api.eldiario.es/data/2611/…`) | municipi | **Provisional** (escrutini de la nit, 100%) |
+| Generals 29-N 2026 | elDiario.es: CSV de seccions (`datos.eldiario.es/…/datos-censales-generales-2611.csv`) i API municipal (`elecciones-api.eldiario.es/data/2611/…`) | secció censal i municipi | **Provisional** (escrutini de la nit, 100%) |
 
 La web d'Infoelectoral (Interior) té un control antibots (Cloudflare) i no es pot
 descarregar amb script. Quan publiquin els resultats **oficials per mesa** del 29-N,
@@ -33,7 +33,8 @@ cal baixar-los a mà des del navegador i afegir un script que els llegeixi.
 - `generals_seccions.csv`: `eleccio, data, cod_seccio, cod_mun, municipi, cens, sigles, vots`.
   Una fila per secció × elecció × candidatura. Inclou `BLANC`, `NUL` i `ABSTENCIO`.
 - `generals_resum.csv`: totals per elecció.
-- `generals_2026_municipis.csv`: el mateix format, per municipi i sense `cod_seccio`.
+- `generals_2026_seccions.csv`: el mateix format per al 29-N, per secció (686 seccions; `municipi` buit).
+- `generals_2026_municipis.csv`: el mateix, per municipi i sense `cod_seccio`.
 - `validacio_2023_eldiario_sea.csv`: comparació de les dues fonts per a 2023.
 - `../dades/partits_balears.csv`: equivalències de sigles → grup. **Esborrany**: cal
   verificar quines coalicions inclouen Més a cada elecció.
@@ -48,6 +49,9 @@ cal baixar-los a mà des del navegador i afegir un script que els llegeixi.
   (Més, El Pi). Els scripts comproven que la suma de partits = vots a candidatures.
 - **Validació d'elDiario**: per a 2023 coincideix vot per vot amb l'SEA en tots els
   partits i municipis. Només hi ha 13 persones de diferència de cens en 3 municipis.
+  El seu CSV de seccions de 2023 també coincideix amb l'SEA secció per secció
+  (mateixes 670 seccions, mateixos votants; cens lleugerament diferent a 16).
+  El 2026, la suma de seccions coincideix exactament amb el fitxer municipal.
 
 | | Seccions | Municipis | Cens | Participació |
 |---|---|---|---|---|
@@ -55,13 +59,14 @@ cal baixar-los a mà des del navegador i afegir un script que els llegeixi.
 | abr. 2019 | 662 | 67 | 774.103 | 67,6% |
 | nov. 2019 | 662 | 67 | 778.849 | 58,7% |
 | 2023 | 670 | 67 | 795.902 | 63,6% |
-| 29-N 2026 (prov.) | n/d | 67 | 828.558 | 72,7% |
+| 29-N 2026 (prov.) | 686 | 67 | 828.558 | 72,7% |
 
-## Limitació important
+## Seccions que canvien entre 2023 i 2026
 
-El 2026 només el tenim per **municipi** (67 unitats, i Palma sola és un terç del cens).
-Una matriu de transferències 2023 → 2026 amb `lphom` sobre 67 municipis serà orientativa.
-Amb els resultats oficials per secció (~670 unitats) serà molt més sòlida.
+El 2026 hi ha 17 seccions noves i 1 que ja no hi és (sobretot divisions de seccions grans).
+Per a la matriu de transferències calen unitats comunes: les seccions idèntiques es
+fan servir tal qual i les que han canviat s'agreguen al grup mínim que les contingui
+(p. ex. municipi + districte).
 
 ## Següents passos
 
