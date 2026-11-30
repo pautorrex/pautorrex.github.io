@@ -137,11 +137,20 @@ print(d[pmax(abs(lp - ts), abs(ts - mu)) >= 5][order(-abs(ts - mu))][,
         lapply(.SD, function(v) if (is.numeric(v)) round(v, 1) else v)])
 
 # --- 5. JSON per a la web ---------------------------------------------------------------
-f <- res$tslphom[vots >= 500]
-write_json(list(
+# Tots els fluxos (la web decideix quins dibuixa); també es copia a /eleccions/dades/.
+f <- res$tslphom[round(vots) > 0]
+js <- list(
   font = "Estimació pròpia amb lphom::tslphom (Pavía i Romero). 2023: SEA; 2026: elDiario.es (provisional).",
   unitats = nrow(X), HETe = round(r_ts$HETe, 2),
+  cens_2023 = as.integer(sum(X)), cens_2026 = as.integer(sum(Y)),
+  vots_2023 = as.list(colSums(X)), vots_2026 = as.list(colSums(Y)),   # resultats reals
   origen = as.list(unique(res$tslphom$origen)), desti = as.list(unique(res$tslphom$desti)),
   fluxos = f[, .(origen, desti, vots = round(vots), pct_origen = round(pct_origen, 1))]
-), file.path(dir_sort, "fluxos_2023_2026.json"), auto_unbox = TRUE, pretty = TRUE)
+)
+write_json(js, file.path(dir_sort, "fluxos_2023_2026.json"), auto_unbox = TRUE, pretty = TRUE)
+dir_web <- file.path(script_dir, "..", "..", "eleccions", "dades")
+if (length(args) < 2) {   # només quan s'executa amb les carpetes per defecte del repositori
+  dir.create(dir_web, recursive = TRUE, showWarnings = FALSE)
+  write_json(js, file.path(dir_web, "fluxos_2023_2026.json"), auto_unbox = TRUE, pretty = TRUE)
+}
 cat("\nFet:", normalizePath(dir_sort), "\n")

@@ -95,10 +95,26 @@ i **Nous al cens** són poc fiables (pocs vots, molt sensibles a les unitats): n
 d'interpretar. Són estimacions ecològiques, no fluxos observats, i no tenen intervals
 de confiança. Es poden calcular amb `lphom::confidence_intervals_pjk` (bootstrap).
 
+## Pàgina web (`/eleccions/`)
+
+- `eleccions/index.html`: HTML, CSS i JavaScript sense dependències externes. Llegeix
+  `eleccions/dades/fluxos_2023_2026.json`, que `03_transferencies.R` regenera quan
+  s'executa amb les carpetes per defecte.
+- Sankey dibuixat en SVG; no s'hi dibuixen els fluxos de menys de 1.000 vots (són a la
+  taula). Té un selector de partit amb panell de detall, l'opció "Amaga els que
+  repeteixen", un tooltip per flux i la taula completa. Els textos del principi es
+  calculen a partir del JSON.
+- Colors (validats per a daltonisme amb `--pairs all`): PP `#1A5FA8`, PSOE `#B8192F`,
+  Vox `#7DBE3C`, Sumar / Front Amplio `#D873B8`, SALF `#A87A0C`; la resta, grisos.
+  Vox i Sumar no arriben a 3:1 de contrast amb el fons: per això totes les barres
+  porten etiqueta i hi ha la taula.
+- Per provar-la en local cal un servidor (el `fetch` no funciona amb `file://`), per
+  exemple `python -m http.server` des de l'arrel del repositori.
+
 ## Següents passos
 
 1. Verificar `partits_balears.csv` (sobretot on va Més a cada elecció).
 2. Intervals de confiança de la matriu (`confidence_intervals_pjk`).
 3. Variables socioeconòmiques per secció (INE: atles de renda, cens 2021; IBESTAT; turisme).
 4. Quintils per tipus de secció i model `xgboost` + SHAP.
-5. Pàgina a `/eleccions/` amb el sankey a partir de `fluxos_2023_2026.json`.
+5. Enllaçar `/eleccions/` des de la pàgina principal.
