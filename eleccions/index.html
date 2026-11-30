@@ -36,6 +36,7 @@
   /* titulars per partit */
   .titulars{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:2rem 0 1.5rem;}
   .titular{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--c,#999);border-radius:8px;padding:.95rem 1.1rem;}
+  .titular:last-child:nth-child(odd){grid-column:1 / -1;}
   .titular .qui{font-family:'Arial',sans-serif;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem;}
   .titular h3{font-size:1.08rem;line-height:1.35;color:var(--navy);margin-bottom:.35rem;}
   .titular p{font-family:'Arial',sans-serif;font-size:.84rem;line-height:1.55;color:#555;}
@@ -138,11 +139,6 @@
       <p class="qui">Ara Més Front Ampli</p>
       <h3>Ara Més Front Ampli queda <span data-pc="Ara Més Front Ampli">…</span> punts per sota de Sumar</h3>
       <p>Es queda en el <b data-pv="Ara Més Front Ampli">…</b>. Conserva el <b data-p="Sumar|Ara Més Front Ampli">…</b> del vot de Sumar, i un <b data-p="Sumar|PSOE">…</b> se'n va al PSOE.</p>
-    </article>
-    <article class="titular" style="--c:#A87A0C">
-      <p class="qui">SALF</p>
-      <h3>SALF debuta amb el <span data-pv="SALF">…</span></h3>
-      <p>Treu el <b data-q="atur|vot|SALF|5">…</b> a les seccions amb més prestacions d'atur i el <b data-q="atur|vot|SALF|1">…</b> a les que en tenen menys.</p>
     </article>
     <article class="titular" style="--c:#5E6672">
       <p class="qui">Participació</p>

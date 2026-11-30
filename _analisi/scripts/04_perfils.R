@@ -54,10 +54,6 @@ VARS <- list(
        unitat = "€", desc = "Renda neta mitjana per persona, 2024", transf = identity),
   list(id = "estrangers", col = "Porcentaje de población española", nom = "Població estrangera",
        unitat = "%", desc = "% de població de nacionalitat estrangera, 2024", transf = function(v) 100 - v),
-  list(id = "edat", col = "Edad media de la población", nom = "Edat mitjana",
-       unitat = "anys", desc = "Edat mitjana de la població, 2024", transf = identity),
-  list(id = "unipersonals", col = "Porcentaje de hogares unipersonales", nom = "Llars d'una persona",
-       unitat = "%", desc = "% de llars amb una sola persona, 2024", transf = identity),
   list(id = "atur", col = "Fuente de ingreso: prestaciones por desempleo", nom = "Prestacions d'atur",
        unitat = "%", desc = "% dels ingressos que són prestacions d'atur, 2024 (indicador de feina de temporada)",
        transf = identity)

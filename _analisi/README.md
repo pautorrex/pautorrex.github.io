@@ -114,9 +114,9 @@ massa potència estadística.
 
 ## Tipus de secció (`04_perfils.R`)
 
-- Variables (ADRH 2024): renda neta per persona, % de població estrangera (100 − % espanyola),
-  edat mitjana, % de llars unipersonals i % dels ingressos que són prestacions d'atur
-  (indicador de feina de temporada).
+- Variables (ADRH 2024): renda neta per persona, % de població estrangera (100 − % espanyola)
+  i % dels ingressos que són prestacions d'atur (indicador de feina de temporada). L'edat
+  mitjana i les llars unipersonals es van provar i es van treure.
 - Les 675 seccions de l'ADRH 2024 encaixen totes amb les 662 unitats electorals; si una
   unitat agrupa seccions, mitjana ponderada per població. 1 unitat sense renda i 1 sense
   prestacions (secret estadístic): queden fora d'aquella variable.
@@ -130,8 +130,6 @@ massa potència estadística.
 | Renda | +12,5 | −7,4 | −4,8 | +1,1 | −1,3 | +8,6 |
 | Prestacions d'atur | −9,9 | +8,7 | +2,3 | −2,5 | +1,4 | −11,6 |
 | Població estrangera | +0,8 | +3,0 | −1,2 | −2,4 | +0,1 | −9,9 |
-| Edat mitjana | +4,3 | −0,9 | −4,9 | +2,3 | −1,0 | +4,3 |
-| Llars d'una persona | +1,8 | +0,7 | −3,9 | +2,1 | −0,5 | −5,7 |
 
 - És descriptiu i a nivell de secció: no permet dir com voten les persones (fal·làcia
   ecològica), i moltes variables estan correlacionades entre si.
@@ -141,8 +139,8 @@ massa potència estadística.
 - `eleccions/index.html`: HTML, CSS i JavaScript sense dependències externes. Llegeix
   `eleccions/dades/fluxos_2023_2026.json` (de `03`) i `eleccions/dades/perfils.json`
   (de `04`), que els scripts regeneren quan s'executen amb les carpetes per defecte.
-- Al principi, un titular per partit i per a la participació; totes les xifres es
-  calculen dels dos JSON.
+- Al principi, un titular per a PP, PSOE, Vox, Ara Més Front Ampli i la participació;
+  totes les xifres es calculen dels dos JSON.
 - Sankey en SVG: selector de partit amb panell de detall, "Amaga els que repeteixen",
   tooltip per flux i taula completa. No es dibuixen els fluxos de menys de 1.000 vots.
 - Tipus de secció: selector de variable, "Vot del 29-N" / "Canvi des de 2023", ressaltat
