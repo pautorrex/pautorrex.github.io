@@ -8,14 +8,16 @@ La pàgina web anirà a `/eleccions/`.
 
 ## Com regenerar les dades
 
-Cal R (>= 4.2) amb `data.table`, `readxl` i `jsonlite`. Des de l'arrel del repositori:
+Cal R (>= 4.2) amb `data.table`, `readxl`, `jsonlite` i `lphom`. Des de l'arrel del repositori:
 
 ```
 Rscript _analisi/scripts/01_generals_seccions.R
 Rscript _analisi/scripts/02_generals_2026_eldiario.R
+Rscript _analisi/scripts/03_transferencies.R
 ```
 
-Els fitxers descarregats van a `dades/brutes/` (ignorat per git) i els nets a `dades/netes/`.
+Els fitxers descarregats van a `dades/brutes/` (ignorat per git), els nets a `dades/netes/`
+i els resultats de l'anàlisi a `dades/resultats/`.
 
 ## Fonts
 
@@ -68,10 +70,35 @@ Per a la matriu de transferències calen unitats comunes: les seccions idèntiqu
 fan servir tal qual i les que han canviat s'agreguen al grup mínim que les contingui
 (p. ex. municipi + districte).
 
+## Transferències 2023 → 2026 (`03_transferencies.R`)
+
+- **Unitats:** 662 (670 seccions de 2023 / 686 de 2026). Les 48 seccions noves,
+  desaparegudes o amb el cens >15% amunt o avall s'ajunten dins del seu districte.
+- **Mètode principal:** `lphom::tslphom` amb `new_and_exit_voters = "raw"`. HETe = 4,97.
+- **Contrast:** `lphom` (una sola matriu, HETe = 8,69) i `tslphom` amb els 67 municipis.
+- Ràtio grans (% de l'origen, tslphom per seccions):
+
+| De 2023 → a 2026 | PP | PSOE | Vox | F. Amplio | Abstenció |
+|---|---|---|---|---|---|
+| PP | **94,9** | 0,4 | 2,7 | 0,2 | 0,5 |
+| PSOE | 7,7 | **74,6** | 7,8 | 0,2 | 0,4 |
+| Vox | 3,9 | 0,1 | **94,3** | 0,0 | 0,0 |
+| Sumar | 1,2 | 11,8 | 0,8 | **82,7** | 0,7 |
+| Abstenció | 2,9 | 11,1 | 7,4 | 1,1 | **73,6** |
+
+(PSOE → blanc i nul 5,7% i PSOE → SALF 2,2% no surten a la taula.)
+
+**Robustesa.** `lphom` i `tslphom` difereixen com a molt 4,2 punts. Per municipis
+(67 unitats) canvien bastant les files petites i alguns fluxos mitjans: Sumar → PSOE
+passa d'11,8% a 2,2% i PP → Vox de 2,7% a 10,2%. Les files **Altres**, **Blanc i nul**
+i **Nous al cens** són poc fiables (pocs vots, molt sensibles a les unitats): no s'han
+d'interpretar. Són estimacions ecològiques, no fluxos observats, i no tenen intervals
+de confiança. Es poden calcular amb `lphom::confidence_intervals_pjk` (bootstrap).
+
 ## Següents passos
 
-1. Verificar `partits_balears.csv`.
-2. Primera matriu 2023 → 2026 per municipi amb `lphom` / `tslphom`.
+1. Verificar `partits_balears.csv` (sobretot on va Més a cada elecció).
+2. Intervals de confiança de la matriu (`confidence_intervals_pjk`).
 3. Variables socioeconòmiques per secció (INE: atles de renda, cens 2021; IBESTAT; turisme).
 4. Quintils per tipus de secció i model `xgboost` + SHAP.
-5. Pàgina a `/eleccions/`.
+5. Pàgina a `/eleccions/` amb el sankey a partir de `fluxos_2023_2026.json`.

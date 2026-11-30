@@ -91,6 +91,8 @@ cat(sprintf("Cens 2023: %d | cens 2026: %d (%+.1f%%)\n", as.integer(sum(X)),
 llarg <- function(vtm_vots, metode) {
   v <- as.data.table(as.table(as.matrix(vtm_vots)))
   setnames(v, c("origen", "desti", "vots"))
+  v[, origen := sub("^NET_ENTRIES$", "Nous al cens", origen)]
+  v[, desti  := sub("^NET_EXITS$", "Surten del cens", desti)]
   v[, pct_origen := 100 * vots / sum(vots), by = origen]
   v[, metode := metode]
   v[]
@@ -139,7 +141,7 @@ f <- res$tslphom[vots >= 500]
 write_json(list(
   font = "Estimació pròpia amb lphom::tslphom (Pavía i Romero). 2023: SEA; 2026: elDiario.es (provisional).",
   unitats = nrow(X), HETe = round(r_ts$HETe, 2),
-  origen = as.list(rownames(r_ts$VTM.votes)), desti = as.list(colnames(r_ts$VTM.votes)),
+  origen = as.list(unique(res$tslphom$origen)), desti = as.list(unique(res$tslphom$desti)),
   fluxos = f[, .(origen, desti, vots = round(vots), pct_origen = round(pct_origen, 1))]
 ), file.path(dir_sort, "fluxos_2023_2026.json"), auto_unbox = TRUE, pretty = TRUE)
 cat("\nFet:", normalizePath(dir_sort), "\n")
