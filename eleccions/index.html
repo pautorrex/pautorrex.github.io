@@ -6,25 +6,27 @@
 <title>D'on ve el vot del 29-N a Balears? · Pau Torres</title>
 <meta name="description" content="Transferències de vot estimades a les Illes Balears entre les eleccions generals de juliol de 2023 i les del 29 de novembre de 2026."/>
 <style>
+  /* Mateixos colors que el blog de pautorres.cat */
   :root{
-    --navy:#1a2744;--accent:#2e5299;--text:#222;--muted:#6b7280;--border:#e5e7eb;
-    --surface:#fcfcfb;--soft:#f7f8fc;
+    --navy:#2d2016;--accent:#b45309;--text:#222;--muted:#6b7280;--border:#e8e0d4;
+    --surface:#fff;--soft:#f4efe7;--bg:#faf9f6;--link:#2e5299;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
   html,body{overflow-x:hidden;}
-  body{font-family:'Georgia',serif;color:var(--text);background:#fff;-webkit-text-size-adjust:100%;}
-  a{color:var(--accent);text-decoration:none;}
+  body{font-family:'Georgia',serif;color:var(--text);background:var(--bg);-webkit-text-size-adjust:100%;}
+  a{color:var(--link);text-decoration:none;}
   a:hover{text-decoration:underline;}
 
-  nav.top{position:sticky;top:0;z-index:10;background:var(--navy);height:56px;display:flex;align-items:center;gap:.9rem;padding:0 1.5rem;}
-  nav.top .logo{color:#fff;font-weight:bold;letter-spacing:.03em;}
+  nav.top{position:sticky;top:0;z-index:10;background:var(--navy);height:60px;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 2rem;}
+  nav.top .logo{color:#fff;font-size:1.2rem;letter-spacing:.02em;}
   nav.top .logo:hover{text-decoration:none;}
-  nav.top .crumb{color:rgba(255,255,255,.7);font-family:'Arial',sans-serif;font-size:.85rem;letter-spacing:.04em;}
-  nav.top .crumb::before{content:'/';margin-right:.9rem;color:rgba(255,255,255,.35);}
+  nav.top .back{border:1.5px solid rgba(255,255,255,.4);color:rgba(255,255,255,.85);padding:5px 14px;border-radius:20px;font-family:'Arial',sans-serif;font-size:.82rem;letter-spacing:.05em;white-space:nowrap;}
+  nav.top .back:hover{background:rgba(255,255,255,.1);border-color:#fff;color:#fff;text-decoration:none;}
 
-  main{max-width:880px;margin:0 auto;padding:3rem 1.5rem 4rem;}
-  .tag{font-family:'Arial',sans-serif;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.8rem;}
-  h1{font-size:clamp(1.9rem,4.5vw,2.7rem);color:var(--navy);line-height:1.15;margin-bottom:1rem;}
+  main{max-width:880px;margin:0 auto;padding:3rem 2rem 4rem;}
+  .tag{font-family:'Arial',sans-serif;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.7rem;}
+  h1{font-size:clamp(1.9rem,4.5vw,2.4rem);color:var(--navy);line-height:1.2;margin-bottom:.8rem;}
+  .post-meta{font-family:'Arial',sans-serif;font-size:.82rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);}
   .lead{font-family:'Arial',sans-serif;font-size:1.02rem;color:var(--muted);line-height:1.6;max-width:680px;}
   h2{font-size:1.35rem;color:var(--navy);margin:3rem 0 1rem;}
   h2::after{content:'';display:block;width:36px;height:3px;background:var(--accent);margin-top:8px;}
@@ -79,10 +81,12 @@
   .metode li{margin-bottom:.4rem;}
   .metode code{font-family:Consolas,monospace;font-size:.88em;background:var(--soft);padding:1px 4px;border-radius:3px;}
 
-  footer{background:var(--navy);color:rgba(255,255,255,.65);text-align:center;padding:1.8rem 1rem;font-family:'Arial',sans-serif;font-size:.8rem;}
-  footer a{color:#fff;}
+  footer{background:var(--navy);color:rgba(255,255,255,.55);text-align:center;padding:1.5rem 1rem;font-family:'Arial',sans-serif;font-size:.8rem;}
+  footer a{color:rgba(255,255,255,.85);}
 
   @media(max-width:640px){
+    nav.top{padding:0 1rem;}
+    nav.top .logo{font-size:1rem;}
     main{padding:2rem 1rem 3rem;}
     .chart-block{padding:1rem .75rem .8rem;}
     .toggle{margin-left:0;}
@@ -93,11 +97,15 @@
 </head>
 <body>
 
-<nav class="top"><a class="logo" href="/">Pau Torres</a><span class="crumb">Eleccions</span></nav>
+<nav class="top">
+  <a class="logo" href="/#blog">Pau Torres · Blog</a>
+  <a class="back" href="/#blog">← Tots els articles</a>
+</nav>
 
 <main>
-  <p class="tag">Eleccions generals · Illes Balears</p>
+  <p class="tag">Eleccions</p>
   <h1>D'on ve el vot del 29-N?</h1>
+  <p class="post-meta">30 de novembre de 2026</p>
   <p class="lead">Estimació de les transferències de vot entre les eleccions generals de juliol de 2023 i les del 29 de novembre de 2026 a les Illes Balears, a partir dels resultats de <span data-unitats>662</span> seccions censals.</p>
 
   <section class="findings" aria-live="polite">
@@ -138,7 +146,7 @@
   </section>
 </main>
 
-<footer>Pau Torres · <a href="/">pautorres.cat</a></footer>
+<footer>© 2026 Pau Torres · <a href="/#blog">Blog</a></footer>
 
 <script>
 (function () {

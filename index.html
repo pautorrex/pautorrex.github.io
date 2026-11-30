@@ -494,8 +494,17 @@
     excerpt:{en:"Short summary.",ca:"Resum breu."},
     body:{en:`<p>Text…</p>`,ca:`<p>Text…</p>`}
   },
+  Si la publicació és una pàgina pròpia (amb gràfics, etc.), posa-hi url:"carpeta/" en lloc de body.
 */
-const posts = [];
+const posts = [
+  {
+    id:1, url:"eleccions/", tag:{en:"Elections",ca:"Eleccions"},
+    title:{en:"Where did the votes of 29 November come from? (in Catalan)",ca:"D'on ve el vot del 29-N?"},
+    date:{en:"30 November 2026",ca:"30 de novembre de 2026"},
+    excerpt:{en:"Estimated vote transfers in the Balearic Islands between the general elections of July 2023 and 29 November 2026, from the results of 662 census sections.",
+             ca:"Estimació de les transferències de vot a les Illes Balears entre les generals de juliol de 2023 i les del 29-N, a partir dels resultats de 662 seccions censals."}
+  }
+];
 
 let lang = 'ca';
 let currentPost = null;
@@ -626,7 +635,7 @@ function renderBlogList() {
   const t = T[lang];
   document.getElementById('blogList').innerHTML =
     `<div class="blog-disclaimer"><div class="blog-disclaimer-box">⚠️ &nbsp;<span>${t.blog_disclaimer}</span></div></div>` +
-    posts.map(p => `<div class="blog-card" onclick="showPost(${p.id})">
+    posts.map(p => `<div class="blog-card" onclick="${p.url ? `openPage('${p.url}')` : `showPost(${p.id})`}">
       <div class="blog-card-tag">${p.tag[lang]}</div>
       <h2>${p.title[lang]}</h2>
       <p class="excerpt">${p.excerpt[lang]}</p>
@@ -653,6 +662,12 @@ function showView(v) {
   // Tanca el menú hamburguesa quan canviem de vista
   closeMenu();
   window.scrollTo(0,0);
+}
+
+// Publicació amb pàgina pròpia: es marca #blog perquè el botó "enrere" torni al blog
+function openPage(url) {
+  history.replaceState(null, '', '#blog');
+  location.href = url;
 }
 
 function showPost(id) {
@@ -682,7 +697,10 @@ document.querySelectorAll('#navLinks a').forEach(a => {
 });
 
 document.getElementById('goToBlog').addEventListener('click', () => { renderBlogList(); showView('blog'); });
-document.getElementById('goToAcademic').addEventListener('click', () => showView('academic'));
+document.getElementById('goToAcademic').addEventListener('click', () => {
+  if (location.hash) history.replaceState(null, '', location.pathname);
+  showView('academic');
+});
 document.getElementById('goToBlogList').addEventListener('click', () => showView('blog'));
 ['langBtn','langBtnBlog','langBtnPost'].forEach(id => {
   const b = document.getElementById(id);
@@ -747,7 +765,8 @@ document.getElementById('contactForm').addEventListener('submit', async e => {
 });
 
 applyLang(lang);
-showView('academic');
+// pautorres.cat/#blog obre directament el blog (ho fan servir les publicacions amb pàgina pròpia)
+showView(location.hash === '#blog' ? 'blog' : 'academic');
 </script>
 </body>
 </html>
