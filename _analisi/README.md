@@ -1,10 +1,10 @@
 # Eleccions a les Illes Balears: anàlisi
 
 Anàlisi de transferències de vot i geografia electoral de les generals a Balears
-(2023 → 29-N 2026), per a tot Balears i per illes.
+(2023 → 29-N 2026) i perfil socioeconòmic de les seccions censals.
 
 Aquesta carpeta comença per `_`, així que GitHub Pages (Jekyll) **no la publica**.
-La pàgina web anirà a `/eleccions/`.
+La pàgina web és a `/eleccions/` (publicació del blog).
 
 ## Com regenerar les dades
 
@@ -14,6 +14,7 @@ Cal R (>= 4.2) amb `data.table`, `readxl`, `jsonlite` i `lphom`. Des de l'arrel 
 Rscript _analisi/scripts/01_generals_seccions.R
 Rscript _analisi/scripts/02_generals_2026_eldiario.R
 Rscript _analisi/scripts/03_transferencies.R
+Rscript _analisi/scripts/04_perfils.R
 ```
 
 Els fitxers descarregats van a `dades/brutes/` (ignorat per git), els nets a `dades/netes/`
@@ -25,6 +26,11 @@ i els resultats de l'anàlisi a `dades/resultats/`.
 |---|---|---|---|
 | Generals 2016, abr. 2019, nov. 2019, 2023 | Spanish Electoral Archive (Pavía, Aybar i Pérez), [doi:10.7910/DVN/0GPRYW](https://doi.org/10.7910/DVN/0GPRYW) | secció censal | CC-BY 4.0. Oficial (Interior) |
 | Generals 29-N 2026 | elDiario.es: CSV de seccions (`datos.eldiario.es/…/datos-censales-generales-2611.csv`) i API municipal (`elecciones-api.eldiario.es/data/2611/…`) | secció censal i municipi | **Provisional** (escrutini de la nit, 100%) |
+| Renda i demografia 2024 | INE, Atlas de Distribución de Renta de los Hogares: taules de Balears 30887 (renda), 30888 (fonts d'ingrés), 30895 (demografia), `ine.es/jaxiT3/files/t/es/csv_bdsc/<taula>.csv` | secció censal | L'IBESTAT no publica renda per secció |
+
+El cens de 2021 per secció (`ine.es/censos2021/C2021_Indicadores.csv`, amb estudis i
+habitatges) **no s'usa**: les columnes són codis (`t1_1`…`t22_5`) i l'INE no en publica
+el diccionari.
 
 La web d'Infoelectoral (Interior) té un control antibots (Cloudflare) i no es pot
 descarregar amb script. Quan publiquin els resultats **oficials per mesa** del 29-N,
@@ -95,34 +101,53 @@ i **Nous al cens** són poc fiables (pocs vots, molt sensibles a les unitats): n
 d'interpretar. Són estimacions ecològiques, no fluxos observats, i no tenen intervals
 de confiança. Es poden calcular amb `lphom::confidence_intervals_pjk` (bootstrap).
 
-### Per illes
+### Per què no per illes
 
-La matriu de cada illa és la suma de les matrius per unitat de `tslphom`
-(`VTM.votes.units`). Quadra amb els resultats reals de cada illa i amb el total de
-Balears, però totes parteixen de la matriu global: **les diferències entre illes
-queden esmorteïdes** (p. ex. Altres → PSOE surt 44,7% a totes). Estimar cada illa per
-separat es va provar i és massa inestable fora de Mallorca: a Eivissa (74 unitats)
-sortia Sumar → Vox 24%, i a Menorca (55) Vox → PP 12%. Formentera (6 unitats) no es
-pot estimar sola. Mallorca per separat surt pràcticament igual que agregada.
+Es va provar i es va descartar: fora de Mallorca hi ha massa poques unitats i es perd
+massa potència estadística.
 
-| Illa | Unitats | Cens 2026 |
-|---|---|---|
-| Mallorca | 527 | 644.847 |
-| Menorca | 55 | 75.785 |
-| Eivissa | 74 | 100.554 |
-| Formentera | 6 | 7.372 |
+- Sumant les matrius per unitat de `tslphom` (`VTM.votes.units`), les illes quadren amb
+  els seus resultats però copien la matriu de Balears (p. ex. Altres → PSOE 44,7% a totes).
+- Estimant cada illa per separat, Menorca (55 unitats) i Eivissa (74) donen fluxos
+  inversemblants (Eivissa: Sumar → Vox 24%; Menorca: Vox → PP 12%). Formentera (6) no
+  es pot estimar. Mallorca (527) surt pràcticament igual que Balears.
+
+## Tipus de secció (`04_perfils.R`)
+
+- Variables (ADRH 2024): renda neta per persona, % de població estrangera (100 − % espanyola),
+  edat mitjana, % de llars unipersonals i % dels ingressos que són prestacions d'atur
+  (indicador de feina de temporada).
+- Les 675 seccions de l'ADRH 2024 encaixen totes amb les 662 unitats electorals; si una
+  unitat agrupa seccions, mitjana ponderada per població. 1 unitat sense renda i 1 sense
+  prestacions (secret estadístic): queden fora d'aquella variable.
+- Quintils d'unitats (mida igual). Per grup: % de vot sobre vàlids (candidatures + blanc)
+  i participació, el 29-N i canvi en punts respecte a 2023 (Ara Més Front Ampli vs Sumar;
+  SALF no es presentava). Interval del 95% per bootstrap d'unitats (1.000 rèpliques).
+- Diferències entre el 5è i el 1r quintil (vot del 29-N, punts):
+
+| Variable | PP | PSOE | Vox | AMFA | SALF | Participació |
+|---|---|---|---|---|---|---|
+| Renda | +12,5 | −7,4 | −4,8 | +1,1 | −1,3 | +8,6 |
+| Prestacions d'atur | −9,9 | +8,7 | +2,3 | −2,5 | +1,4 | −11,6 |
+| Població estrangera | +0,8 | +3,0 | −1,2 | −2,4 | +0,1 | −9,9 |
+| Edat mitjana | +4,3 | −0,9 | −4,9 | +2,3 | −1,0 | +4,3 |
+| Llars d'una persona | +1,8 | +0,7 | −3,9 | +2,1 | −0,5 | −5,7 |
+
+- És descriptiu i a nivell de secció: no permet dir com voten les persones (fal·làcia
+  ecològica), i moltes variables estan correlacionades entre si.
 
 ## Pàgina web (`/eleccions/`)
 
 - `eleccions/index.html`: HTML, CSS i JavaScript sense dependències externes. Llegeix
-  `eleccions/dades/fluxos_2023_2026.json`, que `03_transferencies.R` regenera quan
-  s'executa amb les carpetes per defecte.
-- JSON: `ambits` (Illes Balears, Mallorca, Menorca, Eivissa, Formentera), cadascun amb
-  cens, resultats reals i fluxos; cada flux és `[origen, desti, vots, pct_origen]`.
-- Sankey dibuixat en SVG. Selector d'illa i de partit (amb panell de detall), opció
-  "Amaga els que repeteixen", tooltip per flux i taula completa. No es dibuixen els
-  fluxos de menys d'un ~0,12% del cens (1.000 vots a Balears, 9 a Formentera); són a
-  la taula. Els textos del principi són sempre de tot Balears i es calculen del JSON.
+  `eleccions/dades/fluxos_2023_2026.json` (de `03`) i `eleccions/dades/perfils.json`
+  (de `04`), que els scripts regeneren quan s'executen amb les carpetes per defecte.
+- Al principi, un titular per partit i per a la participació; totes les xifres es
+  calculen dels dos JSON.
+- Sankey en SVG: selector de partit amb panell de detall, "Amaga els que repeteixen",
+  tooltip per flux i taula completa. No es dibuixen els fluxos de menys de 1.000 vots.
+- Tipus de secció: selector de variable, "Vot del 29-N" / "Canvi des de 2023", ressaltat
+  de partit, línies amb interval del 95%, etiquetes directes i taula. La participació va
+  en un gràfic a part (una sola escala per gràfic).
 - Colors (validats per a daltonisme amb `--pairs all`): PP `#1A5FA8`, PSOE `#B8192F`,
   Vox `#7DBE3C`, Sumar / Ara Més Front Ampli `#D873B8`, SALF `#A87A0C`; la resta, grisos.
   Vox i Sumar no arriben a 3:1 de contrast amb el fons: per això totes les barres
@@ -134,6 +159,6 @@ pot estimar sola. Mallorca per separat surt pràcticament igual que agregada.
 
 1. Verificar `partits_balears.csv` (on va Més a 2016 i 2023; el 2026 és Ara Més Front Ampli).
 2. Intervals de confiança de la matriu (`confidence_intervals_pjk`).
-3. Variables socioeconòmiques per secció (INE: atles de renda, cens 2021; IBESTAT; turisme).
-4. Quintils per tipus de secció i model `xgboost` + SHAP.
-5. Enllaçar `/eleccions/` des de la pàgina principal.
+3. Estudis i habitatges no principals per secció, si l'INE publica el diccionari del cens 2021.
+4. Model `xgboost` + SHAP del canvi de vot per secció.
+5. Substituir el 29-N provisional pels resultats oficials per mesa quan surtin.

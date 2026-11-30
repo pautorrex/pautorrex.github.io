@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>D'on ve el vot del 29-N a Balears? · Pau Torres</title>
-<meta name="description" content="Transferències de vot estimades a les Illes Balears i a cada illa entre les eleccions generals de juliol de 2023 i les del 29 de novembre de 2026."/>
+<meta name="description" content="Transferències de vot estimades a les Illes Balears entre les eleccions generals de juliol de 2023 i les del 29 de novembre de 2026, i com vota cada tipus de secció censal."/>
 <style>
   /* Mateixos colors que el blog de pautorres.cat */
   :root{
@@ -29,36 +29,41 @@
   h1{font-size:clamp(1.9rem,4.5vw,2.4rem);color:var(--navy);line-height:1.2;margin-bottom:.8rem;}
   .post-meta{font-family:'Arial',sans-serif;font-size:.82rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);}
   .lead{font-family:'Arial',sans-serif;font-size:1.02rem;color:var(--muted);line-height:1.6;max-width:680px;}
-  h2{font-size:1.35rem;color:var(--navy);margin:3rem 0 1rem;}
+  h2{font-size:1.35rem;color:var(--navy);margin:3.2rem 0 1rem;}
   h2::after{content:'';display:block;width:36px;height:3px;background:var(--accent);margin-top:8px;}
+  .intro-p{font-size:1.02rem;line-height:1.75;color:#333;max-width:700px;margin-bottom:1rem;}
 
-  .findings{margin:2rem 0 1.5rem;display:grid;gap:.9rem;max-width:700px;}
-  .findings p{font-size:1.04rem;line-height:1.75;color:#333;}
-  .findings b{color:var(--navy);}
+  /* titulars per partit */
+  .titulars{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:2rem 0 1.5rem;}
+  .titular{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--c,#999);border-radius:8px;padding:.95rem 1.1rem;}
+  .titular .qui{font-family:'Arial',sans-serif;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem;}
+  .titular h3{font-size:1.08rem;line-height:1.35;color:var(--navy);margin-bottom:.35rem;}
+  .titular p{font-family:'Arial',sans-serif;font-size:.84rem;line-height:1.55;color:#555;}
+  .titular b{color:#333;}
 
   .note{background:#fef3c7;border:1px solid #fcd34d;border-radius:6px;padding:.75rem 1rem;font-family:'Arial',sans-serif;font-size:.84rem;line-height:1.55;color:#92400e;max-width:700px;}
 
-  .chart-block{margin-top:2.5rem;border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:1.25rem 1.25rem 1rem;}
+  .chart-block{margin-top:1.5rem;border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:1.25rem 1.25rem 1rem;}
   .chart-title{font-family:'Arial',sans-serif;font-size:1rem;font-weight:bold;color:var(--navy);margin-bottom:.25rem;}
-  .chart-sub{font-family:'Arial',sans-serif;font-size:.84rem;color:var(--muted);margin-bottom:1rem;}
+  .chart-sub{font-family:'Arial',sans-serif;font-size:.84rem;color:var(--muted);line-height:1.5;margin-bottom:1rem;}
   .controls{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin-bottom:.6rem;}
-  .controls .lbl{font-family:'Arial',sans-serif;font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);min-width:3.4rem;}
+  .controls .lbl{font-family:'Arial',sans-serif;font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);min-width:4.2rem;}
   .chip{font-family:'Arial',sans-serif;font-size:.82rem;border:1px solid var(--border);background:#fff;color:#333;border-radius:999px;padding:5px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;min-height:32px;}
   .chip:hover{border-color:#c9bba6;}
   .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;}
   .chip .sw{width:9px;height:9px;border-radius:2px;display:inline-block;}
   .toggle{font-family:'Arial',sans-serif;font-size:.82rem;color:#333;display:inline-flex;align-items:center;gap:.4rem;margin-left:auto;cursor:pointer;min-height:32px;}
   .toggle input{width:16px;height:16px;accent-color:var(--navy);}
-  .avis-illa{font-family:'Arial',sans-serif;font-size:.78rem;line-height:1.5;color:#92400e;background:#fffbeb;border-left:3px solid #fcd34d;padding:.45rem .7rem;margin:.2rem 0 .8rem;}
 
-  .sankey{position:relative;width:100%;}
-  .sankey svg{display:block;width:100%;height:auto;overflow:visible;}
+  .grafic{position:relative;width:100%;}
+  .grafic svg{display:block;width:100%;height:auto;overflow:visible;}
+  .grafic text{font-family:'Arial',sans-serif;}
   .sankey .flux{transition:fill-opacity .15s;cursor:pointer;}
   .sankey .node{cursor:pointer;}
-  .sankey text{font-family:'Arial',sans-serif;}
   .tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--border);border-radius:8px;box-shadow:0 6px 20px rgba(45,32,22,.12);padding:.55rem .7rem;font-family:'Arial',sans-serif;font-size:.8rem;line-height:1.45;color:#333;max-width:260px;opacity:0;transition:opacity .1s;z-index:5;}
   .tip b{color:var(--navy);}
   .chart-foot{font-family:'Arial',sans-serif;font-size:.76rem;color:var(--muted);line-height:1.5;margin-top:.6rem;}
+  .sub-grafic{font-family:'Arial',sans-serif;font-size:.8rem;font-weight:bold;color:var(--navy);margin:1.2rem 0 .3rem;}
 
   .detall{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.1rem;padding-top:1.1rem;border-top:1px solid var(--border);}
   .detall h3{font-family:'Arial',sans-serif;font-size:.86rem;color:var(--navy);margin-bottom:.6rem;line-height:1.4;}
@@ -69,7 +74,7 @@
   .barra .val{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;}
   .barra .val b{color:#333;font-weight:600;}
 
-  details.taula{margin-top:1.5rem;border:1px solid var(--border);border-radius:10px;background:var(--surface);}
+  details.taula{margin-top:1.2rem;border:1px solid var(--border);border-radius:10px;background:var(--surface);}
   details.taula summary{cursor:pointer;font-family:'Arial',sans-serif;font-size:.88rem;color:var(--accent);padding:.8rem 1rem;}
   .taula-wrap{overflow-x:auto;padding:0 1rem 1rem;}
   table{border-collapse:collapse;width:100%;font-family:'Arial',sans-serif;font-size:.8rem;}
@@ -91,6 +96,7 @@
     nav.top{padding:0 1rem;}
     nav.top .logo{font-size:1rem;}
     main{padding:2rem 1rem 3rem;}
+    .titulars{grid-template-columns:1fr;}
     .chart-block{padding:1rem .75rem .8rem;}
     .controls .lbl{width:100%;}
     .toggle{margin-left:0;}
@@ -110,46 +116,94 @@
   <p class="tag">Eleccions</p>
   <h1>D'on ve el vot del 29-N?</h1>
   <p class="post-meta">30 de novembre de 2026</p>
-  <p class="lead">Estimació de les transferències de vot entre les eleccions generals de juliol de 2023 i les del 29 de novembre de 2026 a les Illes Balears, a partir dels resultats de <span data-unitats>662</span> seccions censals. Es pot veure per a tot Balears o illa per illa.</p>
+  <p class="lead">Estimació de les transferències de vot entre les eleccions generals de juliol de 2023 i les del 29 de novembre de 2026 a les Illes Balears, i com ha votat cada tipus de barri, a partir dels resultats de <span data-unitats>662</span> seccions censals.</p>
 
-  <section class="findings" aria-live="polite">
-    <p>A les Illes Balears, la participació puja del <b data-part="o">…</b> al <b data-part="d">…</b>. <b>Vox</b> és qui més creix: passa de <span data-to="Vox">…</span> a <span data-td="Vox">…</span> vots. Segons l'estimació, en treu uns <b data-v="Abstenció|Vox">…</b> d'electors que el 2023 no havien votat i uns <b data-v="PSOE|Vox">…</b> d'antics votants del PSOE.</p>
-    <p>El <b>PP</b> conserva el <b data-p="PP|PP">…</b> dels seus votants de 2023 i n'hi suma uns <b data-v="PSOE|PP">…</b> que llavors havien votat el PSOE i uns <b data-v="Abstenció|PP">…</b> que s'havien abstingut.</p>
-    <p>El <b>PSOE</b> perd vot cap a la seva dreta, però el compensa: reté el <b data-p="PSOE|PSOE">…</b> dels seus votants i n'incorpora uns <b data-v="Abstenció|PSOE">…</b> que s'havien abstingut i uns <b data-v="Sumar|PSOE">…</b> que havien votat Sumar. <b>Ara Més Front Ampli</b> conserva el <b data-p="Sumar|Ara Més Front Ampli">…</b> del vot de Sumar.</p>
+  <section class="titulars" aria-label="Titulars per partit">
+    <article class="titular" style="--c:#1A5FA8">
+      <p class="qui">PP</p>
+      <h3>El PP guanya amb el <span data-pv="PP">…</span> dels vots</h3>
+      <p>Té <b data-dv="PP|PP">…</b> vots més que el 2023. Reté el <b data-p="PP|PP">…</b> dels seus votants i en pren uns <b data-v="PSOE|PP">…</b> al PSOE.</p>
+    </article>
+    <article class="titular" style="--c:#B8192F">
+      <p class="qui">PSOE</p>
+      <h3>El PSOE guanya vots, però perd <span data-pc="PSOE">…</span> punts</h3>
+      <p>Es queda en el <b data-pv="PSOE">…</b>. Perd uns <b data-vs="PSOE|PP;PSOE|Vox">…</b> votants cap al PP i Vox, i en recupera uns <b data-v="Abstenció|PSOE">…</b> que s'havien abstingut.</p>
+    </article>
+    <article class="titular" style="--c:#7DBE3C">
+      <p class="qui">Vox</p>
+      <h3>Vox és qui més creix: <span data-pcs="Vox">…</span> punts</h3>
+      <p>Arriba al <b data-pv="Vox">…</b>. Hi van uns <b data-v="Abstenció|Vox">…</b> electors que el 2023 no havien votat i uns <b data-v="PSOE|Vox">…</b> votants del PSOE.</p>
+    </article>
+    <article class="titular" style="--c:#D873B8">
+      <p class="qui">Ara Més Front Ampli</p>
+      <h3>Ara Més Front Ampli queda <span data-pc="Ara Més Front Ampli">…</span> punts per sota de Sumar</h3>
+      <p>Es queda en el <b data-pv="Ara Més Front Ampli">…</b>. Conserva el <b data-p="Sumar|Ara Més Front Ampli">…</b> del vot de Sumar, i un <b data-p="Sumar|PSOE">…</b> se'n va al PSOE.</p>
+    </article>
+    <article class="titular" style="--c:#A87A0C">
+      <p class="qui">SALF</p>
+      <h3>SALF debuta amb el <span data-pv="SALF">…</span></h3>
+      <p>Treu el <b data-q="atur|vot|SALF|5">…</b> a les seccions amb més prestacions d'atur i el <b data-q="atur|vot|SALF|1">…</b> a les que en tenen menys.</p>
+    </article>
+    <article class="titular" style="--c:#5E6672">
+      <p class="qui">Participació</p>
+      <h3>La participació puja <span data-pc="Participació">…</span> punts, fins al <span data-pv="Participació">…</span></h3>
+      <p>Puja més on hi ha menys renda: <b data-qs="renda|canvi|Participació|1">…</b> punts a les seccions més pobres i <b data-qs="renda|canvi|Participació|5">…</b> a les més riques.</p>
+    </article>
   </section>
 
-  <p class="note">Són <strong>estimacions estadístiques</strong> (inferència ecològica), no fluxos observats: ningú sap què va votar cada persona. Els resultats del 29-N són els <strong>provisionals</strong> de la nit electoral. Les files petites (Altres, Blanc i nul, Nous al cens) són les menys fiables.</p>
+  <p class="note">Són <strong>estimacions estadístiques</strong> (inferència ecològica), no fluxos observats: ningú sap què va votar cada persona. Els resultats del 29-N són els <strong>provisionals</strong> de la nit electoral. Els percentatges de vot són sobre vots vàlids.</p>
 
+  <h2>D'on ve cada vot</h2>
   <section class="chart-block" aria-labelledby="titol-sankey">
-    <p class="chart-title" id="titol-sankey">Com es mouen els vots entre 2023 i el 29-N · <span id="nom-ambit">Illes Balears</span></p>
-    <p class="chart-sub">Tria una illa i un partit per veure d'on venen i on van els seus vots. Toca un flux per veure'n el detall.</p>
-    <div class="controls" id="ctl-illa" role="group" aria-label="Tria una illa"><span class="lbl">Illa</span></div>
-    <div class="controls" id="controls" role="group" aria-label="Tria un partit"><span class="lbl">Partit</span></div>
-    <p class="avis-illa" id="avis-illa" hidden></p>
-    <div class="sankey" id="sankey"><div class="tip" id="tip" role="status"></div></div>
+    <p class="chart-title" id="titol-sankey">Com es mouen els vots entre 2023 i el 29-N</p>
+    <p class="chart-sub">Tria un partit per veure d'on venen i on van els seus vots. Toca un flux per veure'n el detall. Només es pot fer per al conjunt de Balears: separar-ho per illes faria perdre massa potència estadística (vegeu <a href="#metode">Com s'ha fet</a>).</p>
+    <div class="controls" id="controls" role="group" aria-label="Tria un partit"></div>
+    <div class="grafic sankey" id="sankey"><div class="tip" id="tip" role="status"></div></div>
     <p class="chart-foot" id="peu"></p>
     <div class="detall" id="detall" hidden></div>
   </section>
 
   <details class="taula">
-    <summary>Taula completa de fluxos estimats · <span id="nom-ambit-taula">Illes Balears</span></summary>
+    <summary>Taula completa de fluxos estimats</summary>
     <div class="taula-wrap"><table id="taula">
       <thead><tr><th>De (juliol 2023)</th><th>A (29-N 2026)</th><th class="num">Vots estimats</th><th class="num">% del seu origen</th></tr></thead>
       <tbody></tbody>
     </table></div>
   </details>
 
-  <section class="metode">
+  <h2>Quin tipus de secció vota cada partit?</h2>
+  <p class="intro-p">Les seccions censals es reparteixen en cinc grups iguals segons una característica (per exemple, de la renda més baixa a la més alta), i per a cada grup es calcula el vot del 29-N i el canvi respecte al juliol de 2023. Les dades socioeconòmiques són de l'Atles de renda de l'INE (2024).</p>
+  <section class="chart-block" aria-labelledby="titol-perfil">
+    <p class="chart-title" id="titol-perfil">Vot segons <span id="perfil-nom">…</span></p>
+    <p class="chart-sub" id="perfil-desc"></p>
+    <div class="controls" id="ctl-var" role="group" aria-label="Tria una característica"><span class="lbl">Variable</span></div>
+    <div class="controls" id="ctl-tipus" role="group" aria-label="Què es mostra"><span class="lbl">Mostra</span></div>
+    <div class="controls" id="ctl-focus" role="group" aria-label="Ressalta un partit"><span class="lbl">Partit</span></div>
+    <div class="grafic" id="perfil-partits"><div class="tip" role="status"></div></div>
+    <p class="sub-grafic" id="perfil-part-titol">Participació</p>
+    <div class="grafic" id="perfil-part"><div class="tip" role="status"></div></div>
+    <p class="chart-foot" id="perfil-peu"></p>
+  </section>
+
+  <details class="taula">
+    <summary>Taula de valors per grup</summary>
+    <div class="taula-wrap"><table id="taula-perfil"><thead></thead><tbody></tbody></table></div>
+  </details>
+
+  <p class="note" style="margin-top:1.2rem">Compte: això descriu <strong>seccions</strong>, no persones. Que el PP tregui més vot a les seccions amb més renda no vol dir que la gent amb més renda voti més el PP (és la «fal·làcia ecològica»). A més, moltes característiques van juntes: les seccions amb més prestacions d'atur també solen tenir menys renda.</p>
+
+  <section class="metode" id="metode">
     <h2>Com s'ha fet</h2>
     <p>Per estimar d'on ve cada vot es comparen els resultats de les dues eleccions a cada secció censal. Si en les seccions on el PSOE baixa més és on més puja Vox, el model ho interpreta com un traspàs de vots. Amb centenars de seccions alhora, se'n treu la matriu que millor explica tots els canvis junts.</p>
     <ul>
       <li><strong>Mètode:</strong> <code>tslphom</code>, del paquet d'R <a href="https://cran.r-project.org/package=lphom">lphom</a> (Pavía i Romero). Estima una matriu per a tot Balears i l'ajusta a cada secció. Els electors nous i els que surten del cens entre una elecció i l'altra s'estimen per a cada unitat. Índex d'error (HETe): <span data-hete>4,97</span>.</li>
       <li><strong>Unitats:</strong> <span data-unitats>662</span>. Són les seccions de 2023; les 48 que s'han dividit, han desaparegut o han canviat més d'un 15% de cens s'ajunten dins del seu districte.</li>
-      <li><strong>Illes:</strong> la matriu de cada illa és la suma de les matrius de les seves seccions. Els resultats reals de cada illa hi quadren exactament, però com que totes parteixen de la mateixa matriu de Balears, les diferències entre illes hi queden esmorteïdes. Estimar cada illa per separat dona resultats massa inestables a Menorca i Eivissa (55 i 74 unitats), i a Formentera (6) no és possible.</li>
+      <li><strong>Per què no per illes:</strong> la inferència ecològica necessita moltes unitats. Fora de Mallorca n'hi ha massa poques (55 a Menorca, 74 a Eivissa i 6 a Formentera): separar-ho per illes faria perdre massa potència estadística i els resultats no serien fiables. Es va provar i, a Menorca i Eivissa, sortien fluxos inversemblants.</li>
       <li><strong>Sense el vot de l'estranger</strong> (CERA). El cens és el de residents.</li>
-      <li><strong>Robustesa:</strong> una sola matriu (<code>lphom</code>) dona resultats molt semblants (com a molt 4 punts de diferència). Si es fa per municipis en lloc de seccions, alguns fluxos mitjans canvien força (per exemple, Sumar → PSOE baixa a un 2% i PP → Vox puja a un 10%). No hi ha intervals de confiança.</li>
+      <li><strong>Robustesa:</strong> una sola matriu (<code>lphom</code>) dona resultats molt semblants (com a molt 4 punts de diferència). Si es fa per municipis en lloc de seccions, alguns fluxos mitjans canvien força (per exemple, Sumar → PSOE baixa a un 2% i PP → Vox puja a un 10%). No hi ha intervals de confiança per als fluxos.</li>
+      <li><strong>Tipus de secció:</strong> les 662 unitats es divideixen en cinc grups de mida igual (quintils) per a cada variable. El vot d'un grup és la suma dels vots de les seves seccions. La franja de cada línia és l'interval del 95%, calculat per <em>bootstrap</em> (1.000 rèpliques). Quan una unitat agrupa seccions, el seu valor és la mitjana ponderada per població. SALF no es presentava el 2023: el seu canvi és tot el seu vot.</li>
     </ul>
-    <p><strong>Fonts.</strong> Juliol 2023: resultats oficials per secció del <a href="https://doi.org/10.7910/DVN/0GPRYW">Spanish Electoral Archive</a> (Pavía, Aybar i Pérez, CC-BY 4.0). 29-N 2026: resultats provisionals per secció d'<a href="https://www.eldiario.es/">elDiario.es</a>, que coincideixen exactament amb l'arxiu oficial quan es comparen per a 2023.</p>
+    <p><strong>Fonts.</strong> Juliol 2023: resultats oficials per secció del <a href="https://doi.org/10.7910/DVN/0GPRYW">Spanish Electoral Archive</a> (Pavía, Aybar i Pérez, CC-BY 4.0). 29-N 2026: resultats provisionals per secció d'<a href="https://www.eldiario.es/">elDiario.es</a>, que coincideixen exactament amb l'arxiu oficial quan es comparen per a 2023. Característiques de les seccions: <a href="https://ine.es/dyngs/Prensa/ADRH2024.htm">Atlas de Distribución de Renta de los Hogares</a> de l'INE, dades de 2024.</p>
   </section>
 </main>
 
@@ -158,11 +212,11 @@
 <script>
 (function () {
   // Colors validats per a daltonisme (vegeu _analisi/README.md). La identitat no depèn
-  // només del color: cada barra té l'etiqueta al costat i hi ha la taula completa.
+  // només del color: cada sèrie porta l'etiqueta al costat i hi ha les taules.
   var COLOR = {
     "PP": "#1A5FA8", "PSOE": "#B8192F", "Vox": "#7DBE3C", "Sumar": "#D873B8",
     "Ara Més Front Ampli": "#D873B8", "SALF": "#A87A0C", "Altres": "#8B9099",
-    "Blanc i nul": "#B3B8C0", "Abstenció": "#5E6672",
+    "Blanc i nul": "#B3B8C0", "Abstenció": "#5E6672", "Participació": "#5E6672",
     "Nous al cens": "#C4C8CE", "Surten del cens": "#C4C8CE"
   };
   var PARTITS = [
@@ -174,17 +228,24 @@
     { id: "SALF", nom: "SALF", d: "SALF" },
     { id: "Abst", nom: "Abstenció", o: "Abstenció", d: "Abstenció" }
   ];
+  var LLINDAR = 1000;
   var mateix = function (o, d) { return o === d || (o === "Sumar" && d === "Ara Més Front Ampli"); };
 
-  var num = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
+  var num = function (n) { return (n < 0 ? "−" : "") + String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
   var aprox = function (n) { return n >= 1000 ? num(Math.round(n / 100) * 100) : num(Math.round(n / 10) * 10); };
-  var pct = function (x, dec) { return x.toFixed(dec == null ? 1 : dec).replace(".", ",") + "%"; };
+  var dec = function (x, d) {   // arrodoneix bé els ...5 (34,55 → 34,6)
+    d = d == null ? 1 : d;
+    var f = Math.pow(10, d);
+    return (Math.round(Math.abs(x) * f + 1e-7) / f).toFixed(d).replace(".", ",");
+  };
+  var pct = function (x, d) { return (x < 0 ? "−" : "") + dec(x, d) + "%"; };
+  var amb = function (x, d) { return (x > 0 ? "+" : x < 0 ? "−" : "") + dec(x, d); };   // amb signe
   var de = function (n) {
     if (n === "PP" || n === "PSOE") return "del " + n;
-    return (/^[aeiouàèéíòóú]/i.test(n) ? "d'" : "de ") + n;   // d'Ara Més…, de Vox
+    return (/^[aeiouàèéíòóú]/i.test(n) ? "d'" : "de ") + n;
   };
 
-  var DATA, A, TOT, LLINDAR, estat = { ambit: 0, sel: "tots", amaga: false };
+  var DATA, TOT, PERF;
   var NS = "http://www.w3.org/2000/svg";
   var el = function (tag, attrs, pare) {
     var e = document.createElementNS(NS, tag);
@@ -192,82 +253,43 @@
     if (pare) pare.appendChild(e);
     return e;
   };
-  // amplada d'un text en píxels, per calcular els marges de les etiquetes
   var ctx = document.createElement("canvas").getContext("2d");
   var ample = function (t, px, negreta) { ctx.font = (negreta ? "bold " : "") + px + "px Arial"; return ctx.measureText(t).width; };
-
-  // Converteix un àmbit del JSON (fluxos com a llistes) en objectes i calcula'n els totals
-  function prepara(a) {
-    var c = DATA.camps_fluxos || ["origen", "desti", "vots", "pct_origen"];
-    a.fluxos = a.fluxos.map(function (f) {
-      if (!Array.isArray(f)) return f;
-      var o = {}; c.forEach(function (k, i) { o[k] = f[i]; }); return o;
-    });
-    var t = { o: {}, d: {} };
-    a.fluxos.forEach(function (f) {
-      t.o[f.origen] = (t.o[f.origen] || 0) + f.vots;
-      t.d[f.desti] = (t.d[f.desti] || 0) + f.vots;
-    });
-    // els resultats reals substitueixen la suma de fluxos (que arrodoneix)
-    Object.assign(t.o, a.vots_2023 || {});
-    Object.assign(t.d, a.vots_2026 || {});
-    a.tot = t;
-    // llindar de dibuix: ~0,12% del cens, arrodonit a una xifra (1.000 a Balears)
-    var l = a.cens_2026 * 0.0012, p = Math.pow(10, Math.floor(Math.log10(l)));
-    a.llindar = Math.max(5, Math.round(l / p) * p);
-  }
-  function triaAmbit(i) {
-    estat.ambit = i; A = DATA.ambits[i]; TOT = A.tot; LLINDAR = A.llindar;
-    document.getElementById("nom-ambit").textContent = A.nom;
-    document.getElementById("nom-ambit-taula").textContent = A.nom;
-    document.querySelectorAll("#ctl-illa .chip").forEach(function (b) {
-      b.setAttribute("aria-pressed", Number(b.dataset.i) === i);
-    });
-    var av = document.getElementById("avis-illa");
-    if (i === 0) { av.hidden = true; }
-    else {
-      av.hidden = false;
-      av.textContent = "La matriu de " + A.nom + " és la suma de les estimacions de les seves " + A.unitats +
-        " unitats. Els resultats reals hi quadren, però les diferències amb la resta de Balears hi queden esmorteïdes." +
-        (A.unitats < 20 ? " Amb tan poques unitats, l'estimació és molt incerta." : "");
+  // una o dues línies segons l'amplada disponible
+  function linies(n, px, max) {
+    if (ample(n, px, true) <= max || n.indexOf(" ") < 0) return [n];
+    var p = n.split(" "), millor = [n], dif = 1e9;
+    for (var i = 1; i < p.length; i++) {
+      var a = p.slice(0, i).join(" "), b = p.slice(i).join(" ");
+      var d = Math.abs(ample(a, px, true) - ample(b, px, true));
+      if (d < dif) { dif = d; millor = [a, b]; }
     }
-    dibuixa(); detall(); taula();
+    return millor;
   }
-
-  function partit() { return PARTITS.filter(function (p) { return p.id === estat.sel; })[0]; }
-  function relacionat(f) {
-    var p = partit();
-    if (p.id === "tots") return true;
-    return (p.o && f.origen === p.o) || (p.d && f.desti === p.d);
+  // separa etiquetes verticalment (cada una té .y desitjada i .alt)
+  function separa(ets, minY, maxY) {
+    ets.sort(function (a, b) { return a.y - b.y; });
+    for (var i = 1; i < ets.length; i++)
+      ets[i].y = Math.max(ets[i].y, ets[i - 1].y + (ets[i - 1].alt + ets[i].alt) / 2 + 3);
+    if (ets.length && ets[ets.length - 1].y > maxY - ets[ets.length - 1].alt / 2) {
+      ets[ets.length - 1].y = maxY - ets[ets.length - 1].alt / 2;
+      for (var j = ets.length - 2; j >= 0; j--)
+        ets[j].y = Math.min(ets[j].y, ets[j + 1].y - (ets[j].alt + ets[j + 1].alt) / 2 - 3);
+    }
+    if (ets.length && ets[0].y < minY + ets[0].alt / 2) {
+      ets[0].y = minY + ets[0].alt / 2;
+      for (var k = 1; k < ets.length; k++)
+        ets[k].y = Math.max(ets[k].y, ets[k - 1].y + (ets[k - 1].alt + ets[k].alt) / 2 + 3);
+    }
+    return ets;
   }
-  function descOrigen(o) {
-    if (o === "Abstenció") return "dels que es van abstenir el 2023";
-    if (o === "Nous al cens") return "dels electors nous al cens";
-    if (o === "Blanc i nul") return "dels que van votar en blanc o nul el 2023";
-    return "dels votants " + de(o) + " el 2023";
+  function mostraTip(tip, cont, ev, html) {
+    tip.innerHTML = html;
+    var r = cont.getBoundingClientRect();
+    var tx = ev.clientX - r.left + 14, ty = ev.clientY - r.top + 14;
+    if (tx + 260 > r.width) tx = ev.clientX - r.left - 270;
+    tip.style.left = Math.max(0, tx) + "px"; tip.style.top = ty + "px"; tip.style.opacity = 1;
   }
-
-  // ---------- textos (sempre de tot Balears) ----------
-  function omple() {
-    var B = DATA.ambits[0];
-    var flux = function (k) {
-      var s = k.split("|");
-      return B.fluxos.filter(function (f) { return f.origen === s[0] && f.desti === s[1]; })[0];
-    };
-    document.querySelectorAll("[data-v]").forEach(function (e) { e.textContent = aprox(flux(e.dataset.v).vots); });
-    document.querySelectorAll("[data-p]").forEach(function (e) { e.textContent = pct(flux(e.dataset.p).pct_origen, 0); });
-    document.querySelectorAll("[data-to]").forEach(function (e) { e.textContent = num(B.tot.o[e.dataset.to]); });
-    document.querySelectorAll("[data-td]").forEach(function (e) { e.textContent = num(B.tot.d[e.dataset.td]); });
-    document.querySelectorAll("[data-unitats]").forEach(function (e) { e.textContent = num(B.unitats); });
-    document.querySelectorAll("[data-hete]").forEach(function (e) { e.textContent = String(DATA.HETe).replace(".", ","); });
-    var part = {
-      o: 100 * (1 - B.tot.o["Abstenció"] / B.cens_2023),
-      d: 100 * (1 - B.tot.d["Abstenció"] / B.cens_2026)
-    };
-    document.querySelectorAll("[data-part]").forEach(function (e) { e.textContent = pct(part[e.dataset.part]); });
-  }
-
-  // ---------- controls ----------
   function chip(nom, color, pressed) {
     var b = document.createElement("button");
     b.type = "button"; b.className = "chip";
@@ -280,14 +302,54 @@
     b.appendChild(document.createTextNode(nom));
     return b;
   }
-  function controls() {
-    var ci = document.getElementById("ctl-illa");
-    DATA.ambits.forEach(function (a, i) {
-      var b = chip(a.nom, null, i === estat.ambit);
-      b.dataset.i = i;
-      b.addEventListener("click", function () { triaAmbit(i); });
-      ci.appendChild(b);
+
+  // =====================================================================================
+  // Titulars i textos
+  // =====================================================================================
+  function flux(o, d) {
+    return DATA.fluxos.filter(function (f) { return f.origen === o && f.desti === d; })[0] || { vots: 0, pct_origen: 0 };
+  }
+  function omple() {
+    var q = function (k) {   // "variable|tipus|partit|quintil"
+      var s = k.split("|");
+      var v = PERF.variables.filter(function (x) { return x.id === s[0]; })[0];
+      return v.series[s[1]][s[2]][Number(s[3]) - 1][0];
+    };
+    var each = function (attr, fn) {
+      document.querySelectorAll("[data-" + attr + "]").forEach(function (e) { e.textContent = fn(e.getAttribute("data-" + attr)); });
+    };
+    each("v", function (k) { var s = k.split("|"); return aprox(flux(s[0], s[1]).vots); });
+    each("vs", function (k) {
+      return aprox(k.split(";").reduce(function (a, x) { var s = x.split("|"); return a + flux(s[0], s[1]).vots; }, 0));
     });
+    each("p", function (k) { var s = k.split("|"); return pct(flux(s[0], s[1]).pct_origen, 0); });
+    each("dv", function (k) { var s = k.split("|"); return num(Math.abs(TOT.d[s[0]] - TOT.o[s[1]])); });
+    each("pv", function (p) { return pct(PERF.total.vot[p]); });
+    each("pc", function (p) { return dec(PERF.total.canvi[p]); });
+    each("pcs", function (p) { return amb(PERF.total.canvi[p]); });
+    each("q", function (k) { return pct(q(k)); });
+    each("qs", function (k) { return amb(q(k)); });
+    each("unitats", function () { return num(DATA.unitats); });
+    each("hete", function () { return String(DATA.HETe).replace(".", ","); });
+  }
+
+  // =====================================================================================
+  // Sankey
+  // =====================================================================================
+  var estat = { sel: "tots", amaga: false };
+  function partit() { return PARTITS.filter(function (p) { return p.id === estat.sel; })[0]; }
+  function relacionat(f) {
+    var p = partit();
+    if (p.id === "tots") return true;
+    return (p.o && f.origen === p.o) || (p.d && f.desti === p.d);
+  }
+  function descOrigen(o) {
+    if (o === "Abstenció") return "dels que es van abstenir el 2023";
+    if (o === "Nous al cens") return "dels electors nous al cens";
+    if (o === "Blanc i nul") return "dels que van votar en blanc o nul el 2023";
+    return "dels votants " + de(o) + " el 2023";
+  }
+  function controls() {
     var c = document.getElementById("controls");
     PARTITS.forEach(function (p) {
       var b = chip(p.nom, p.id === "tots" ? null : COLOR[p.d || p.o], p.id === estat.sel);
@@ -310,7 +372,6 @@
     detall();
   }
 
-  // ---------- sankey ----------
   function dibuixa() {
     var cont = document.getElementById("sankey");
     var tip = document.getElementById("tip");
@@ -318,9 +379,9 @@
 
     var W = cont.clientWidth, estret = W < 560;
     var fN = estret ? 11.5 : 12.5, fV = estret ? 10.5 : 11.5, lh = fN + 2;
-    var maxEt = estret ? 92 : 150;   // amplada màxima d'una línia d'etiqueta; si no hi cap, en dues
+    var maxEt = estret ? 92 : 150;
     var nw = 12, top = 30, H = estret ? 520 : 560, gap = 9;
-    var fl = A.fluxos.filter(function (f) {
+    var fl = DATA.fluxos.filter(function (f) {
       return f.vots >= LLINDAR && !(estat.amaga && mateix(f.origen, f.desti));
     });
     var vo = {}, vd = {}, total = 0;
@@ -331,28 +392,15 @@
     });
     var ordO = DATA.origen.filter(function (n) { return vo[n]; });
     var ordD = DATA.desti.filter(function (n) { return vd[n]; });
-
-    // etiquetes: una línia, o dues si el nom és massa llarg
-    function linies(n) {
-      if (ample(n, fN, true) <= maxEt || n.indexOf(" ") < 0) return [n];
-      var p = n.split(" "), millor = [n], dif = 1e9;
-      for (var i = 1; i < p.length; i++) {
-        var a = p.slice(0, i).join(" "), b = p.slice(i).join(" ");
-        var d = Math.abs(ample(a, fN, true) - ample(b, fN, true));
-        if (d < dif) { dif = d; millor = [a, b]; }
-      }
-      return millor;
-    }
     function margeDe(ord, costat) {
       var m = 0;
       ord.forEach(function (n) {
-        linies(n).forEach(function (t) { m = Math.max(m, ample(t, fN, true)); });
+        linies(n, fN, maxEt).forEach(function (t) { m = Math.max(m, ample(t, fN, true)); });
         m = Math.max(m, ample(num(costat === "o" ? TOT.o[n] : TOT.d[n]), fV, false));
       });
       return Math.ceil(m) + 14;
     }
     var mL = margeDe(ordO, "o"), mR = margeDe(ordD, "d");
-
     var nMax = Math.max(ordO.length, ordD.length);
     var k = (H - top - 6 - gap * (nMax - 1)) / total;
 
@@ -363,7 +411,6 @@
       return out;
     }
     var NO = columna(ordO, vo, mL), ND = columna(ordD, vd, W - mR - nw);
-
     var iO = {}, iD = {};
     ordO.forEach(function (n, i) { iO[n] = i; });
     ordD.forEach(function (n, i) { iD[n] = i; });
@@ -373,9 +420,8 @@
       .forEach(function (f) { var n = ND[f.desti]; f._y1 = n.y + n.o2; n.o2 += f.vots * k; });
 
     var svg = el("svg", { viewBox: "0 0 " + W + " " + H, width: W, height: H, role: "img",
-      "aria-label": "Diagrama de fluxos de vot entre les generals de juliol de 2023 i les del 29-N 2026 · " + A.nom + ". La taula completa és a sota." });
+      "aria-label": "Diagrama de fluxos de vot entre les generals de juliol de 2023 i les del 29-N 2026 a les Illes Balears. La taula completa és a sota." });
     cont.insertBefore(svg, tip);
-
     el("text", { x: mL + nw / 2, y: 14, "text-anchor": "middle", "font-size": 12, "font-weight": "bold", fill: "#2d2016" }, svg).textContent = "Juliol 2023";
     el("text", { x: W - mR - nw / 2, y: 14, "text-anchor": "middle", "font-size": 12, "font-weight": "bold", fill: "#2d2016" }, svg).textContent = "29-N 2026";
 
@@ -386,38 +432,25 @@
       var h = f.vots * k, a = f._y0, b = f._y1;
       var d = "M" + x0 + "," + a + "C" + xm + "," + a + " " + xm + "," + b + " " + x1 + "," + b +
               "L" + x1 + "," + (b + h) + "C" + xm + "," + (b + h) + " " + xm + "," + (a + h) + " " + x0 + "," + (a + h) + "Z";
-      var rel = relacionat(f);
-      var base = hiHaSel ? (rel ? 0.72 : 0.06) : 0.42;
+      var base = hiHaSel ? (relacionat(f) ? 0.72 : 0.06) : 0.42;
       var p = el("path", { d: d, fill: COLOR[f.origen], "fill-opacity": base, class: "flux" }, gF);
       var mostra = function (ev) {
         p.setAttribute("fill-opacity", Math.min(0.9, base + 0.3));
-        tip.innerHTML = "<b>" + f.origen + " (2023) → " + f.desti + " (29-N)</b><br>" +
-          num(f.vots) + " vots estimats<br>" + pct(f.pct_origen) + " " + descOrigen(f.origen);
-        var r = cont.getBoundingClientRect();
-        var tx = ev.clientX - r.left + 14, ty = ev.clientY - r.top + 14;
-        if (tx + 260 > r.width) tx = ev.clientX - r.left - 270;
-        tip.style.left = Math.max(0, tx) + "px"; tip.style.top = ty + "px"; tip.style.opacity = 1;
+        mostraTip(tip, cont, ev, "<b>" + f.origen + " (2023) → " + f.desti + " (29-N)</b><br>" +
+          num(f.vots) + " vots estimats<br>" + pct(f.pct_origen) + " " + descOrigen(f.origen));
       };
       p.addEventListener("mousemove", mostra);
       p.addEventListener("click", mostra);
       p.addEventListener("mouseleave", function () { p.setAttribute("fill-opacity", base); tip.style.opacity = 0; });
     });
 
-    // nodes i etiquetes (separades perquè no es trepitgin)
     function nodes(N, ord, costat) {
       var g = el("g", {}, svg);
       var ets = ord.map(function (n) {
-        var ls = linies(n);
+        var ls = linies(n, fN, maxEt);
         return { n: n, ls: ls, alt: ls.length * lh + fV + 2, c: N[n].y + N[n].h / 2, y: N[n].y + N[n].h / 2 };
       });
-      for (var i = 1; i < ets.length; i++)
-        ets[i].y = Math.max(ets[i].y, ets[i - 1].y + (ets[i - 1].alt + ets[i].alt) / 2 + 3);
-      var maxY = H - ets[ets.length - 1].alt / 2;
-      if (ets.length && ets[ets.length - 1].y > maxY) {
-        ets[ets.length - 1].y = maxY;
-        for (var j = ets.length - 2; j >= 0; j--)
-          ets[j].y = Math.min(ets[j].y, ets[j + 1].y - (ets[j].alt + ets[j + 1].alt) / 2 - 3);
-      }
+      separa(ets, 20, H);
       ets.forEach(function (e) {
         var nd = N[e.n];
         var cl = PARTITS.filter(function (p) { return p.id !== "tots" && (costat === "o" ? p.o : p.d) === e.n; })[0];
@@ -425,7 +458,7 @@
         if (cl) r.addEventListener("click", function () { tria(cl.id); });
         var tx = costat === "o" ? nd.x - 8 : nd.x + nw + 8;
         var anc = costat === "o" ? "end" : "start";
-        var y0 = e.y - e.alt / 2 + fN;   // línia base de la primera línia
+        var y0 = e.y - e.alt / 2 + fN;
         if (Math.abs(e.y - e.c) > 3) {
           el("path", { d: "M" + (costat === "o" ? nd.x - 1 : nd.x + nw + 1) + "," + e.c + "L" + (costat === "o" ? tx + 3 : tx - 3) + "," + (e.y - 2),
             stroke: "#d6cdbf", "stroke-width": 1, fill: "none" }, g);
@@ -435,9 +468,8 @@
           tt.textContent = t;
           if (cl) { tt.style.cursor = "pointer"; tt.addEventListener("click", function () { tria(cl.id); }); }
         });
-        var real = costat === "o" ? TOT.o[e.n] : TOT.d[e.n];
-        var v = el("text", { x: tx, y: y0 + (e.ls.length - 1) * lh + fV + 3, "text-anchor": anc, "font-size": fV, fill: "#6b7280" }, g);
-        v.textContent = num(real);
+        el("text", { x: tx, y: y0 + (e.ls.length - 1) * lh + fV + 3, "text-anchor": anc, "font-size": fV, fill: "#6b7280" }, g)
+          .textContent = num(costat === "o" ? TOT.o[e.n] : TOT.d[e.n]);
       });
     }
     nodes(NO, ordO, "o");
@@ -449,12 +481,10 @@
       (estat.amaga ? "; amb l'opció activada, la mida de les barres és només la dels vots que canvien." : ".");
   }
 
-  // ---------- panell del partit triat ----------
   function detall() {
     var box = document.getElementById("detall"), p = partit();
     if (p.id === "tots") { box.hidden = true; box.innerHTML = ""; return; }
     box.hidden = false; box.innerHTML = "";
-    var on = estat.ambit === 0 ? "" : " a " + A.nom;
     function llista(titol, fluxos, clau, total) {
       var div = document.createElement("div");
       var h = document.createElement("h3"); h.textContent = titol; div.appendChild(h);
@@ -472,23 +502,22 @@
         });
       box.appendChild(div);
     }
-    if (p.d && TOT.d[p.d]) {
+    if (p.d) {
       var nomD = p.d === "Abstenció" ? "abstencionistes" : "vots " + de(p.d);
-      llista("D'on venen els " + num(TOT.d[p.d]) + " " + nomD + " del 29-N" + on + " (què havien fet el 2023)",
-        A.fluxos.filter(function (f) { return f.desti === p.d; }), "origen", TOT.d[p.d]);
+      llista("D'on venen els " + num(TOT.d[p.d]) + " " + nomD + " del 29-N (què havien fet el 2023)",
+        DATA.fluxos.filter(function (f) { return f.desti === p.d; }), "origen", TOT.d[p.d]);
     }
-    if (p.o && TOT.o[p.o]) {
+    if (p.o) {
       var nomO = p.o === "Abstenció" ? "abstencionistes" : "votants " + de(p.o);
-      llista("Què han fet el 29-N els " + num(TOT.o[p.o]) + " " + nomO + " de 2023" + on,
-        A.fluxos.filter(function (f) { return f.origen === p.o; }), "desti", TOT.o[p.o]);
+      llista("Què han fet el 29-N els " + num(TOT.o[p.o]) + " " + nomO + " de 2023",
+        DATA.fluxos.filter(function (f) { return f.origen === p.o; }), "desti", TOT.o[p.o]);
     }
   }
 
-  // ---------- taula ----------
   function taula() {
     var tb = document.querySelector("#taula tbody");
     tb.innerHTML = "";
-    A.fluxos.slice().sort(function (a, b) { return b.vots - a.vots; }).forEach(function (f) {
+    DATA.fluxos.slice().sort(function (a, b) { return b.vots - a.vots; }).forEach(function (f) {
       var tr = document.createElement("tr");
       if (f.vots < LLINDAR) tr.className = "petit";
       [f.origen, f.desti].forEach(function (t) { var td = document.createElement("td"); td.textContent = t; tr.appendChild(td); });
@@ -499,16 +528,187 @@
     });
   }
 
-  fetch("dades/fluxos_2023_2026.json")
-    .then(function (r) { return r.json(); })
-    .then(function (d) {
-      DATA = d;
-      d.ambits.forEach(prepara);
-      omple(); controls(); triaAmbit(0);
-      var t; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(dibuixa, 120); });
+  // =====================================================================================
+  // Tipus de secció (quintils)
+  // =====================================================================================
+  var PARTITS_P = ["PP", "PSOE", "Vox", "Ara Més Front Ampli", "SALF"];
+  var estatP = { v: "renda", tipus: "vot", focus: null };
+  var ORD = ["1r", "2n", "3r", "4t", "5è"];
+
+  function varAct() { return PERF.variables.filter(function (x) { return x.id === estatP.v; })[0]; }
+  function fmtVal(v, x) {
+    if (v.unitat === "€") return num(x) + " €";
+    if (v.unitat === "anys") return dec(x) + " anys";
+    return dec(x) + "%";
+  }
+  function rang(v, q) { return fmtVal(v, q.min).replace(/ (€|anys)$/, "") + "–" + fmtVal(v, q.max); }
+  function valFmt(x, tipus, d) { return tipus === "canvi" ? amb(x, d) + " p." : pct(x, d); }
+
+  function controlsPerfil() {
+    var cv = document.getElementById("ctl-var");
+    PERF.variables.forEach(function (v) {
+      var b = chip(v.nom, null, v.id === estatP.v); b.dataset.id = v.id;
+      b.addEventListener("click", function () { estatP.v = v.id; marca(cv, v.id); dibuixaPerfil(); });
+      cv.appendChild(b);
+    });
+    var ct = document.getElementById("ctl-tipus");
+    [["vot", "Vot del 29-N"], ["canvi", "Canvi des de 2023"]].forEach(function (t) {
+      var b = chip(t[1], null, t[0] === estatP.tipus); b.dataset.id = t[0];
+      b.addEventListener("click", function () { estatP.tipus = t[0]; marca(ct, t[0]); dibuixaPerfil(); });
+      ct.appendChild(b);
+    });
+    var cf = document.getElementById("ctl-focus");
+    [null].concat(PARTITS_P).forEach(function (p) {
+      var b = chip(p || "Tots", p ? COLOR[p] : null, p === estatP.focus); b.dataset.id = p || "";
+      b.addEventListener("click", function () {
+        estatP.focus = (estatP.focus === p) ? null : p; marca(cf, estatP.focus || ""); dibuixaPerfil();
+      });
+      cf.appendChild(b);
+    });
+  }
+  function marca(c, id) { c.querySelectorAll(".chip").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.id === id); }); }
+
+  function dibuixaPerfil() {
+    var v = varAct(), t = estatP.tipus;
+    document.getElementById("perfil-nom").textContent = v.nom.toLowerCase();
+    document.getElementById("perfil-desc").textContent = v.desc + ". Cada grup reuneix el 20% de les seccions, de la que en té menys (1r) a la que en té més (5è).";
+    document.getElementById("perfil-part-titol").textContent = t === "vot" ? "Participació (% del cens)" : "Canvi de la participació (punts)";
+    linies_(document.getElementById("perfil-partits"), v, t, PARTITS_P, 320);
+    linies_(document.getElementById("perfil-part"), v, t, ["Participació"], 170);
+    document.getElementById("perfil-peu").textContent =
+      (t === "vot" ? "% de vot sobre vots vàlids a cada grup de seccions." : "Diferència en punts entre el % de vot del 29-N i el de juliol de 2023 (Ara Més Front Ampli es compara amb Sumar).") +
+      " La franja és l'interval del 95%. Basat en " + num(v.unitats) + " unitats.";
+    taulaPerfil(v, t);
+  }
+
+  function linies_(cont, v, t, series, H) {
+    var tip = cont.querySelector(".tip");
+    var vell = cont.querySelector("svg"); if (vell) vell.remove();
+    var W = cont.clientWidth, estret = W < 560;
+    var fN = estret ? 11 : 12, maxEt = estret ? 70 : 130;
+    var mL = 44, mT = 10, mB = estret ? 30 : 44;
+    var mR = 14 + Math.max.apply(null, series.map(function (s) {
+      return Math.max.apply(null, linies(s, fN, maxEt).map(function (l) { return ample(l, fN, true); }));
+    }));
+    var S = v.series[t];
+    var lo = Infinity, hi = -Infinity;
+    series.forEach(function (s) { S[s].forEach(function (p) { lo = Math.min(lo, p[1]); hi = Math.max(hi, p[2]); }); });
+    if (t === "canvi") { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
+    else if (series.length > 1) lo = 0;
+    // escala "bonica"
+    var span = hi - lo || 1, pas = Math.pow(10, Math.floor(Math.log10(span / 4)));
+    [1, 2, 2.5, 5, 10].some(function (m) { if (span / (pas * m) <= 6) { pas *= m; return true; } return false; });
+    var y0 = Math.floor(lo / pas) * pas, y1 = Math.ceil(hi / pas) * pas;
+    var X = function (i) { return mL + 12 + i * (W - mL - mR - 24) / 4; };
+    var Y = function (x) { return mT + (H - mT - mB) * (1 - (x - y0) / (y1 - y0)); };
+
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, width: W, height: H, role: "img",
+      "aria-label": (series.length > 1 ? "Vot per partit" : "Participació") + " segons " + v.nom.toLowerCase() + ", per grups de seccions. Els valors són a la taula." });
+    cont.insertBefore(svg, tip);
+    // graella i eix
+    var dTick = Math.abs(pas - Math.round(pas)) > 1e-9 ? 1 : 0;   // 2,5 → un decimal
+    for (var g = y0; g <= y1 + 1e-9; g += pas) {
+      var gy = Y(g);
+      el("line", { x1: mL, x2: W - mR + 4, y1: gy, y2: gy, stroke: Math.abs(g) < 1e-9 && t === "canvi" ? "#9a8f80" : "#eee6da", "stroke-width": 1 }, svg);
+      el("text", { x: mL - 6, y: gy + 4, "text-anchor": "end", "font-size": 10.5, fill: "#6b7280" }, svg)
+        .textContent = t === "canvi" ? amb(g, dTick) : dec(g, dTick) + "%";
+    }
+    v.quintils.forEach(function (q, i) {
+      el("text", { x: X(i), y: H - mB + 16, "text-anchor": "middle", "font-size": 11, "font-weight": "bold", fill: "#444" }, svg)
+        .textContent = ORD[i] + (estret ? "" : (i === 0 ? " (menys)" : i === 4 ? " (més)" : ""));
+      if (!estret) el("text", { x: X(i), y: H - mB + 31, "text-anchor": "middle", "font-size": 10, fill: "#6b7280" }, svg).textContent = rang(v, q);
+    });
+
+    var ets = [];
+    series.forEach(function (s) {
+      var dim = estatP.focus && estatP.focus !== s && series.length > 1;
+      var gS = el("g", { opacity: dim ? 0.18 : 1 }, svg);
+      var pts = S[s];
+      var band = "M" + pts.map(function (p, i) { return X(i) + "," + Y(p[2]); }).join("L") +
+                 "L" + pts.slice().reverse().map(function (p, i) { return X(4 - i) + "," + Y(p[1]); }).join("L") + "Z";
+      el("path", { d: band, fill: COLOR[s], "fill-opacity": 0.13 }, gS);
+      el("path", { d: "M" + pts.map(function (p, i) { return X(i) + "," + Y(p[0]); }).join("L"),
+        fill: "none", stroke: COLOR[s], "stroke-width": 2, "stroke-linejoin": "round" }, gS);
+      pts.forEach(function (p, i) {
+        el("circle", { cx: X(i), cy: Y(p[0]), r: 4, fill: COLOR[s], stroke: "#fff", "stroke-width": 2 }, gS);
+        var hit = el("circle", { cx: X(i), cy: Y(p[0]), r: 12, fill: "transparent", style: "cursor:pointer" }, gS);
+        var html = "<b>" + s + "</b> · " + ORD[i] + " grup de " + v.nom.toLowerCase() + "<br>" +
+          "(" + rang(v, v.quintils[i]) + ")<br>" + (t === "vot" ? "Vot: " : "Canvi: ") + valFmt(p[0], t) +
+          " <span style='color:#6b7280'>(" + valFmt(p[1], t).replace(" p.", "") + " a " + valFmt(p[2], t) + ")</span>" +
+          "<br><span style='color:#6b7280'>Mitjana de Balears: " + valFmt(PERF.total[t][s], t) + "</span>";
+        hit.addEventListener("mousemove", function (ev) { mostraTip(tip, cont, ev, html); });
+        hit.addEventListener("click", function (ev) { mostraTip(tip, cont, ev, html); });
+        hit.addEventListener("mouseleave", function () { tip.style.opacity = 0; });
+      });
+      var ls = linies(s, fN, maxEt);
+      ets.push({ s: s, ls: ls, alt: ls.length * (fN + 2), y: Y(pts[4][0]), c: Y(pts[4][0]), dim: dim });
+    });
+    // etiquetes directes al final de cada línia
+    separa(ets, mT, H - mB);
+    ets.forEach(function (e) {
+      var tx = X(4) + 10, yb = e.y - e.alt / 2 + fN - 1;
+      var g2 = el("g", { opacity: e.dim ? 0.3 : 1 }, svg);
+      e.ls.forEach(function (l, i) {
+        el("text", { x: tx, y: yb + i * (fN + 2), "font-size": fN, "font-weight": "bold", fill: "#222" }, g2).textContent = l;
+      });
+    });
+  }
+
+  function taulaPerfil(v, t) {
+    var tb = document.getElementById("taula-perfil");
+    var cols = PARTITS_P.concat(["Participació"]);
+    tb.querySelector("thead").innerHTML = "<tr><th>Grup (" + v.nom.toLowerCase() + ")</th>" +
+      cols.map(function (c) { return '<th class="num">' + c + "</th>"; }).join("") + "</tr>";
+    var body = tb.querySelector("tbody"); body.innerHTML = "";
+    v.quintils.forEach(function (q, i) {
+      var tr = document.createElement("tr");
+      var td0 = document.createElement("td"); td0.textContent = ORD[i] + " · " + rang(v, q); tr.appendChild(td0);
+      cols.forEach(function (c) {
+        var td = document.createElement("td"); td.className = "num";
+        td.textContent = valFmt(v.series[t][c][i][0], t); tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
+    var tr = document.createElement("tr");
+    var td0 = document.createElement("td"); td0.textContent = "Mitjana de Balears"; td0.style.fontWeight = "bold"; tr.appendChild(td0);
+    cols.forEach(function (c) {
+      var td = document.createElement("td"); td.className = "num"; td.style.fontWeight = "bold";
+      td.textContent = valFmt(PERF.total[t][c], t); tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  }
+
+  // =====================================================================================
+  // Càrrega
+  // =====================================================================================
+  function aObjectes(d) {
+    var c = d.camps_fluxos || ["origen", "desti", "vots", "pct_origen"];
+    d.fluxos = d.fluxos.map(function (f) {
+      if (!Array.isArray(f)) return f;
+      var o = {}; c.forEach(function (k, i) { o[k] = f[i]; }); return o;
+    });
+    TOT = { o: {}, d: {} };
+    d.fluxos.forEach(function (f) {
+      TOT.o[f.origen] = (TOT.o[f.origen] || 0) + f.vots;
+      TOT.d[f.desti] = (TOT.d[f.desti] || 0) + f.vots;
+    });
+    Object.assign(TOT.o, d.vots_2023 || {});   // resultats reals
+    Object.assign(TOT.d, d.vots_2026 || {});
+    return d;
+  }
+  var json = function (u) { return fetch(u).then(function (r) { return r.json(); }); };
+  Promise.all([json("dades/fluxos_2023_2026.json"), json("dades/perfils.json")])
+    .then(function (r) {
+      DATA = aObjectes(r[0]); PERF = r[1];
+      omple(); controls(); dibuixa(); detall(); taula();
+      controlsPerfil(); dibuixaPerfil();
+      var t; window.addEventListener("resize", function () {
+        clearTimeout(t); t = setTimeout(function () { dibuixa(); dibuixaPerfil(); }, 120);
+      });
     })
-    .catch(function () {
+    .catch(function (e) {
       document.getElementById("peu").textContent = "No s'han pogut carregar les dades.";
+      if (window.console) console.error(e);
     });
 })();
 </script>
