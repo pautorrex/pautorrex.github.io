@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ca">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -45,6 +45,14 @@
   .section-copy{display:block;}
   .section-line{display:block;width:40px;height:3px;background:var(--accent);margin-top:8px;}
 
+  .hero-bg{position:relative;overflow:hidden;isolation:isolate;border-bottom:1px solid var(--border);}
+  /* el fons s'amplia un 6% per banda per amagar la vora negra de l'escaneig */
+  .hero-bg::before{content:'';position:absolute;inset:-6%;z-index:-1;background:linear-gradient(90deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.88) 45%,rgba(255,255,255,.55) 100%),url('map.jpg') center/cover no-repeat;}
+  .hero-credit{position:absolute;right:14px;bottom:10px;font-family:'Arial',sans-serif;font-size:.68rem;color:var(--muted);background:rgba(255,255,255,.75);padding:2px 6px;border-radius:4px;}
+  @media(max-width:700px){
+    .hero-bg::before{background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,.9)),url('map.jpg') center/cover no-repeat;}
+    .hero-credit{position:static;display:block;margin:0 1rem .75rem;text-align:right;background:none;padding:0;font-size:.62rem;}
+  }
   #hero{min-height:80vh;display:flex;flex-direction:column;justify-content:center;max-width:860px;margin:0 auto;padding:4rem 2rem;}
   .hero-tag{font-family:'Arial',sans-serif;font-size:.85rem;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin-bottom:1rem;}
   #hero h1{font-size:clamp(2.2rem,5vw,3.2rem);color:var(--navy);line-height:1.15;margin-bottom:1rem;word-wrap:break-word;}
@@ -269,6 +277,7 @@
   </div>
 </nav>
 
+<div class="hero-bg">
 <section id="hero">
   <div class="hero-tag" data-i="hero_tag">Political Scientist · Lecturer · Researcher</div>
   <h1>Pau Torres</h1>
@@ -278,21 +287,23 @@
     <a href="#contact" class="btn btn-outline" data-i="hero_btn2">Get in touch</a>
   </div>
 </section>
+<span class="hero-credit" data-i="hero_credit">Map: J. Gabrys, <em>Carte ethnographique de l'Europe</em>, 1918 · Cartoteca de Catalunya, ICGC</span>
+</div>
 
 <div class="acad-section" id="about">
   <h2 class="sh"><span class="section-copy" data-i="about_title">About me</span><span class="section-line"></span></h2>
   <div class="about-grid">
     <div class="about-bio" data-i="about_bio">I am a Lecturer (Professor Lector) in Political Science at the Universitat Oberta de Catalunya (UOC). I work on comparative politics, nationalism, territorial identities, nation-building, multilevel governance and decentralization. My research combines qualitative and quantitative methods to examine how education, literacy, insularity and generational change shape political identities in stateless nations.<br><br>I hold a PhD in Political Science from Universitat Pompeu Fabra, with the dissertation <em>Nationalism and Territorial Identities: Understanding the Influence of Education and Insularity</em>, supervised by Marc Sanjaume-Calvet. During my PhD I was a visiting researcher at Georgetown University. My work has been published in journals such as <em>Publius: The Journal of Federalism</em>, <em>Nations and Nationalism</em>, <em>Nationalities Papers</em>, <em>Territory, Politics, Governance</em> and <em>South European Society and Politics</em>.</div>
     <ul class="timeline">
-      <li><span class="year">2026–present</span>Lecturer, Universitat Oberta de Catalunya<span class="inst" data-i="inst0">Professor Lector · Political Science</span></li>
-      <li><span class="year">2024–2025</span>Visiting Researcher, Georgetown University<span class="inst" data-i="inst1">Research stay · Host: Laia Balcells</span></li>
-      <li><span class="year">2022–2026</span>PhD, Universitat Pompeu Fabra<span class="inst" data-i="inst2">Political Science · FI-Joan Oró predoctoral fellow</span></li>
-      <li><span class="year">2022–2023</span>Advisor, Presidency of the Government of Catalonia<span class="inst" data-i="inst6">Generalitat de Catalunya</span></li>
-      <li><span class="year">2021–2022</span>Data Technician, CSASE<span class="inst" data-i="inst7">Department of Education, Generalitat de Catalunya</span></li>
-      <li><span class="year">2021</span>Postgraduate, Universitat de Barcelona<span class="inst" data-i="inst3">Data Analysis for Social Science</span></li>
-      <li><span class="year">2019–2020</span>Master's, Universidad Autónoma de Madrid<span class="inst" data-i="inst4">Democracy and Government</span></li>
-      <li><span class="year">2018</span>Erasmus, Università di Torino<span class="inst"></span></li>
-      <li><span class="year">2015–2019</span>Degree, Universitat de Barcelona<span class="inst" data-i="inst5">Political Science</span></li>
+      <li><span class="year" data-i="yr_now">2026–present</span><span data-i="r0">Lecturer, Universitat Oberta de Catalunya</span><span class="inst" data-i="inst0">Professor Lector · Political Science</span></li>
+      <li><span class="year">2024–2025</span><span data-i="r1">Visiting Researcher, Georgetown University</span><span class="inst" data-i="inst1">Research stay · Host: Laia Balcells</span></li>
+      <li><span class="year">2022–2026</span><span data-i="r2">PhD, Universitat Pompeu Fabra</span><span class="inst" data-i="inst2">Political Science · FI-Joan Oró predoctoral fellow</span></li>
+      <li><span class="year">2022–2023</span><span data-i="r6">Advisor, Presidency of the Government of Catalonia</span><span class="inst" data-i="inst6">Generalitat de Catalunya</span></li>
+      <li><span class="year">2021–2022</span><span data-i="r7">Data Technician, CSASE</span><span class="inst" data-i="inst7">Department of Education, Generalitat de Catalunya</span></li>
+      <li><span class="year">2021</span><span data-i="r3">Postgraduate, Universitat de Barcelona</span><span class="inst" data-i="inst3">Data Analysis for Social Science</span></li>
+      <li><span class="year">2019–2020</span><span data-i="r4">Master's, Universidad Autónoma de Madrid</span><span class="inst" data-i="inst4">Democracy and Government</span></li>
+      <li><span class="year">2018</span><span data-i="r8">Erasmus, Università di Torino</span><span class="inst"></span></li>
+      <li><span class="year">2015–2019</span><span data-i="r5">Degree, Universitat de Barcelona</span><span class="inst" data-i="inst5">Political Science</span></li>
     </ul>
   </div>
 </div>
@@ -369,11 +380,11 @@
 <div class="acad-section" id="teaching">
   <h2 class="sh"><span class="section-copy" data-i="teach_title">Teaching</span><span class="section-line"></span></h2>
   <ul class="teaching-list">
-    <li>Seminars: <em data-i="t1">Theory of Political Institutions</em><span class="t-year">2024–2025 · BA Political Science, UPF</span></li>
-    <li>Seminars: <em data-i="t2">Economics and Democracy</em><span class="t-year">2024–2025 · BA Political Science, UPF</span></li>
-    <li><em data-i="t3">Society and Politics in Contemporary Spain</em><span class="t-year">2024 &amp; 2025 · Summer School, UPF</span></li>
-    <li>Seminars: <em data-i="t4">Quantitative Methods IV</em><span class="t-year">2023–2024 · BA Political Science, UPF</span></li>
-    <li>Seminars: <em data-i="t5">Comparative Politics II</em><span class="t-year">2023–2024 · BA Political Science, UPF</span></li>
+    <li><span data-i="sem">Seminars:</span> <em data-i="t1">Theory of Political Institutions</em><span class="t-year">2024–2025 · <span data-i="ba_upf">BA Political Science, UPF</span></span></li>
+    <li><span data-i="sem">Seminars:</span> <em data-i="t2">Economics and Democracy</em><span class="t-year">2024–2025 · <span data-i="ba_upf">BA Political Science, UPF</span></span></li>
+    <li><em data-i="t3">Society and Politics in Contemporary Spain</em><span class="t-year" data-i="ss_upf">2024 &amp; 2025 · Summer School, UPF</span></li>
+    <li><span data-i="sem">Seminars:</span> <em data-i="t4">Quantitative Methods IV</em><span class="t-year">2023–2024 · <span data-i="ba_upf">BA Political Science, UPF</span></span></li>
+    <li><span data-i="sem">Seminars:</span> <em data-i="t5">Comparative Politics II</em><span class="t-year">2023–2024 · <span data-i="ba_upf">BA Political Science, UPF</span></span></li>
   </ul>
 </div>
 
@@ -381,12 +392,12 @@
   <h2 class="sh"><span class="section-copy" data-i="talks_title">Conferences &amp; Projects</span><span class="section-line"></span></h2>
   <h3 class="sub-h" data-i="talks_conf">Conference presentations</h3>
   <ul class="teaching-list">
-    <li>"Trends of (Post)colonial Self-determination in a Context of Democratic Backsliding"<span class="t-year">ECPR Joint Sessions of Workshops · Innsbruck · April 2026</span></li>
-    <li>"Readers and Newspapers in the Spread of Stateless Nationalisms in Europe"<span class="t-year">CES Conference · Philadelphia · June 2025</span></li>
-    <li>"Claiming the 'Natural' Borders? Insularism, Islandness, and the Framing of Territorial Demands"<span class="t-year">Islands and Island Studies 2025 · Jersey · June 2025</span></li>
-    <li>"The Role of the Printed Public Sphere in the Spread of Stateless Nationalisms"<span class="t-year">ASEN Conference · Budapest · April 2025</span></li>
-    <li>"The Impact of Educational Decentralization on Citizens' Electoral and Territorial Preferences"<span class="t-year">ECPR General Conference · Dublin · August 2024</span></li>
-    <li>"From CiU to Junts: A Story of Adaptation? Reviewing 45 Years of Party Change"<span class="t-year">ECPR General Conference · Dublin · August 2024</span></li>
+    <li>"Trends of (Post)colonial Self-determination in a Context of Democratic Backsliding"<span class="t-year">ECPR Joint Sessions of Workshops · Innsbruck · <span data-i="d_apr26">April 2026</span></span></li>
+    <li>"Readers and Newspapers in the Spread of Stateless Nationalisms in Europe"<span class="t-year">CES Conference · Philadelphia · <span data-i="d_jun25">June 2025</span></span></li>
+    <li>"Claiming the 'Natural' Borders? Insularism, Islandness, and the Framing of Territorial Demands"<span class="t-year">Islands and Island Studies 2025 · Jersey · <span data-i="d_jun25">June 2025</span></span></li>
+    <li>"The Role of the Printed Public Sphere in the Spread of Stateless Nationalisms"<span class="t-year">ASEN Conference · Budapest · <span data-i="d_apr25">April 2025</span></span></li>
+    <li>"The Impact of Educational Decentralization on Citizens' Electoral and Territorial Preferences"<span class="t-year">ECPR General Conference · Dublin · <span data-i="d_aug24">August 2024</span></span></li>
+    <li>"From CiU to Junts: A Story of Adaptation? Reviewing 45 Years of Party Change"<span class="t-year">ECPR General Conference · Dublin · <span data-i="d_aug24">August 2024</span></span></li>
   </ul>
   <h3 class="sub-h" data-i="talks_proj">Research projects</h3>
   <ul class="teaching-list">
@@ -480,7 +491,7 @@ const posts = [
   {
     id:1, tag:{en:"Politics",ca:"Política"},
     title:{en:"Why nationalism is not what you think",ca:"Per què el nacionalisme no és el que creus"},
-    date:"10 April 2025",
+    date:{en:"10 April 2025",ca:"10 d'abril de 2025"},
     excerpt:{
       en:"Most people treat nationalism as a pathology. Political scientists know it is something far more ordinary — and far more interesting.",
       ca:"La majoria de la gent tracta el nacionalisme com una patologia. Els politòlegs saben que és alguna cosa molt més ordinària — i molt més interessant."
@@ -493,7 +504,7 @@ const posts = [
   {
     id:2, tag:{en:"Academia",ca:"Acadèmia"},
     title:{en:"On doing a PhD: what nobody tells you",ca:"Sobre fer un doctorat: el que ningú et diu"},
-    date:"14 January 2025",
+    date:{en:"14 January 2025",ca:"14 de gener de 2025"},
     excerpt:{
       en:"After two years as a PhD researcher, I have learned things about academic life that no handbook prepares you for.",
       ca:"Després de dos anys com a investigador predoctoral, he après coses sobre la vida acadèmica que cap manual et prepara per afrontar."
@@ -505,7 +516,7 @@ const posts = [
   }
 ];
 
-let lang = 'en';
+let lang = 'ca';
 let currentPost = null;
 
 const T = {
@@ -514,10 +525,17 @@ const T = {
     hero_tag:"Political Scientist · Lecturer · Researcher",
     hero_sub:"Lecturer in Political Science · Universitat Oberta de Catalunya",
     hero_btn1:"View CV", hero_btn2:"Get in touch",
+    hero_credit:"Map: J. Gabrys, <em>Carte ethnographique de l'Europe</em>, 1918 · Cartoteca de Catalunya, ICGC",
     about_title:"About me",
     about_bio:`I am a Lecturer (Professor Lector) in Political Science at the Universitat Oberta de Catalunya (UOC). I work on comparative politics, nationalism, territorial identities, nation-building, multilevel governance and decentralization. My research combines qualitative and quantitative methods to examine how education, literacy, insularity and generational change shape political identities in stateless nations.<br><br>I hold a PhD in Political Science from Universitat Pompeu Fabra, with the dissertation <em>Nationalism and Territorial Identities: Understanding the Influence of Education and Insularity</em>, supervised by Marc Sanjaume-Calvet. During my PhD I was a visiting researcher at Georgetown University. My work has been published in journals such as <em>Publius: The Journal of Federalism</em>, <em>Nations and Nationalism</em>, <em>Nationalities Papers</em>, <em>Territory, Politics, Governance</em> and <em>South European Society and Politics</em>.`,
     inst0:"Professor Lector · Political Science", inst1:"Research stay · Host: Laia Balcells",
     inst6:"Generalitat de Catalunya", inst7:"Department of Education, Generalitat de Catalunya",
+    yr_now:"2026–present",
+    r0:"Lecturer, Universitat Oberta de Catalunya", r1:"Visiting Researcher, Georgetown University", r2:"PhD, Universitat Pompeu Fabra",
+    r3:"Postgraduate, Universitat de Barcelona", r4:"Master's, Universidad Autónoma de Madrid", r5:"Degree, Universitat de Barcelona",
+    r6:"Advisor, Presidency of the Government of Catalonia", r7:"Data Technician, CSASE", r8:"Erasmus, Università di Torino",
+    sem:"Seminars:", ba_upf:"BA Political Science, UPF", ss_upf:"2024 &amp; 2025 · Summer School, UPF",
+    d_apr26:"April 2026", d_jun25:"June 2025", d_apr25:"April 2025", d_aug24:"August 2024",
     talks_title:"Conferences &amp; Projects", talks_conf:"Conference presentations", talks_proj:"Research projects", talks_awards:"Grants &amp; awards",
     proj_meta:"Research team member · PI: Marc Sanjaume-Calvet (UPF) · Institut d'Estudis de l'Autogovern, Generalitat de Catalunya (PRE223/25/000009) · 2025",
     award1:"FI-Joan Oró predoctoral fellowship", award2:"Grant for an international research stay", inst2:"Political Science · FI-Joan Oró predoctoral fellow", inst3:"Data Analysis for Social Science", inst4:"Democracy and Government", inst5:"Political Science",
@@ -556,10 +574,17 @@ const T = {
     hero_tag:"Politòleg · Professor · Investigador",
     hero_sub:"Professor lector de Ciència Política · Universitat Oberta de Catalunya",
     hero_btn1:"Veure CV", hero_btn2:"Contacta'm",
+    hero_credit:"Mapa: J. Gabrys, <em>Carte ethnographique de l'Europe</em>, 1918 · Cartoteca de Catalunya, ICGC",
     about_title:"Sobre mi",
     about_bio:`Sóc professor lector de Ciència Política a la Universitat Oberta de Catalunya (UOC). Treballo sobre política comparada, nacionalisme, identitats territorials, construcció nacional, governança multinivell i descentralització. La meva recerca combina mètodes qualitatius i quantitatius per examinar com l'educació, l'alfabetització, la insularitat i el canvi generacional configuren les identitats polítiques en nacions sense estat.<br><br>Sóc doctor en Ciència Política per la Universitat Pompeu Fabra amb la tesi <em>Nationalism and Territorial Identities: Understanding the Influence of Education and Insularity</em>, dirigida per Marc Sanjaume-Calvet. Durant el doctorat vaig ser investigador visitant a la Georgetown University. He publicat en revistes com <em>Publius: The Journal of Federalism</em>, <em>Nations and Nationalism</em>, <em>Nationalities Papers</em>, <em>Territory, Politics, Governance</em> i <em>South European Society and Politics</em>.`,
     inst0:"Professor lector · Ciència Política", inst1:"Estada de recerca · Supervisió: Laia Balcells", inst2:"Ciència Política · Becari predoctoral FI-Joan Oró",
     inst6:"Generalitat de Catalunya", inst7:"Departament d'Educació, Generalitat de Catalunya",
+    yr_now:"2026–actualitat",
+    r0:"Professor lector, Universitat Oberta de Catalunya", r1:"Investigador visitant, Georgetown University", r2:"Doctorat, Universitat Pompeu Fabra",
+    r3:"Postgrau, Universitat de Barcelona", r4:"Màster, Universidad Autónoma de Madrid", r5:"Grau, Universitat de Barcelona",
+    r6:"Assessor, Presidència de la Generalitat de Catalunya", r7:"Tècnic de dades, CSASE", r8:"Erasmus, Università di Torino",
+    sem:"Seminaris:", ba_upf:"Grau en Ciència Política, UPF", ss_upf:"2024 i 2025 · Escola d'Estiu, UPF",
+    d_apr26:"abril de 2026", d_jun25:"juny de 2025", d_apr25:"abril de 2025", d_aug24:"agost de 2024",
     talks_title:"Congressos i projectes", talks_conf:"Comunicacions a congressos", talks_proj:"Projectes de recerca", talks_awards:"Beques i premis",
     proj_meta:"Membre de l'equip de recerca · IP: Marc Sanjaume-Calvet (UPF) · Institut d'Estudis de l'Autogovern, Generalitat de Catalunya (PRE223/25/000009) · 2025",
     award1:"Beca predoctoral FI-Joan Oró", award2:"Ajut per a una estada de recerca internacional", inst3:"Anàlisi de dades per a ciències socials", inst4:"Democràcia i Govern", inst5:"Ciències Polítiques",
@@ -622,7 +647,7 @@ function renderBlogList() {
       <div class="blog-card-tag">${p.tag[lang]}</div>
       <h2>${p.title[lang]}</h2>
       <p class="excerpt">${p.excerpt[lang]}</p>
-      <div class="blog-card-meta">${p.date} &nbsp;·&nbsp; <span class="read-more">${t.blog_read}</span></div>
+      <div class="blog-card-meta">${p.date[lang]} &nbsp;·&nbsp; <span class="read-more">${t.blog_read}</span></div>
     </div>`).join('');
 }
 
@@ -633,7 +658,7 @@ function renderPost(id) {
     <button class="post-back" onclick="showView('blog')">← ${T[lang].blog_back_list}</button>
     <div class="post-tag">${p.tag[lang]}</div>
     <h1 class="post-title">${p.title[lang]}</h1>
-    <div class="post-meta">${p.date}</div>
+    <div class="post-meta">${p.date[lang]}</div>
     <div class="post-body">${p.body[lang]}</div>`;
 }
 
@@ -737,7 +762,7 @@ document.getElementById('contactForm').addEventListener('submit', async e => {
   }
 });
 
-applyLang('en');
+applyLang(lang);
 showView('academic');
 </script>
 </body>
