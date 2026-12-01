@@ -89,13 +89,13 @@ fan servir tal qual i les que han canviat s'agreguen al grup mínim que les cont
 | PP | **94,9** | 0,4 | 2,7 | 0,2 | 0,5 |
 | PSOE | 7,7 | **74,6** | 7,8 | 0,2 | 0,4 |
 | Vox | 3,9 | 0,1 | **94,3** | 0,0 | 0,0 |
-| Sumar | 1,2 | 11,8 | 0,8 | **82,7** | 0,7 |
+| Sumar Més | 1,2 | 11,8 | 0,8 | **82,7** | 0,7 |
 | Abstenció | 2,9 | 11,1 | 7,4 | 1,1 | **73,6** |
 
 (PSOE → blanc i nul 5,7% i PSOE → SALF 2,2% no surten a la taula.)
 
 **Robustesa.** `lphom` i `tslphom` difereixen com a molt 4,2 punts. Per municipis
-(67 unitats) canvien bastant les files petites i alguns fluxos mitjans: Sumar → PSOE
+(67 unitats) canvien bastant les files petites i alguns fluxos mitjans: Sumar Més → PSOE
 passa d'11,8% a 2,2% i PP → Vox de 2,7% a 10,2%. Les files **Altres**, **Blanc i nul**
 i **Nous al cens** són poc fiables (pocs vots, molt sensibles a les unitats): no s'han
 d'interpretar. Són estimacions ecològiques, no fluxos observats, i no tenen intervals
@@ -109,7 +109,7 @@ massa potència estadística.
 - Sumant les matrius per unitat de `tslphom` (`VTM.votes.units`), les illes quadren amb
   els seus resultats però copien la matriu de Balears (p. ex. Altres → PSOE 44,7% a totes).
 - Estimant cada illa per separat, Menorca (55 unitats) i Eivissa (74) donen fluxos
-  inversemblants (Eivissa: Sumar → Vox 24%; Menorca: Vox → PP 12%). Formentera (6) no
+  inversemblants (Eivissa: Sumar Més → Vox 24%; Menorca: Vox → PP 12%). Formentera (6) no
   es pot estimar. Mallorca (527) surt pràcticament igual que Balears.
 
 ## Tipus de secció (`04_perfils.R`)
@@ -121,7 +121,7 @@ massa potència estadística.
   unitat agrupa seccions, mitjana ponderada per població. 1 unitat sense renda i 1 sense
   prestacions (secret estadístic): queden fora d'aquella variable.
 - Quintils d'unitats (mida igual). Per grup: % de vot sobre vàlids (candidatures + blanc)
-  i participació, el 29-N i canvi en punts respecte a 2023 (Ara Més Front Ampli vs Sumar;
+  i participació, el 29-N i canvi en punts respecte a 2023 (Ara Més Front Ampli vs Sumar Més;
   SALF no es presentava). Interval del 95% per bootstrap d'unitats (1.000 rèpliques).
 - Diferències entre el 5è i el 1r quintil (vot del 29-N, punts):
 
@@ -150,15 +150,16 @@ massa potència estadística.
   de partit, línies amb interval del 95%, etiquetes directes i taula. La participació va
   en un gràfic a part (una sola escala per gràfic).
 - Colors (validats per a daltonisme amb `--pairs all`): PP `#1A5FA8`, PSOE `#B8192F`,
-  Vox `#7DBE3C`, Sumar / Ara Més Front Ampli `#D873B8`, SALF `#A87A0C`; la resta, grisos.
-  Vox i Sumar no arriben a 3:1 de contrast amb el fons: per això totes les barres
+  Vox `#7DBE3C`, Sumar Més / Ara Més Front Ampli `#D873B8`, SALF `#A87A0C`; la resta, grisos.
+  Vox i Sumar Més no arriben a 3:1 de contrast amb el fons: per això totes les barres
   porten etiqueta i hi ha la taula.
 - Per provar-la en local cal un servidor (el `fetch` no funciona amb `file://`), per
   exemple `python -m http.server` des de l'arrel del repositori.
 
 ## Següents passos
 
-1. Verificar `partits_balears.csv` (on va Més a 2016 i 2023; el 2026 és Ara Més Front Ampli).
+1. Verificar `partits_balears.csv` per a 2016 i 2019 (on va Més). El 2023 la candidatura a
+   Balears era Sumar Més (inclou Més) i el 2026 és Ara Més Front Ampli.
 2. Intervals de confiança de la matriu (`confidence_intervals_pjk`).
 3. Estudis i habitatges no principals per secció, si l'INE publica el diccionari del cens 2021.
 4. Model `xgboost` + SHAP del canvi de vot per secció.

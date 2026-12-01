@@ -154,7 +154,7 @@
       <li style="--c:#1A5FA8"><span class="qui">El PP</span> guanya amb el <span data-pv="PP">…</span> dels vots, <span data-dv="PP|PP">…</span> més que el 2023. Reté el <span data-p="PP|PP">…</span> dels seus votants i en pren uns <span data-v="PSOE|PP">…</span> al PSOE.</li>
       <li style="--c:#B8192F"><span class="qui">El PSOE</span> suma vots però perd <span data-pc="PSOE">…</span> punts. S'estima que uns <span data-vs="PSOE|PP;PSOE|Vox">…</span> votants seus se'n van al PP i a Vox, i que n'hi arriben uns <span data-v="Abstenció|PSOE">…</span> que s'havien abstingut.</li>
       <li style="--c:#7DBE3C"><span class="qui">Vox</span> és qui més creix: <span data-pc="Vox">…</span> punts, fins al <span data-pv="Vox">…</span>. Hi arriben uns <span data-v="Abstenció|Vox">…</span> electors que el 2023 no van votar i uns <span data-v="PSOE|Vox">…</span> que havien votat el PSOE.</li>
-      <li style="--c:#D873B8"><span class="qui">Ara Més Front Ampli</span> queda <span data-pc="Ara Més Front Ampli">…</span> punts per sota del que va treure Sumar. En conserva el <span data-p="Sumar|Ara Més Front Ampli">…</span> del vot, i un <span data-p="Sumar|PSOE">…</span> passa al PSOE.</li>
+      <li style="--c:#D873B8"><span class="qui">Ara Més Front Ampli</span> queda <span data-pc="Ara Més Front Ampli">…</span> punts per sota del que va treure Sumar Més el 2023. En conserva el <span data-p="Sumar Més|Ara Més Front Ampli">…</span> del vot, i un <span data-p="Sumar Més|PSOE">…</span> passa al PSOE.</li>
       <li style="--c:#5E6672"><span class="qui">La participació</span> puja <span data-pc="Participació">…</span> punts, fins al <span data-pv="Participació">…</span>, i puja més als barris amb menys renda (<span data-qs="renda|canvi|Participació|1">…</span>) que als més rics (<span data-qs="renda|canvi|Participació|5">…</span>).</li>
     </ul>
   </header>
@@ -214,7 +214,7 @@
       <p>Ningú sap què va votar cada persona, però sí què es va votar a cada secció censal. Comparant els resultats de les <span data-unitats>662</span> unitats de les Illes Balears en les dues eleccions es pot estimar la matriu de traspassos que explica millor tots els canvis alhora, el que es coneix com a inferència ecològica. S'ha fet amb el mètode <code>tslphom</code> del paquet d'R <a href="https://cran.r-project.org/package=lphom">lphom</a> (Pavía i Romero), que parteix d'una matriu per a tot l'arxipèlag i l'ajusta a cada secció, i que estima a part els electors que entren i surten del cens. L'índex d'error (HETe) és de <span data-hete>4,97</span>.</p>
       <p>Les seccions s'han emparellat entre les dues eleccions: les 48 que s'han dividit, han desaparegut o han canviat més d'un 15% de cens s'han ajuntat dins del seu districte. El vot de l'estranger (CERA) no s'inclou i el cens és el de residents.</p>
       <p>L'estimació només es fa per al conjunt de Balears. Fora de Mallorca hi ha massa poques seccions (55 a Menorca, 74 a Eivissa i 6 a Formentera) per fer-la illa per illa sense perdre potència estadística; es va provar i sortien fluxos inversemblants.</p>
-      <p>Els fluxos grans són estables: amb una sola matriu (<code>lphom</code>) els resultats canvien com a molt 4 punts. Els mitjans ho són menys. Si es fa per municipis en lloc de seccions, per exemple, el pas de Sumar al PSOE baixa de l'11,8% al 2,2%. Els fluxos no tenen intervals de confiança.</p>
+      <p>Els fluxos grans són estables: amb una sola matriu (<code>lphom</code>) els resultats canvien com a molt 4 punts. Els mitjans ho són menys. Si es fa per municipis en lloc de seccions, per exemple, el pas de Sumar Més al PSOE baixa de l'11,8% al 2,2%. Els fluxos no tenen intervals de confiança.</p>
       <p>Per a l'anàlisi per barris, el vot de cada grup és la suma dels vots de les seves seccions, sobre vots vàlids, i la franja de cada línia és l'interval del 95%, calculat per <i>bootstrap</i> amb 1.000 rèpliques. Quan una unitat agrupa seccions, el seu valor és la mitjana ponderada per població. SALF no es presentava el 2023, i per això el seu canvi és tot el seu vot.</p>
       <p>Fonts: resultats oficials de juliol de 2023 per secció del <a href="https://doi.org/10.7910/DVN/0GPRYW">Spanish Electoral Archive</a> (Pavía, Aybar i Pérez, CC-BY 4.0); resultats provisionals del 29-N per secció d'<a href="https://www.eldiario.es/">elDiario.es</a>, que coincideixen exactament amb l'arxiu oficial quan es comparen per a 2023; renda i població de l'<a href="https://ine.es/dyngs/Prensa/ADRH2024.htm">Atles de distribució de renda de les llars</a> de l'INE (2024).</p>
     </div>
@@ -228,7 +228,7 @@
   // Colors validats per a daltonisme (vegeu _analisi/README.md). La identitat no depèn
   // només del color: cada sèrie porta l'etiqueta al costat i hi ha les taules.
   var COLOR = {
-    "PP": "#1A5FA8", "PSOE": "#B8192F", "Vox": "#7DBE3C", "Sumar": "#D873B8",
+    "PP": "#1A5FA8", "PSOE": "#B8192F", "Vox": "#7DBE3C", "Sumar Més": "#D873B8",
     "Ara Més Front Ampli": "#D873B8", "SALF": "#A87A0C", "Altres": "#8B9099",
     "Blanc i nul": "#B3B8C0", "Abstenció": "#5E6672", "Participació": "#5E6672",
     "Nous al cens": "#C4C8CE", "Surten del cens": "#C4C8CE"
@@ -240,12 +240,12 @@
     { id: "PP", nom: "PP", o: "PP", d: "PP" },
     { id: "PSOE", nom: "PSOE", o: "PSOE", d: "PSOE" },
     { id: "Vox", nom: "Vox", o: "Vox", d: "Vox" },
-    { id: "AMFA", nom: "Sumar → Ara Més Front Ampli", o: "Sumar", d: "Ara Més Front Ampli" },
+    { id: "AMFA", nom: "Sumar Més → Ara Més Front Ampli", o: "Sumar Més", d: "Ara Més Front Ampli" },
     { id: "SALF", nom: "SALF", d: "SALF" },
     { id: "Abst", nom: "Abstenció", o: "Abstenció", d: "Abstenció" }
   ];
   var LLINDAR = 1000;
-  var mateix = function (o, d) { return o === d || (o === "Sumar" && d === "Ara Més Front Ampli"); };
+  var mateix = function (o, d) { return o === d || (o === "Sumar Més" && d === "Ara Més Front Ampli"); };
 
   var num = function (n) { return (n < 0 ? "−" : "") + String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
   var aprox = function (n) { return n >= 1000 ? num(Math.round(n / 100) * 100) : num(Math.round(n / 10) * 10); };
@@ -592,7 +592,7 @@
     linies_(document.getElementById("perfil-partits"), v, t, PARTITS_P, 320);
     linies_(document.getElementById("perfil-part"), v, t, ["Participació"], 170);
     document.getElementById("perfil-peu").textContent =
-      (t === "vot" ? "% de vot sobre vots vàlids a cada grup de seccions." : "Diferència en punts entre el % de vot del 29-N i el de juliol de 2023 (Ara Més Front Ampli es compara amb Sumar).") +
+      (t === "vot" ? "% de vot sobre vots vàlids a cada grup de seccions." : "Diferència en punts entre el % de vot del 29-N i el de juliol de 2023 (Ara Més Front Ampli es compara amb Sumar Més).") +
       " La franja és l'interval del 95%. Basat en " + num(v.unitats) + " unitats.";
     taulaPerfil(v, t);
   }

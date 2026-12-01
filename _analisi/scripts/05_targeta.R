@@ -21,9 +21,9 @@ f <- as.data.frame(d$fluxos, stringsAsFactors = FALSE)
 names(f) <- unlist(d$camps_fluxos)
 f$vots <- as.numeric(f$vots)
 
-COLOR <- c("PP" = "#1A5FA8", "PSOE" = "#B8192F", "Vox" = "#7DBE3C", "Sumar" = "#D873B8",
+COLOR <- c("PP" = "#1A5FA8", "PSOE" = "#B8192F", "Vox" = "#7DBE3C", "Sumar Més" = "#D873B8",
            "Ara Més Front Ampli" = "#D873B8", "SALF" = "#A87A0C", "Abstenció" = "#5E6672")
-ORIG <- c("PP", "PSOE", "Vox", "Sumar", "Abstenció")
+ORIG <- c("PP", "PSOE", "Vox", "Sumar Més", "Abstenció")
 DEST <- c("PP", "PSOE", "Vox", "Ara Més Front Ampli", "SALF", "Abstenció")
 f <- f[f$origen %in% ORIG & f$desti %in% DEST & f$vots >= 3000, ]
 

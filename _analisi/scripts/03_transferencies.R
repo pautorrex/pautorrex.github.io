@@ -53,7 +53,7 @@ e1 <- agrupa(e1, "G2023")
 e2 <- agrupa(e2, "G2026")
 
 # noms per mostrar (el grup ESQUERRA té nom diferent a cada elecció)
-noms1 <- c(PP = "PP", PSOE = "PSOE", VOX = "Vox", ESQUERRA = "Sumar", ALTRES = "Altres",
+noms1 <- c(PP = "PP", PSOE = "PSOE", VOX = "Vox", ESQUERRA = "Sumar Més", ALTRES = "Altres",
            BLANC_NUL = "Blanc i nul", ABSTENCIO = "Abstenció")
 noms2 <- c(PP = "PP", PSOE = "PSOE", VOX = "Vox", ESQUERRA = "Ara Més Front Ampli", SALF = "SALF",
            ALTRES = "Altres", BLANC_NUL = "Blanc i nul", ABSTENCIO = "Abstenció")
