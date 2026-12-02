@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap"/>
 <style>
-  /* Paleta de paper i tinta; l'accent és el vermell maó del mapa */
+  /* Fons blanc i tinta; l'accent és el vermell maó del mapa */
   :root{
-    --paper:#f5f1e8;--ink:#1f1c17;--muted:#6f675b;--rule:#d8cfbe;
+    --paper:#fff;--ink:#1f1c17;--muted:#6f675b;--rule:#d8cfbe;
     --accent:#9a3324;--accent-dark:#6e2117;
     --serif:'Newsreader','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
   }
@@ -26,7 +26,7 @@
   #view-post{display:none;}
 
   /* ---------- NAVIGATION (acadèmic i blog) ---------- */
-  nav.acad-nav,nav.blog-nav{position:sticky;top:0;z-index:100;background:rgba(245,241,232,.95);border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;height:60px;}
+  nav.acad-nav,nav.blog-nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;height:60px;}
   .nav-logo,.blog-nav-logo{font-size:1.15rem;font-weight:500;color:var(--ink);}
   .blog-nav-logo span{font-style:italic;color:var(--muted);}
   .nav-links{display:flex;gap:1.6rem;align-items:center;}
@@ -47,8 +47,8 @@
   /* ---------- HERO ---------- */
   .hero-bg{position:relative;overflow:hidden;isolation:isolate;border-bottom:1px solid var(--rule);}
   /* el fons s'amplia un 6% per banda per amagar la vora negra de l'escaneig */
-  .hero-bg::before{content:'';position:absolute;inset:-6%;z-index:-1;background:linear-gradient(90deg,rgba(245,241,232,.9) 0%,rgba(245,241,232,.8) 45%,rgba(245,241,232,.42) 100%),url('map.jpg') center/cover no-repeat;}
-  .hero-credit{position:absolute;right:1rem;bottom:.7rem;font-size:.78rem;font-style:italic;color:var(--muted);background:rgba(245,241,232,.8);padding:1px 6px;}
+  .hero-bg::before{content:'';position:absolute;inset:-6%;z-index:-1;background:linear-gradient(90deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.8) 45%,rgba(255,255,255,.42) 100%),url('map.jpg') center/cover no-repeat;}
+  .hero-credit{position:absolute;right:1rem;bottom:.7rem;font-size:.78rem;font-style:italic;color:var(--muted);background:rgba(255,255,255,.8);padding:1px 6px;}
   .hero-credit em{font-style:normal;}
   #hero{min-height:64vh;display:flex;flex-direction:column;justify-content:center;max-width:1080px;margin:0 auto;padding:5rem 2.5rem;}
   #hero h1{font-size:clamp(2.8rem,7vw,5.2rem);font-weight:500;line-height:1;letter-spacing:-.015em;margin-bottom:1.1rem;}
@@ -107,11 +107,8 @@
   /* ---------- BLOG ---------- */
   #view-blog,#view-post{min-height:100vh;}
   .blog-header{max-width:720px;margin:0 auto;padding:4.5rem 2rem 1.5rem;}
-  .blog-header h1{font-size:clamp(2.4rem,6vw,3.6rem);font-weight:500;line-height:1.05;margin-bottom:.6rem;}
-  .blog-header p{font-style:italic;color:var(--muted);font-size:1.1rem;}
+  .blog-header p{font-style:italic;font-size:clamp(1.4rem,3vw,1.8rem);line-height:1.3;}
   .blog-posts{max-width:720px;margin:0 auto;padding:0 2rem 5rem;}
-  .blog-disclaimer{margin:0 0 1.5rem;}
-  .blog-disclaimer-box{font-size:.95rem;color:var(--muted);border-left:2px solid var(--accent);padding:.1rem 0 .1rem .9rem;}
   .blog-card{padding:1.5rem 0;border-bottom:1px solid var(--rule);cursor:pointer;}
   .blog-card:hover h2{color:var(--accent);}
   .blog-card-tag,.post-tag{font-variant-caps:all-small-caps;letter-spacing:.08em;color:var(--accent);margin-bottom:.3rem;}
@@ -165,7 +162,7 @@
 
     /* Hero */
     #hero{min-height:auto;padding:3.2rem 1.25rem 2.4rem;}
-    .hero-bg::before{background:linear-gradient(rgba(245,241,232,.84),rgba(245,241,232,.84)),url('map.jpg') center/cover no-repeat;}
+    .hero-bg::before{background:linear-gradient(rgba(255,255,255,.84),rgba(255,255,255,.84)),url('map.jpg') center/cover no-repeat;}
     .hero-credit{position:static;display:block;margin:0 1.25rem .8rem;text-align:right;background:none;padding:0;font-size:.72rem;}
 
     /* Sections */
@@ -193,10 +190,10 @@
   </button>
   <div class="nav-links" id="navLinks">
     <a href="#about" data-i="nav_about">About</a>
+    <a href="#research" data-i="nav_res">Research</a>
     <a href="#publications" data-i="nav_pub">Publications</a>
     <a href="#teaching" data-i="nav_teach">Teaching</a>
     <a href="#talks" data-i="nav_talks">Conferences</a>
-    <a href="#research" data-i="nav_res">Research</a>
     <a href="#contact" data-i="nav_contact">Contact</a>
     <button class="blog-nav-btn" id="goToBlog" data-i="nav_blog">Blog</button>
     <button class="lang-btn" id="langBtn">CA</button>
@@ -230,6 +227,24 @@
       <li><span class="year">2019–2020</span><span data-i="r4">Master's, Universidad Autónoma de Madrid</span><span class="inst" data-i="inst4">Democracy and Government</span></li>
       <li><span class="year">2015–2019</span><span data-i="r5">Degree, Universitat de Barcelona</span><span class="inst" data-i="inst5">Political Science</span></li>
     </ul>
+  </div>
+</div>
+
+<div class="acad-section" id="research">
+  <h2 class="sh"><span class="section-copy" data-i="res_title">Research Interests</span><span class="section-line"></span></h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <h3 data-i="proj1_title">Territorial Identities</h3>
+      <p data-i="proj1_desc">Studying how territorial and national identities form and evolve, with a focus on stateless nations in Spain and Europe.</p>
+    </div>
+    <div class="project-card">
+      <h3 data-i="proj2_title">Secessionism &amp; Nationalism</h3>
+      <p data-i="proj2_desc">Examining the causes and dynamics of secessionist movements, generational change, and elite strategies in Catalonia and beyond.</p>
+    </div>
+    <div class="project-card">
+      <h3 data-i="proj3_title">Education &amp; Political Identity</h3>
+      <p data-i="proj3_desc">Exploring how decentralized education systems and literacy shape political identities and nationalist mobilisation.</p>
+    </div>
   </div>
 </div>
 
@@ -329,24 +344,6 @@
   </ul>
 </div>
 
-<div class="acad-section" id="research">
-  <h2 class="sh"><span class="section-copy" data-i="res_title">Research Interests</span><span class="section-line"></span></h2>
-  <div class="projects-grid">
-    <div class="project-card">
-      <h3 data-i="proj1_title">Territorial Identities</h3>
-      <p data-i="proj1_desc">Studying how territorial and national identities form and evolve, with a focus on stateless nations in Spain and Europe.</p>
-    </div>
-    <div class="project-card">
-      <h3 data-i="proj2_title">Secessionism &amp; Nationalism</h3>
-      <p data-i="proj2_desc">Examining the causes and dynamics of secessionist movements, generational change, and elite strategies in Catalonia and beyond.</p>
-    </div>
-    <div class="project-card">
-      <h3 data-i="proj3_title">Education &amp; Political Identity</h3>
-      <p data-i="proj3_desc">Exploring how decentralized education systems and literacy shape political identities and nationalist mobilisation.</p>
-    </div>
-  </div>
-</div>
-
 <div class="acad-section" id="contact">
   <h2 class="sh"><span class="section-copy" data-i="contact_title">Contact</span><span class="section-line"></span></h2>
   <div class="contact-grid">
@@ -380,8 +377,7 @@
   </div>
 </nav>
 <div class="blog-header">
-  <h1 data-i="blog_title">Writing</h1>
-  <p data-i="blog_subtitle">Personal essays, observations and ideas — separate from my academic work.</p>
+  <p data-i="blog_subtitle">Personal essays, observations and ideas</p>
 </div>
 <div class="blog-posts" id="blogList"></div>
 <footer class="blog-footer"><span data-i="blog_footer">© 2026 Pau Torres</span></footer>
@@ -468,8 +464,7 @@ const T = {
     form_ok:"Thanks! Your message has been sent.",
     footer:"© 2026 Pau Torres · Universitat Oberta de Catalunya",
     blog_word:"Blog", blog_back:"← Academic site", blog_back_list:"← All posts",
-    blog_title:"Writing", blog_subtitle:"Personal essays, observations and ideas — separate from my academic work.",
-    blog_disclaimer:"These posts are personal reflections and do not represent my academic institution.",
+    blog_subtitle:"Personal essays, observations and ideas",
     blog_read:"Read more →", blog_footer:"© 2026 Pau Torres",
     blog_empty:"New posts coming soon."
   },
@@ -516,8 +511,7 @@ const T = {
     form_ok:"Gràcies! El teu missatge s'ha enviat correctament.",
     footer:"© 2026 Pau Torres · Universitat Oberta de Catalunya",
     blog_word:"Blog", blog_back:"← Lloc acadèmic", blog_back_list:"← Tots els articles",
-    blog_title:"Escrits", blog_subtitle:"Assajos personals, observacions i idees — separats de la meva feina acadèmica.",
-    blog_disclaimer:"Aquestes publicacions són reflexions personals i no representen la meva institució acadèmica.",
+    blog_subtitle:"Assajos personals, observacions i idees",
     blog_read:"Llegir més →", blog_footer:"© 2026 Pau Torres",
     blog_empty:"Aviat hi haurà escrits nous."
   }
@@ -545,7 +539,6 @@ function applyLang(l) {
 function renderBlogList() {
   const t = T[lang];
   document.getElementById('blogList').innerHTML =
-    `<div class="blog-disclaimer"><div class="blog-disclaimer-box">${t.blog_disclaimer}</div></div>` +
     posts.map(p => `<div class="blog-card" onclick="${p.url ? `openPage('${p.url}')` : `showPost(${p.id})`}">
       <div class="blog-card-tag">${p.tag[lang]}</div>
       <h2>${p.title[lang]}</h2>
