@@ -71,6 +71,12 @@
   .timeline .inst:empty{display:none;}
 
   .pub-item{padding:1.1rem 0;border-bottom:1px solid var(--rule);}
+  /* només es veuen les 4 darreres; el botó "Mostrar més" desplega la resta */
+  .pub-list:not(.expanded) .pub-item:nth-child(n+5){display:none;}
+  .more-btn{justify-self:start;margin-top:1.4rem;background:none;border:1px solid var(--ink);border-radius:0;padding:.4rem 1.2rem;cursor:pointer;font-family:var(--serif);font-size:1.02rem;line-height:inherit;color:var(--ink);font-variant-caps:all-small-caps;letter-spacing:.08em;transition:background .2s,color .2s;}
+  .more-btn:hover{background:var(--ink);color:var(--paper);}
+  .more-btn .less-label,.more-btn[aria-expanded="true"] .more-label{display:none;}
+  .more-btn[aria-expanded="true"] .less-label{display:inline;}
   .pub-item:first-child{padding-top:0;}
   .pub-title{font-size:1.15rem;line-height:1.4;margin-bottom:.2rem;}
   .pub-meta{color:var(--muted);font-size:.98rem;line-height:1.5;word-break:break-word;}
@@ -309,6 +315,9 @@
       </div>
     </article>
   </div>
+  <button type="button" class="more-btn" id="pubMore" aria-expanded="false">
+    <span class="more-label" data-i="pub_more">Show more</span><span class="less-label" data-i="pub_less">Show less</span>
+  </button>
 </div>
 
 <div class="acad-section" id="teaching">
@@ -446,7 +455,7 @@ const T = {
     p5_title:'"A case of top-down intergovernmentalism? The Spanish bilateral cooperation commissions"',
     p6_title:'"The (re)emergence of Catalan secessionism through a generational lens"',
     p7_title:'Review of <em>Sleeping Dogs: Quebec and the Stabilization of Canadian Federalism after 1995</em>, by Andrew McDougall',
-    under_review:"Under review", forthcoming:"Forthcoming", published:"Published", book_review:"Book review", pub_link:"doi",
+    under_review:"Under review", forthcoming:"Forthcoming", published:"Published", book_review:"Book review", pub_link:"doi", pub_more:"Show more", pub_less:"Show less",
     teach_title:"Teaching",
     t1:"Theory of Political Institutions", t2:"Economics and Democracy", t3:"Society and Politics in Contemporary Spain", t4:"Quantitative Methods IV", t5:"Comparative Politics II",
     res_title:"Research Interests",
@@ -493,7 +502,7 @@ const T = {
     p5_title:'"A case of top-down intergovernmentalism? The Spanish bilateral cooperation commissions"',
     p6_title:'"The (re)emergence of Catalan secessionism through a generational lens"',
     p7_title:'Ressenya de <em>Sleeping Dogs: Quebec and the Stabilization of Canadian Federalism after 1995</em>, d\'Andrew McDougall',
-    under_review:"En revisió", forthcoming:"En premsa", published:"Publicat", book_review:"Ressenya", pub_link:"doi",
+    under_review:"En revisió", forthcoming:"En premsa", published:"Publicat", book_review:"Ressenya", pub_link:"doi", pub_more:"Mostrar més", pub_less:"Mostrar menys",
     teach_title:"Docència",
     t1:"Teoria de les institucions polítiques", t2:"Economia i democràcia", t3:"Societat i política a l'Espanya contemporània", t4:"Mètodes Quantitatius IV", t5:"Política Comparada II",
     res_title:"Interessos de recerca",
@@ -599,6 +608,18 @@ document.getElementById('hamburger').addEventListener('click', () => {
 document.querySelectorAll('#navLinks a').forEach(a => {
   a.addEventListener('click', closeMenu);
 });
+
+/* ---------- PUBLICACIONS: Mostrar més / menys ---------- */
+(function(){
+  const list = document.querySelector('#publications .pub-list');
+  const btn = document.getElementById('pubMore');
+  if (list.querySelectorAll('.pub-item').length <= 4) { btn.style.display = 'none'; return; }
+  btn.addEventListener('click', () => {
+    const open = list.classList.toggle('expanded');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (!open) document.getElementById('publications').scrollIntoView();
+  });
+})();
 
 document.getElementById('goToBlog').addEventListener('click', () => { renderBlogList(); showView('blog'); });
 document.getElementById('goToAcademic').addEventListener('click', () => {
