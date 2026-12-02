@@ -4,163 +4,143 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Pau Torres</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap"/>
 <style>
-  :root {
-    --navy:#1a2744;--accent:#2e5299;--light:#f7f8fc;--text:#222;
-    --muted:#6b7280;--border:#e5e7eb;--white:#fff;
-    --blog-bg:#faf9f6;--blog-accent:#b45309;--blog-nav:#2d2016;
+  /* Paleta de paper i tinta; l'accent és el vermell maó del mapa */
+  :root{
+    --paper:#f5f1e8;--ink:#1f1c17;--muted:#6f675b;--rule:#d8cfbe;
+    --accent:#9a3324;--accent-dark:#6e2117;
+    --serif:'Newsreader','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;scroll-padding-top:72px;}
   html,body{overflow-x:hidden;}
-  body{font-family:'Georgia',serif;color:var(--text);background:var(--white);scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
-  a{color:var(--accent);text-decoration:none;}
-  a:hover{text-decoration:underline;}
+  body{font-family:var(--serif);font-size:1.0625rem;line-height:1.6;color:var(--ink);background:var(--paper);-webkit-text-size-adjust:100%;}
+  a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:rgba(154,51,36,.35);}
+  a:hover{color:var(--accent-dark);text-decoration-color:currentColor;}
   img,svg{max-width:100%;height:auto;}
   #view-academic{display:block;}
   #view-blog{display:none;}
   #view-post{display:none;}
 
-  /* ---------- NAVIGATION ---------- */
-  nav.acad-nav{position:sticky;top:0;z-index:100;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:60px;}
-  .nav-logo{font-size:1.1rem;font-weight:bold;letter-spacing:.03em;color:#fff;}
-  .nav-links{display:flex;gap:1.4rem;align-items:center;}
-  .nav-links a{color:rgba(255,255,255,.85);font-family:'Arial',sans-serif;font-size:.88rem;letter-spacing:.04em;}
-  .nav-links a:hover{color:#fff;text-decoration:none;}
-  .blog-nav-btn{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.4);color:#fff;padding:5px 14px;border-radius:20px;cursor:pointer;font-size:.82rem;font-family:'Arial',sans-serif;letter-spacing:.05em;transition:all .2s;}
-  .blog-nav-btn:hover{background:rgba(255,255,255,.25);}
-  .lang-btn{background:transparent;border:1.5px solid rgba(255,255,255,.5);color:#fff;padding:4px 12px;border-radius:20px;cursor:pointer;font-size:.82rem;font-family:'Arial',sans-serif;letter-spacing:.06em;transition:all .2s;}
-  .lang-btn:hover{background:rgba(255,255,255,.15);border-color:#fff;}
+  /* ---------- NAVIGATION (acadèmic i blog) ---------- */
+  nav.acad-nav,nav.blog-nav{position:sticky;top:0;z-index:100;background:rgba(245,241,232,.95);border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;height:60px;}
+  .nav-logo,.blog-nav-logo{font-size:1.15rem;font-weight:500;color:var(--ink);}
+  .blog-nav-logo span{font-style:italic;color:var(--muted);}
+  .nav-links{display:flex;gap:1.6rem;align-items:center;}
+  .nav-links a{color:var(--ink);text-decoration:none;font-variant-caps:all-small-caps;letter-spacing:.07em;font-size:1.05rem;}
+  .nav-links a:hover{color:var(--accent);}
+  .blog-nav-btn,.lang-btn,.blog-back-btn,.lang-btn-blog{background:none;border:none;padding:0;cursor:pointer;line-height:inherit;font-family:var(--serif);color:var(--ink);font-variant-caps:all-small-caps;letter-spacing:.07em;font-size:1.05rem;}
+  .blog-nav-btn:hover,.lang-btn:hover,.blog-back-btn:hover,.lang-btn-blog:hover{color:var(--accent);}
+  .lang-btn,.lang-btn-blog{border-left:1px solid var(--rule);padding-left:1.2rem;}
+  .blog-nav-right{display:flex;gap:1.2rem;align-items:center;}
 
   /* Hamburger button - hidden by default on desktop */
-  .hamburger{display:none;background:transparent;border:none;cursor:pointer;padding:8px;width:44px;height:44px;align-items:center;justify-content:center;flex-direction:column;gap:5px;}
-  .hamburger span{display:block;width:24px;height:2px;background:#fff;transition:transform .25s,opacity .2s;}
-  .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .hamburger{display:none;background:none;border:none;cursor:pointer;width:44px;height:44px;align-items:center;justify-content:center;flex-direction:column;gap:5px;}
+  .hamburger span{display:block;width:22px;height:1.5px;background:var(--ink);transition:transform .25s,opacity .2s;}
+  .hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
   .hamburger.open span:nth-child(2){opacity:0;}
-  .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  .hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
 
-  /* ---------- SECTIONS ---------- */
-  .acad-section{padding:5rem 2rem;max-width:860px;margin:0 auto;}
-  .acad-section+.acad-section{border-top:1px solid var(--border);}
-  h2.sh{font-size:1.7rem;color:var(--navy);margin-bottom:2rem;}
-  .section-copy{display:block;}
-  .section-line{display:block;width:40px;height:3px;background:var(--accent);margin-top:8px;}
-
-  .hero-bg{position:relative;overflow:hidden;isolation:isolate;border-bottom:1px solid var(--border);}
+  /* ---------- HERO ---------- */
+  .hero-bg{position:relative;overflow:hidden;isolation:isolate;border-bottom:1px solid var(--rule);}
   /* el fons s'amplia un 6% per banda per amagar la vora negra de l'escaneig */
-  .hero-bg::before{content:'';position:absolute;inset:-6%;z-index:-1;background:linear-gradient(90deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.8) 45%,rgba(255,255,255,.42) 100%),url('map.jpg') center/cover no-repeat;}
-  .hero-credit{position:absolute;right:14px;bottom:10px;font-family:'Arial',sans-serif;font-size:.68rem;color:var(--muted);background:rgba(255,255,255,.75);padding:2px 6px;border-radius:4px;}
-  @media(max-width:700px){
-    .hero-bg::before{background:linear-gradient(rgba(255,255,255,.84),rgba(255,255,255,.84)),url('map.jpg') center/cover no-repeat;}
-    .hero-credit{position:static;display:block;margin:0 1rem .75rem;text-align:right;background:none;padding:0;font-size:.62rem;}
-  }
-  #hero{min-height:80vh;display:flex;flex-direction:column;justify-content:center;max-width:860px;margin:0 auto;padding:4rem 2rem;}
-  .hero-tag{font-family:'Arial',sans-serif;font-size:.85rem;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin-bottom:1rem;}
-  #hero h1{font-size:clamp(2.2rem,5vw,3.2rem);color:var(--navy);line-height:1.15;margin-bottom:1rem;word-wrap:break-word;}
-  #hero .subtitle{font-size:1.15rem;color:var(--muted);margin-bottom:2rem;font-family:'Arial',sans-serif;}
-  .hero-links{display:flex;gap:1rem;flex-wrap:wrap;}
-  .btn{display:inline-block;padding:10px 22px;border-radius:4px;font-family:'Arial',sans-serif;font-size:.9rem;transition:all .2s;}
-  .btn-primary{background:var(--navy);color:#fff;}
-  .btn-primary:hover{background:var(--accent);text-decoration:none;}
-  .btn-outline{border:1.5px solid var(--navy);color:var(--navy);}
-  .btn-outline:hover{background:var(--navy);color:#fff;text-decoration:none;}
+  .hero-bg::before{content:'';position:absolute;inset:-6%;z-index:-1;background:linear-gradient(90deg,rgba(245,241,232,.9) 0%,rgba(245,241,232,.8) 45%,rgba(245,241,232,.42) 100%),url('map.jpg') center/cover no-repeat;}
+  .hero-credit{position:absolute;right:1rem;bottom:.7rem;font-size:.78rem;font-style:italic;color:var(--muted);background:rgba(245,241,232,.8);padding:1px 6px;}
+  .hero-credit em{font-style:normal;}
+  #hero{min-height:64vh;display:flex;flex-direction:column;justify-content:center;max-width:1080px;margin:0 auto;padding:5rem 2.5rem;}
+  #hero h1{font-size:clamp(2.8rem,7vw,5.2rem);font-weight:500;line-height:1;letter-spacing:-.015em;margin-bottom:1.1rem;}
+  #hero .subtitle{font-size:clamp(1.15rem,2vw,1.4rem);font-style:italic;max-width:34ch;margin-bottom:2rem;}
+  .hero-links{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;}
 
-  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;}
-  .about-bio{font-size:1rem;line-height:1.8;color:#444;}
-  .timeline{list-style:none;}
-  .timeline li{padding:.6rem 0 .6rem 1.2rem;border-left:2px solid var(--border);position:relative;font-family:'Arial',sans-serif;font-size:.88rem;}
-  .timeline li::before{content:'';position:absolute;left:-5px;top:12px;width:8px;height:8px;background:var(--accent);border-radius:50%;}
-  .timeline .year{color:var(--accent);font-weight:bold;display:block;}
-  .timeline .inst{color:var(--muted);font-size:.82rem;display:block;}
+  /* ---------- SECTIONS: títol al marge esquerre ---------- */
+  .acad-section{max-width:1080px;margin:0 auto;padding:4.5rem 2.5rem;display:grid;grid-template-columns:11rem minmax(0,1fr);column-gap:3rem;}
+  .acad-section+.acad-section{border-top:1px solid var(--rule);}
+  .acad-section>*{grid-column:2;}
+  h2.sh{grid-column:1;grid-row:1 / span 30;align-self:start;position:sticky;top:84px;font-size:1.2rem;font-weight:500;line-height:1.3;color:var(--accent);font-variant-caps:all-small-caps;letter-spacing:.08em;}
+  .section-line{display:none;}
 
-  .pub-list{display:grid;gap:1rem;}
-  .pub-item{padding:1.35rem 1.5rem;border:1px solid var(--border);border-radius:14px;background:linear-gradient(180deg,#fff 0%,#fbfcff 100%);box-shadow:0 10px 26px rgba(26,39,68,.04);}
-  .pub-title{font-size:1rem;color:var(--navy);margin-bottom:.35rem;line-height:1.5;}
-  .pub-meta{font-family:'Arial',sans-serif;font-size:.83rem;color:var(--muted);line-height:1.6;word-break:break-word;}
-  .pub-links{margin-top:.55rem;}
-  .pub-link{display:inline-flex;align-items:center;gap:.35rem;font-family:'Arial',sans-serif;font-size:.82rem;font-weight:600;color:var(--accent);}
-  .pub-link:hover{color:var(--navy);text-decoration:none;}
-  .pub-status{display:inline-block;margin-top:.8rem;padding:3px 9px;border-radius:999px;font-family:'Arial',sans-serif;font-size:.75rem;}
-  .pub-status-review{background:#fef3c7;color:#92400e;}
-  .pub-status-forth{background:#ede9fe;color:#5b21b6;}
-  .pub-status-pub{background:#d1fae5;color:#065f46;}
+  .about-grid{display:grid;gap:2.75rem;}
+  .about-bio{max-width:40em;font-size:1.12rem;line-height:1.65;}
+  .timeline{list-style:none;border-top:1px solid var(--rule);}
+  .timeline li{display:grid;grid-template-columns:8.5rem minmax(0,1fr);column-gap:1.5rem;padding:.7rem 0;border-bottom:1px solid var(--rule);}
+  .timeline .year{grid-row:span 2;color:var(--muted);font-variant-numeric:tabular-nums;}
+  .timeline .inst{font-style:italic;color:var(--muted);font-size:.95rem;}
+  .timeline .inst:empty{display:none;}
 
-  .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.5rem;}
-  .project-card{border:1px solid var(--border);border-radius:6px;padding:1.4rem;transition:box-shadow .2s;}
-  .project-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.08);}
-  .project-card h3{font-size:1rem;color:var(--navy);margin-bottom:.5rem;}
-  .project-card p{font-family:'Arial',sans-serif;font-size:.85rem;color:#555;line-height:1.6;}
-  .badge{display:inline-block;margin-top:.8rem;padding:3px 10px;border-radius:20px;font-family:'Arial',sans-serif;font-size:.75rem;}
-  .badge-ongoing{background:#dbeafe;color:#1d4ed8;}
-  .badge-completed{background:#d1fae5;color:#065f46;}
+  .pub-item{padding:1.1rem 0;border-bottom:1px solid var(--rule);}
+  .pub-item:first-child{padding-top:0;}
+  .pub-title{font-size:1.15rem;line-height:1.4;margin-bottom:.2rem;}
+  .pub-meta{color:var(--muted);font-size:.98rem;line-height:1.5;word-break:break-word;}
+  .pub-links{margin-top:.2rem;}
+  .pub-link{font-variant-caps:all-small-caps;letter-spacing:.07em;}
+  .pub-status{display:inline-block;margin-top:.2rem;font-variant-caps:all-small-caps;letter-spacing:.07em;color:var(--accent);}
 
-  .teaching-list{list-style:none;}
-  .teaching-list li{padding:.7rem 0;border-bottom:1px solid var(--border);font-family:'Arial',sans-serif;font-size:.9rem;}
-  .teaching-list li:last-child{border-bottom:none;}
-  .teaching-list .t-year{color:var(--muted);font-size:.8rem;display:block;margin-top:.2rem;}
-  .blog-empty{font-family:'Arial',sans-serif;color:var(--muted);text-align:center;padding:3rem 1rem;}
-  .sub-h{font-size:1.05rem;color:var(--navy);margin:2rem 0 .5rem;}
+  .projects-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;}
+  .project-card{border-top:1px solid var(--ink);padding-top:.8rem;}
+  .project-card h3{font-size:1.15rem;font-weight:500;margin-bottom:.4rem;}
+  .project-card p{line-height:1.55;}
+
+  .teaching-list{list-style:none;border-top:1px solid var(--rule);}
+  .teaching-list li{padding:.7rem 0;border-bottom:1px solid var(--rule);}
+  .teaching-list .t-year{display:block;color:var(--muted);font-size:.95rem;font-style:italic;}
+  .sub-h{font-size:1.1rem;font-weight:500;font-style:italic;margin:2.5rem 0 .6rem;}
   .sub-h:first-of-type{margin-top:0;}
 
-  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;}
-  .contact-info p{font-family:'Arial',sans-serif;font-size:.92rem;color:#555;line-height:1.8;margin-bottom:1rem;}
-  .contact-links{display:flex;flex-direction:column;gap:.5rem;}
-  .contact-links a{font-family:'Arial',sans-serif;font-size:.88rem;color:var(--accent);word-break:break-word;}
-  .form-group{margin-bottom:1rem;}
-  .form-group label{display:block;font-family:'Arial',sans-serif;font-size:.83rem;color:var(--muted);margin-bottom:4px;}
-  .form-group input,.form-group textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:4px;font-family:'Georgia',serif;font-size:16px;transition:border-color .2s;} /* 16px font-size prevents iOS auto-zoom */
+  .contact-grid{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr);gap:3rem;}
+  .contact-links{display:flex;flex-direction:column;gap:.45rem;}
+  .contact-links a{word-break:break-word;}
+  .form-group{margin-bottom:1.3rem;}
+  .form-group label{display:block;font-variant-caps:all-small-caps;letter-spacing:.07em;color:var(--muted);margin-bottom:.1rem;}
+  .form-group input,.form-group textarea{width:100%;padding:.45rem 0;border:none;border-bottom:1px solid var(--ink);border-radius:0;background:transparent;font-family:var(--serif);font-size:17px;color:var(--ink);} /* >=16px evita el zoom automàtic a iOS */
+  .form-group textarea{resize:vertical;min-height:110px;border:1px solid var(--ink);padding:.5rem .6rem;}
   .form-group input:focus,.form-group textarea:focus{outline:none;border-color:var(--accent);}
-  .form-group textarea{resize:vertical;min-height:100px;}
-  .submit-btn{background:var(--navy);color:#fff;border:none;padding:12px 24px;border-radius:4px;font-family:'Arial',sans-serif;font-size:.9rem;cursor:pointer;transition:background .2s;width:100%;max-width:220px;}
+  .submit-btn{background:var(--ink);color:var(--paper);border:none;border-radius:0;padding:.6rem 1.6rem;font-family:var(--serif);font-size:1.05rem;font-variant-caps:all-small-caps;letter-spacing:.08em;cursor:pointer;transition:background .2s;}
   .submit-btn:hover{background:var(--accent);}
-  .form-status{margin-top:.9rem;font-family:'Arial',sans-serif;font-size:.85rem;min-height:1.2em;}
-  .form-status.ok{color:#065f46;}
-  .form-status.err{color:#b91c1c;}
-  footer.acad-footer{background:var(--navy);color:rgba(255,255,255,.65);text-align:center;padding:2rem 1rem;font-family:'Arial',sans-serif;font-size:.82rem;}
+  .form-status{margin-top:.9rem;font-size:.95rem;min-height:1.2em;}
+  .form-status.ok{color:#2f5d3a;}
+  .form-status.err{color:var(--accent);}
+  footer.acad-footer,footer.blog-footer{border-top:1px solid var(--rule);color:var(--muted);text-align:center;padding:2rem 1rem;font-size:.92rem;font-style:italic;}
 
-  /* ---------- BLOG NAV ---------- */
-  nav.blog-nav{position:sticky;top:0;z-index:100;background:var(--blog-nav);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:60px;}
-  .blog-nav-logo{font-family:'Georgia',serif;font-size:1.2rem;color:#fff;letter-spacing:.02em;}
-  .blog-nav-logo span{color:#d97706;font-style:italic;}
-  .blog-back-btn{background:transparent;border:1.5px solid rgba(255,255,255,.4);color:rgba(255,255,255,.85);padding:5px 14px;border-radius:20px;cursor:pointer;font-size:.82rem;font-family:'Arial',sans-serif;letter-spacing:.05em;transition:all .2s;}
-  .blog-back-btn:hover{background:rgba(255,255,255,.1);color:#fff;}
-  .blog-nav-right{display:flex;gap:.8rem;align-items:center;}
-  .lang-btn-blog{background:transparent;border:1.5px solid rgba(255,255,255,.4);color:rgba(255,255,255,.85);padding:4px 12px;border-radius:20px;cursor:pointer;font-size:.82rem;font-family:'Arial',sans-serif;letter-spacing:.06em;transition:all .2s;}
-  .lang-btn-blog:hover{background:rgba(255,255,255,.1);border-color:#fff;color:#fff;}
-
-  #view-blog{background:var(--blog-bg);min-height:100vh;}
-  .blog-header{max-width:720px;margin:0 auto;padding:4rem 2rem 2rem;}
-  .blog-header h1{font-size:2.2rem;color:var(--blog-nav);margin-bottom:.6rem;}
-  .blog-header p{font-family:'Arial',sans-serif;color:var(--muted);font-size:.95rem;}
-  .blog-disclaimer{max-width:720px;margin:0 auto 2rem;padding:0 2rem;}
-  .blog-disclaimer-box{background:#fef3c7;border:1px solid #fcd34d;border-radius:6px;padding:.7rem 1rem;display:flex;gap:.5rem;align-items:flex-start;font-family:'Arial',sans-serif;font-size:.82rem;color:#92400e;}
+  /* ---------- BLOG ---------- */
+  #view-blog,#view-post{min-height:100vh;}
+  .blog-header{max-width:720px;margin:0 auto;padding:4.5rem 2rem 1.5rem;}
+  .blog-header h1{font-size:clamp(2.4rem,6vw,3.6rem);font-weight:500;line-height:1.05;margin-bottom:.6rem;}
+  .blog-header p{font-style:italic;color:var(--muted);font-size:1.1rem;}
   .blog-posts{max-width:720px;margin:0 auto;padding:0 2rem 5rem;}
-  .blog-card{background:#fff;border:1px solid #e8e0d4;border-radius:8px;padding:1.8rem;margin-bottom:1.4rem;cursor:pointer;transition:box-shadow .2s,transform .15s;}
-  .blog-card:hover{box-shadow:0 6px 20px rgba(0,0,0,.09);transform:translateY(-2px);}
-  .blog-card-tag{font-family:'Arial',sans-serif;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--blog-accent);margin-bottom:.5rem;}
-  .blog-card h2{font-size:1.2rem;color:var(--blog-nav);margin-bottom:.5rem;line-height:1.35;}
-  .blog-card .excerpt{font-family:'Arial',sans-serif;font-size:.88rem;color:#666;line-height:1.65;margin-bottom:.8rem;}
-  .blog-card-meta{font-family:'Arial',sans-serif;font-size:.78rem;color:var(--muted);}
-  .read-more{color:var(--blog-accent);font-family:'Arial',sans-serif;font-size:.83rem;font-weight:bold;}
+  .blog-disclaimer{margin:0 0 1.5rem;}
+  .blog-disclaimer-box{font-size:.95rem;color:var(--muted);border-left:2px solid var(--accent);padding:.1rem 0 .1rem .9rem;}
+  .blog-card{padding:1.5rem 0;border-bottom:1px solid var(--rule);cursor:pointer;}
+  .blog-card:hover h2{color:var(--accent);}
+  .blog-card-tag,.post-tag{font-variant-caps:all-small-caps;letter-spacing:.08em;color:var(--accent);margin-bottom:.3rem;}
+  .blog-card h2{font-size:1.45rem;font-weight:500;line-height:1.25;margin-bottom:.4rem;}
+  .blog-card .excerpt{margin-bottom:.5rem;}
+  .blog-card-meta{color:var(--muted);font-size:.95rem;font-style:italic;}
+  .read-more{color:var(--accent);font-style:normal;}
+  .blog-empty{color:var(--muted);font-style:italic;padding:1.5rem 0;}
 
-  #view-post{background:var(--blog-bg);min-height:100vh;}
-  .post-container{max-width:680px;margin:0 auto;padding:3rem 2rem 5rem;}
-  .post-back{background:none;border:none;color:var(--blog-accent);font-family:'Arial',sans-serif;font-size:.85rem;cursor:pointer;margin-bottom:2rem;padding:0;display:flex;align-items:center;gap:.3rem;}
+  .post-container{max-width:680px;margin:0 auto;padding:3.5rem 2rem 5rem;}
+  .post-back{background:none;border:none;color:var(--accent);font-family:var(--serif);font-size:1rem;cursor:pointer;margin-bottom:2.5rem;padding:0;}
   .post-back:hover{text-decoration:underline;}
-  .post-tag{font-family:'Arial',sans-serif;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--blog-accent);margin-bottom:.7rem;}
-  .post-title{font-size:2rem;color:var(--blog-nav);line-height:1.2;margin-bottom:.8rem;}
-  .post-meta{font-family:'Arial',sans-serif;font-size:.82rem;color:var(--muted);margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid #e8e0d4;}
-  .post-body{font-size:1.05rem;line-height:1.85;color:#333;}
-  .post-body p{margin-bottom:1.3rem;}
-  .post-body h3{font-size:1.2rem;color:var(--blog-nav);margin:2rem 0 .7rem;}
-  footer.blog-footer{background:var(--blog-nav);color:rgba(255,255,255,.55);text-align:center;padding:1.5rem 1rem;font-family:'Arial',sans-serif;font-size:.8rem;}
+  .post-title{font-size:clamp(2rem,5vw,2.8rem);font-weight:500;line-height:1.12;margin-bottom:.7rem;}
+  .post-meta{color:var(--muted);font-style:italic;margin-bottom:2.2rem;padding-bottom:1.4rem;border-bottom:1px solid var(--rule);}
+  .post-body{font-size:1.15rem;line-height:1.7;}
+  .post-body p{margin-bottom:1.2rem;}
+  .post-body h3{font-size:1.3rem;font-weight:500;margin:2.2rem 0 .6rem;}
 
   /* =======================================================
      RESPONSIVE: TABLET (≤900px)
      ======================================================= */
   @media(max-width:900px){
-    .acad-section{padding:4rem 1.5rem;}
-    .about-grid{grid-template-columns:1fr;gap:2rem;}
-    .contact-grid{grid-template-columns:1fr;gap:2rem;}
+    nav.acad-nav,nav.blog-nav{padding:0 1.75rem;}
+    #hero{padding:4rem 1.75rem;}
+    .acad-section{grid-template-columns:minmax(0,1fr);padding:3.5rem 1.75rem;}
+    .acad-section>*{grid-column:1;}
+    h2.sh{grid-row:auto;position:static;margin-bottom:1.4rem;}
+    .projects-grid{grid-template-columns:minmax(0,1fr);gap:1.6rem;}
+    .contact-grid{grid-template-columns:minmax(0,1fr);gap:2rem;}
   }
 
   /* =======================================================
@@ -168,92 +148,37 @@
      ======================================================= */
   @media(max-width:720px){
     /* Nav: hamburger mode */
-    nav.acad-nav,nav.blog-nav{padding:0 1rem;}
+    nav.acad-nav,nav.blog-nav{padding:0 1.1rem;}
     .hamburger{display:flex;}
-
     .nav-links{
       position:absolute;top:60px;left:0;right:0;
-      background:var(--navy);
-      flex-direction:column;
-      align-items:stretch;
-      gap:0;
-      padding:0;
-      max-height:0;
-      overflow:hidden;
-      transition:max-height .3s ease;
-      box-shadow:0 6px 16px rgba(0,0,0,.25);
+      background:var(--paper);border-bottom:1px solid var(--rule);
+      flex-direction:column;align-items:stretch;gap:0;padding:0;
+      max-height:0;overflow:hidden;transition:max-height .3s ease;
     }
-    .nav-links.open{max-height:500px;padding:.5rem 0 1rem;}
-    .nav-links a{
-      padding:14px 1.5rem;
-      font-size:.95rem;
-      border-top:1px solid rgba(255,255,255,.08);
-    }
-    .nav-links .blog-nav-btn,
-    .nav-links .lang-btn{
-      margin:.6rem 1.5rem 0;
-      padding:10px 14px;
-      text-align:center;
-    }
+    .nav-links.open{max-height:520px;padding:.2rem 0 .8rem;}
+    .nav-links a,.nav-links .blog-nav-btn,.nav-links .lang-btn{padding:.75rem 1.25rem;text-align:left;border:none;border-top:1px solid var(--rule);font-size:1.15rem;}
 
-    /* Blog nav - keep simple but tighten */
     .blog-nav-logo{font-size:1rem;}
-    .blog-back-btn,.lang-btn-blog{padding:4px 10px;font-size:.75rem;}
-    .blog-nav-right{gap:.5rem;}
+    .blog-nav-right{gap:.9rem;}
+    .lang-btn-blog{padding-left:.9rem;}
 
     /* Hero */
-    #hero{min-height:auto;padding:3rem 1.25rem;}
-    .hero-tag{font-size:.75rem;}
-    #hero h1{font-size:2rem;}
-    #hero .subtitle{font-size:1rem;}
-    .hero-links{flex-direction:column;width:100%;}
-    .btn{text-align:center;width:100%;padding:12px 22px;}
+    #hero{min-height:auto;padding:3.2rem 1.25rem 2.4rem;}
+    .hero-bg::before{background:linear-gradient(rgba(245,241,232,.84),rgba(245,241,232,.84)),url('map.jpg') center/cover no-repeat;}
+    .hero-credit{position:static;display:block;margin:0 1.25rem .8rem;text-align:right;background:none;padding:0;font-size:.72rem;}
 
     /* Sections */
-    .acad-section{padding:3.5rem 1.25rem;}
-    h2.sh{font-size:1.4rem;margin-bottom:1.5rem;}
+    .acad-section{padding:3rem 1.25rem;}
+    .about-bio{font-size:1.06rem;}
+    .timeline li{grid-template-columns:minmax(0,1fr);}
+    .timeline .year{grid-row:auto;font-size:.95rem;}
 
-    /* About */
-    .about-bio{font-size:.95rem;line-height:1.7;}
-
-    /* Publications */
-    .pub-item{padding:1.1rem 1rem;}
-    .pub-title{font-size:.95rem;}
-    .pub-meta{font-size:.8rem;}
-
-    /* Projects */
-    .projects-grid{grid-template-columns:1fr;gap:1rem;}
-
-    /* Contact */
-    .submit-btn{max-width:100%;}
-
-    /* Blog list */
-    .blog-header{padding:2.5rem 1.25rem 1.5rem;}
-    .blog-header h1{font-size:1.7rem;}
-    .blog-header p{font-size:.9rem;}
-    .blog-disclaimer{padding:0 1.25rem;}
+    /* Blog */
+    .blog-header{padding:3rem 1.25rem 1.2rem;}
     .blog-posts{padding:0 1.25rem 3rem;}
-    .blog-card{padding:1.3rem;}
-    .blog-card h2{font-size:1.1rem;}
-
-    /* Single post */
-    .post-container{padding:2rem 1.25rem 3rem;}
-    .post-title{font-size:1.6rem;}
-    .post-body{font-size:1rem;line-height:1.75;}
-    .post-body h3{font-size:1.1rem;}
-  }
-
-  /* =======================================================
-     RESPONSIVE: SMALL PHONES (≤380px)
-     ======================================================= */
-  @media(max-width:380px){
-    nav.acad-nav,nav.blog-nav{padding:0 .75rem;}
-    .nav-logo{font-size:1rem;}
-    .acad-section{padding:3rem 1rem;}
-    #hero{padding:2.5rem 1rem;}
-    #hero h1{font-size:1.75rem;}
-    .blog-header,.blog-disclaimer,.blog-posts{padding-left:1rem;padding-right:1rem;}
-    .post-container{padding:2rem 1rem 3rem;}
+    .post-container{padding:2.2rem 1.25rem 3rem;}
+    .post-body{font-size:1.06rem;}
   }
 </style>
 </head>
@@ -273,20 +198,20 @@
     <a href="#talks" data-i="nav_talks">Conferences</a>
     <a href="#research" data-i="nav_res">Research</a>
     <a href="#contact" data-i="nav_contact">Contact</a>
-    <button class="blog-nav-btn" id="goToBlog" data-i="nav_blog">✍ Blog</button>
+    <button class="blog-nav-btn" id="goToBlog" data-i="nav_blog">Blog</button>
     <button class="lang-btn" id="langBtn">CA</button>
   </div>
 </nav>
 
 <div class="hero-bg">
 <section id="hero">
-  <div class="hero-tag" data-i="hero_tag">Political Scientist · Lecturer · Researcher</div>
   <h1>Pau Torres</h1>
   <p class="subtitle" data-i="hero_sub">Lecturer in Political Science · Universitat Oberta de Catalunya</p>
-  <div class="hero-links">
-    <a href="#about" class="btn btn-primary" data-i="hero_btn1">View CV</a>
-    <a href="#contact" class="btn btn-outline" data-i="hero_btn2">Get in touch</a>
-  </div>
+  <p class="hero-links">
+    <a href="mailto:ptorresmene@uoc.edu">ptorresmene@uoc.edu</a>
+    <a href="https://scholar.google.com/citations?user=5HcxOpcAAAAJ" target="_blank" rel="noreferrer">Google Scholar</a>
+    <a href="https://orcid.org/0009-0008-7310-4552" target="_blank" rel="noreferrer">ORCID</a>
+  </p>
 </section>
 <span class="hero-credit" data-i="hero_credit">Map: J. Gabrys, <em>Carte ethnographique de l'Europe</em>, 1918 · Cartoteca de Catalunya, ICGC</span>
 </div>
@@ -318,7 +243,6 @@
       <div class="pub-links">
         <a href="https://doi.org/10.1017/nps.2026.10165" target="_blank" rel="noreferrer" class="pub-link" data-i="pub_link">→ View article</a>
       </div>
-      <span class="pub-status pub-status-pub" data-i="published">Published</span>
     </article>
 
     <article class="pub-item">
@@ -327,7 +251,6 @@
       <div class="pub-links">
         <a href="https://doi.org/10.1093/publius/pjag018" target="_blank" rel="noreferrer" class="pub-link" data-i="pub_link">→ View article</a>
       </div>
-      <span class="pub-status pub-status-pub" data-i="published">Published</span>
     </article>
 
     <article class="pub-item">
@@ -336,7 +259,6 @@
       <div class="pub-links">
         <a href="https://doi.org/10.1111/nana.70080" target="_blank" rel="noreferrer" class="pub-link" data-i="pub_link">→ View article</a>
       </div>
-      <span class="pub-status pub-status-pub" data-i="published">Published</span>
     </article>
 
     <article class="pub-item">
@@ -345,7 +267,6 @@
       <div class="pub-links">
         <a href="https://doi.org/10.1080/21622671.2026.2621738" target="_blank" rel="noreferrer" class="pub-link" data-i="pub_link">→ View article</a>
       </div>
-      <span class="pub-status pub-status-pub" data-i="published">Published</span>
     </article>
 
     <article class="pub-item">
@@ -354,7 +275,6 @@
       <div class="pub-links">
         <a href="https://doi.org/10.4324/9781003602279-7" target="_blank" rel="noreferrer" class="pub-link" data-i="pub_link">→ View article</a>
       </div>
-      <span class="pub-status pub-status-pub" data-i="published">Published</span>
     </article>
 
     <article class="pub-item">
@@ -372,7 +292,6 @@
       <div class="pub-links">
         <a href="https://doi.org/10.1080/13608746.2025.2470555" target="_blank" rel="noreferrer" class="pub-link" data-i="pub_link">→ View article</a>
       </div>
-      <span class="pub-status pub-status-pub" data-i="published">Published</span>
     </article>
   </div>
 </div>
@@ -416,17 +335,14 @@
     <div class="project-card">
       <h3 data-i="proj1_title">Territorial Identities</h3>
       <p data-i="proj1_desc">Studying how territorial and national identities form and evolve, with a focus on stateless nations in Spain and Europe.</p>
-      <span class="badge badge-ongoing" data-i="ongoing">Ongoing</span>
     </div>
     <div class="project-card">
       <h3 data-i="proj2_title">Secessionism &amp; Nationalism</h3>
       <p data-i="proj2_desc">Examining the causes and dynamics of secessionist movements, generational change, and elite strategies in Catalonia and beyond.</p>
-      <span class="badge badge-ongoing" data-i="ongoing">Ongoing</span>
     </div>
     <div class="project-card">
       <h3 data-i="proj3_title">Education &amp; Political Identity</h3>
       <p data-i="proj3_desc">Exploring how decentralized education systems and literacy shape political identities and nationalist mobilisation.</p>
-      <span class="badge badge-ongoing" data-i="ongoing">Ongoing</span>
     </div>
   </div>
 </div>
@@ -436,10 +352,9 @@
   <div class="contact-grid">
     <div class="contact-info">
       <div class="contact-links">
-        <a href="mailto:ptorresmene@uoc.edu">✉ ptorresmene@uoc.edu</a>
-        <a href="https://orcid.org/0009-0008-7310-4552" target="_blank" rel="noreferrer">🔗 ORCID Profile</a>
-        <a href="https://scholar.google.com/citations?user=5HcxOpcAAAAJ" target="_blank" rel="noreferrer">🔗 Google Scholar</a>
-        <a href="#">🔗 ResearchGate</a>
+        <a href="mailto:ptorresmene@uoc.edu">ptorresmene@uoc.edu</a>
+        <a href="https://orcid.org/0009-0008-7310-4552" target="_blank" rel="noreferrer">ORCID</a>
+        <a href="https://scholar.google.com/citations?user=5HcxOpcAAAAJ" target="_blank" rel="noreferrer">Google Scholar</a>
       </div>
     </div>
     <form id="contactForm" novalidate>
@@ -511,10 +426,8 @@ let currentPost = null;
 
 const T = {
   en:{
-    nav_about:"About", nav_pub:"Publications", nav_teach:"Teaching", nav_talks:"Conferences", nav_res:"Research", nav_contact:"Contact", nav_blog:"✍ Blog",
-    hero_tag:"Political Scientist · Lecturer · Researcher",
+    nav_about:"About", nav_pub:"Publications", nav_teach:"Teaching", nav_talks:"Conferences", nav_res:"Research", nav_contact:"Contact", nav_blog:"Blog",
     hero_sub:"Lecturer in Political Science · Universitat Oberta de Catalunya",
-    hero_btn1:"View CV", hero_btn2:"Get in touch",
     hero_credit:"Map: J. Gabrys, <em>Carte ethnographique de l'Europe</em>, 1918 · Cartoteca de Catalunya, ICGC",
     about_title:"About me",
     about_bio:`I am a Lecturer (Professor Lector) in Political Science at the Universitat Oberta de Catalunya (UOC). I work on comparative politics, nationalism, territorial identities, nation-building, multilevel governance and decentralization. My research combines qualitative and quantitative methods to examine how education, literacy, insularity and generational change shape political identities in stateless nations.<br><br>I hold a PhD in Political Science from Universitat Pompeu Fabra, with the dissertation <em>Nationalism and Territorial Identities: Understanding the Influence of Education and Insularity</em>, supervised by Marc Sanjaume-Calvet. During my PhD I was a visiting researcher at Georgetown University. My work has been published in journals such as <em>Publius: The Journal of Federalism</em>, <em>Nations and Nationalism</em>, <em>Nationalities Papers</em>, <em>Territory, Politics, Governance</em> and <em>South European Society and Politics</em>.`,
@@ -537,7 +450,7 @@ const T = {
     p5_title:'"A case of top-down intergovernmentalism? The Spanish bilateral cooperation commissions"',
     p6_title:'"The (re)emergence of Catalan secessionism through a generational lens"',
     p7_title:'Review of <em>Sleeping Dogs: Quebec and the Stabilization of Canadian Federalism after 1995</em>, by Andrew McDougall',
-    under_review:"Under review", forthcoming:"Forthcoming", published:"Published", book_review:"Book review", pub_link:"→ View article",
+    under_review:"Under review", forthcoming:"Forthcoming", published:"Published", book_review:"Book review", pub_link:"doi",
     teach_title:"Teaching",
     t1:"Theory of Political Institutions", t2:"Economics and Democracy", t3:"Society and Politics in Contemporary Spain", t4:"Quantitative Methods IV", t5:"Comparative Politics II",
     res_title:"Research Interests",
@@ -561,10 +474,8 @@ const T = {
     blog_empty:"New posts coming soon."
   },
   ca:{
-    nav_about:"Sobre mi", nav_pub:"Publicacions", nav_teach:"Docència", nav_talks:"Congressos", nav_res:"Recerca", nav_contact:"Contacte", nav_blog:"✍ Blog",
-    hero_tag:"Politòleg · Professor · Investigador",
+    nav_about:"Sobre mi", nav_pub:"Publicacions", nav_teach:"Docència", nav_talks:"Congressos", nav_res:"Recerca", nav_contact:"Contacte", nav_blog:"Blog",
     hero_sub:"Professor lector de Ciència Política · Universitat Oberta de Catalunya",
-    hero_btn1:"Veure CV", hero_btn2:"Contacta'm",
     hero_credit:"Mapa: J. Gabrys, <em>Carte ethnographique de l'Europe</em>, 1918 · Cartoteca de Catalunya, ICGC",
     about_title:"Sobre mi",
     about_bio:`Sóc professor lector de Ciència Política a la Universitat Oberta de Catalunya (UOC). Treball sobre política comparada, nacionalisme, identitats territorials, construcció nacional, governança multinivell i descentralització. La meva recerca combina mètodes qualitatius i quantitatius per examinar com l'educació, l'alfabetització, la insularitat i el canvi generacional configuren les identitats polítiques en nacions sense estat.<br><br>Sóc doctor en Ciència Política per la Universitat Pompeu Fabra amb la tesi <em>Nationalism and Territorial Identities: Understanding the Influence of Education and Insularity</em>, dirigida per Marc Sanjaume-Calvet. Durant el doctorat vaig ser investigador visitant a la Georgetown University. He publicat en revistes com <em>Publius: The Journal of Federalism</em>, <em>Nations and Nationalism</em>, <em>Nationalities Papers</em>, <em>Territory, Politics, Governance</em> i <em>South European Society and Politics</em>.`,
@@ -587,13 +498,13 @@ const T = {
     p5_title:'"A case of top-down intergovernmentalism? The Spanish bilateral cooperation commissions"',
     p6_title:'"The (re)emergence of Catalan secessionism through a generational lens"',
     p7_title:'Ressenya de <em>Sleeping Dogs: Quebec and the Stabilization of Canadian Federalism after 1995</em>, d\'Andrew McDougall',
-    under_review:"En revisió", forthcoming:"En premsa", published:"Publicat", book_review:"Ressenya", pub_link:"→ Veure article",
+    under_review:"En revisió", forthcoming:"En premsa", published:"Publicat", book_review:"Ressenya", pub_link:"doi",
     teach_title:"Docència",
     t1:"Teoria de les institucions polítiques", t2:"Economia i democràcia", t3:"Societat i política a l'Espanya contemporània", t4:"Mètodes Quantitatius IV", t5:"Política Comparada II",
-    res_title:"Interessos de Recerca",
-    proj1_title:"Identitats Territorials", proj1_desc:"Estudii com es formen i evolucionen les identitats territorials i nacionals, amb especial atenció a les nacions sense estat a Espanya i Europa.",
-    proj2_title:"Secessió i Nacionalisme", proj2_desc:"Examín les causes i dinàmiques dels moviments secessionistes, el canvi generacional i les estratègies de les elits a Catalunya i més enllà.",
-    proj3_title:"Educació i Identitat Política", proj3_desc:"Explor com els sistemes educatius descentralitzats i l'alfabetització configuren les identitats polítiques i la mobilització nacionalista.",
+    res_title:"Interessos de recerca",
+    proj1_title:"Identitats territorials", proj1_desc:"Estudii com es formen i evolucionen les identitats territorials i nacionals, amb especial atenció a les nacions sense estat a Espanya i Europa.",
+    proj2_title:"Secessió i nacionalisme", proj2_desc:"Examín les causes i dinàmiques dels moviments secessionistes, el canvi generacional i les estratègies de les elits a Catalunya i més enllà.",
+    proj3_title:"Educació i identitat política", proj3_desc:"Explor com els sistemes educatius descentralitzats i l'alfabetització configuren les identitats polítiques i la mobilització nacionalista.",
     ongoing:"En curs",
     contact_title:"Contacte",
     form_name:"Nom", form_name_ph:"El teu nom", form_email:"Correu", form_msg:"Missatge", form_msg_ph:"El teu missatge...", form_send:"Enviar missatge",
@@ -634,7 +545,7 @@ function applyLang(l) {
 function renderBlogList() {
   const t = T[lang];
   document.getElementById('blogList').innerHTML =
-    `<div class="blog-disclaimer"><div class="blog-disclaimer-box">⚠️ &nbsp;<span>${t.blog_disclaimer}</span></div></div>` +
+    `<div class="blog-disclaimer"><div class="blog-disclaimer-box">${t.blog_disclaimer}</div></div>` +
     posts.map(p => `<div class="blog-card" onclick="${p.url ? `openPage('${p.url}')` : `showPost(${p.id})`}">
       <div class="blog-card-tag">${p.tag[lang]}</div>
       <h2>${p.title[lang]}</h2>
