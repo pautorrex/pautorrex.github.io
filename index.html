@@ -130,6 +130,13 @@
   a.bl-item.bl-primer h2{font-size:clamp(1.8rem,4vw,2.3rem);line-height:1.08;}
   .bl-entradeta{font-family:var(--serif);font-size:1.1rem;line-height:1.45;color:var(--bink2);}
   .blog-empty{font-family:var(--sans);color:var(--bmuted);padding:1.5rem 0;}
+  .blog-tabs{display:flex;gap:1.6rem;margin-top:1.4rem;border-bottom:1px solid var(--brule);}
+  .blog-tab{background:none;border:none;border-bottom:3px solid transparent;margin-bottom:-1px;padding:0 0 .55rem;cursor:pointer;font-family:var(--sans);font-size:.95rem;font-weight:600;color:var(--bmuted);}
+  .blog-tab:hover{color:var(--bink);}
+  .blog-tab[aria-selected="true"]{color:var(--bink);border-bottom-color:var(--bred);}
+  .obs-intro{font-family:var(--serif);font-size:1.1rem;line-height:1.45;color:var(--bink2);padding:1.4rem 0 .4rem;}
+  .bl-estat{font-family:var(--sans);font-size:.8rem;color:var(--bmuted);margin-top:.6rem;line-height:1.5;}
+  .bl-estat strong{color:var(--bink2);font-weight:600;}
   #view-blog footer.blog-footer,#view-post footer.blog-footer{background:#2d2016;color:rgba(255,255,255,.75);border-top:none;font-family:var(--sans);font-style:normal;font-size:.8rem;padding:1.6rem 1rem;}
 
   .post-container{max-width:680px;width:100%;margin:0 auto;padding:3.5rem 2rem 5rem;flex:1;}
@@ -402,6 +409,10 @@
 <header class="blog-header">
   <h1 data-i="blog_word">Blog</h1>
   <p data-i="blog_subtitle">Personal essays, observations and ideas</p>
+  <div class="blog-tabs" role="tablist">
+    <button class="blog-tab" role="tab" id="tabEscrits" data-tab="escrits" data-i="tab_escrits">Posts</button>
+    <button class="blog-tab" role="tab" id="tabObs" data-tab="observatori" data-i="tab_obs">Observatory</button>
+  </div>
 </header>
 <div class="blog-posts" id="blogList"></div>
 <footer class="blog-footer"><span data-i="blog_footer">© 2026 Pau Torres</span></footer>
@@ -448,7 +459,21 @@ const posts = [
   }
 ];
 
+/* Observatori: pàgines de dades que s'actualitzen quan surten xifres noves.
+   En actualitzar-ne una, canvia'n la data d'actualització i el darrer any amb dades. */
+const observatoris = [
+  {
+    url:"observatori/financament/", tag:{en:"Fiscal balances",ca:"Balances fiscals"},
+    title:{en:"Regional financing observatory (in Catalan)",ca:"Observatori del finançament"},
+    excerpt:{en:"How much each autonomous community pays to the central government and how much it gets back: every official and academic fiscal balance published since 1991, plus our own estimate for recent years, with rankings and all the methodological choices.",
+             ca:"Quant aporta cada comunitat autònoma a l'Administració central i quant en rep: totes les balances fiscals oficials i acadèmiques publicades des del 1991 i l'estimació pròpia dels anys recents, amb rànquings i tots els criteris metodològics."},
+    updated:{en:"13 December 2026",ca:"13 de desembre de 2026"},
+    lastYear:"2022"
+  }
+];
+
 let lang = 'ca';
+let blogTab = 'escrits';
 let currentPost = null;
 
 const T = {
@@ -497,7 +522,10 @@ const T = {
     blog_word:"Blog", blog_back:"← Academic site", blog_back_list:"← All posts",
     blog_subtitle:"Personal essays, observations and ideas",
     blog_read:"Read more →", blog_footer:"© 2026 Pau Torres",
-    blog_empty:"New posts coming soon."
+    blog_empty:"New posts coming soon.",
+    tab_escrits:"Posts", tab_obs:"Observatory",
+    obs_intro:"Data pages that are updated whenever new figures are released.",
+    obs_updated:"Updated", obs_lastyear:"Latest data"
   },
   ca:{
     nav_about:"Sobre mi", nav_pub:"Publicacions", nav_teach:"Docència", nav_talks:"Congressos", nav_res:"Recerca", nav_contact:"Contacte", nav_blog:"Blog",
@@ -544,7 +572,10 @@ const T = {
     blog_word:"Blog", blog_back:"← Lloc acadèmic", blog_back_list:"← Tots els articles",
     blog_subtitle:"Assajos personals, observacions i idees",
     blog_read:"Llegir més →", blog_footer:"© 2026 Pau Torres",
-    blog_empty:"Aviat hi haurà escrits nous."
+    blog_empty:"Aviat hi haurà escrits nous.",
+    tab_escrits:"Escrits", tab_obs:"Observatori",
+    obs_intro:"Pàgines de dades que s'actualitzen cada vegada que surten xifres noves.",
+    obs_updated:"Actualitzat", obs_lastyear:"Darrer any amb dades"
   }
 };
 
@@ -569,6 +600,20 @@ function applyLang(l) {
 
 function renderBlogList() {
   const t = T[lang];
+  document.querySelectorAll('.blog-tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === blogTab ? 'true' : 'false'));
+  if (blogTab === 'observatori') {
+    document.getElementById('blogList').innerHTML = `<p class="obs-intro">${t.obs_intro}</p>` +
+      observatoris.map(o => `<a class="bl-item" href="${o.url}" onclick="event.preventDefault();openPage('${o.url}','#observatori')">
+        <div class="bl-data">${t.obs_updated}<br>${o.updated[lang]}</div>
+        <div>
+          <p class="bl-kicker">${o.tag[lang]}</p>
+          <h2>${o.title[lang]}</h2>
+          <p class="bl-entradeta">${o.excerpt[lang]}</p>
+          <p class="bl-estat"><strong>${t.obs_lastyear}:</strong> ${o.lastYear}</p>
+        </div>
+      </a>`).join('');
+    return;
+  }
   document.getElementById('blogList').innerHTML =
     posts.map((p, i) => `<a class="bl-item${i === 0 ? ' bl-primer' : ''}" href="${p.url || '#blog'}"
         onclick="${p.url ? `event.preventDefault();openPage('${p.url}')` : `event.preventDefault();showPost(${p.id})`}">
@@ -603,8 +648,8 @@ function showView(v) {
 }
 
 // Publicació amb pàgina pròpia: es marca #blog perquè el botó "enrere" torni al blog
-function openPage(url) {
-  history.replaceState(null, '', '#blog');
+function openPage(url, back) {
+  history.replaceState(null, '', back || '#blog');
   location.href = url;
 }
 
@@ -646,7 +691,17 @@ document.querySelectorAll('#navLinks a').forEach(a => {
   });
 })();
 
-document.getElementById('goToBlog').addEventListener('click', () => { renderBlogList(); showView('blog'); });
+function showBlog(tab) {
+  blogTab = tab;
+  renderBlogList();
+  showView('blog');
+}
+document.getElementById('goToBlog').addEventListener('click', () => showBlog('escrits'));
+document.querySelectorAll('.blog-tab').forEach(b => b.addEventListener('click', () => {
+  blogTab = b.dataset.tab;
+  history.replaceState(null, '', blogTab === 'observatori' ? '#observatori' : '#blog');
+  renderBlogList();
+}));
 document.getElementById('goToAcademic').addEventListener('click', () => {
   if (location.hash) history.replaceState(null, '', location.pathname);
   showView('academic');
@@ -715,8 +770,11 @@ document.getElementById('contactForm').addEventListener('submit', async e => {
 });
 
 applyLang(lang);
-// pautorres.cat/#blog obre directament el blog (ho fan servir les publicacions amb pàgina pròpia)
-showView(location.hash === '#blog' ? 'blog' : 'academic');
+// pautorres.cat/#blog obre directament el blog, i pautorres.cat/#observatori, l'Observatori
+// (ho fan servir les publicacions amb pàgina pròpia per tornar enrere)
+if (location.hash === '#observatori') showBlog('observatori');
+else if (location.hash === '#blog') showBlog('escrits');
+else showView('academic');
 </script>
 </body>
 </html>
