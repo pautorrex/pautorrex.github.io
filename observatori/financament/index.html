@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="obs.css?v=2">
+<link rel="stylesheet" href="obs.css?v=3">
 </head>
 <body>
 <nav class="top">
@@ -42,19 +42,37 @@
 </section>
 
 <figure class="ample" aria-labelledby="p-titol-evol">
-  <p class="fig-titol" id="p-titol-evol">Saldo fiscal de les comunitats, 2011-2022</p>
-  <p class="fig-sub">Les Balears, en vermell; la resta de comunitats de règim comú, en gris. Toca una línia o tria una comunitat per comparar-la.</p>
+  <p class="fig-titol" id="p-titol-evol">El saldo fiscal de les Balears amb els dos criteris, 2011-2022</p>
+  <p class="fig-sub">Zero és la mitjana. L'ombra és la diferència entre els dos criteris: on es compten l'IVA, els impostos especials i l'ITP.</p>
   <div class="controls" id="p-ctl-mesura-e" role="group" aria-label="Unitat"><span class="lbl">Unitat</span></div>
-  <div class="controls"><label class="sel-lbl">Compara amb <select class="sel" id="p-compara"></select></label></div>
-  <p class="llegenda-evol"><span><svg width="26" height="10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke="#b3261e" stroke-width="2.75"/></svg> Consum dels residents</span><span><svg width="26" height="10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="3 3"/></svg> Consum territorial</span></p>
-  <div class="grafic" id="p-evol"><div class="tip" role="status"></div></div>
-  <p class="chart-foot">Punts plens: xifres d'Hisenda. Punts buits, sobre fons gris: estimació pròpia. Quadrats: consum territorial (estimació pròpia tots els anys). Del 2015 al 2020 no hi ha dades. Ceuta i Melilla no es dibuixen perquè el seu saldo, entre el 22% i el 34% del PIB, aixafaria l'escala.</p>
-  <p class="fig-font">Font: 2011-2014, Ministeri d'Hisenda (SCPT), recalculat sense Navarra ni el País Basc. 2021-2022, estimació pròpia amb dades de l'Institut d'Estudis Fiscals, el SEPE, l'INE i FEDEA.</p>
+  <p class="llegenda-evol"><span><svg width="26" height="10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke="#b3261e" stroke-width="2.75"/></svg> Consum dels residents</span><span><svg width="26" height="10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke="#b3261e" stroke-width="2" stroke-dasharray="5 4"/></svg> Consum territorial</span></p>
+  <div class="grafic" id="p-evol-ib"><div class="tip" role="status"></div></div>
+  <p class="chart-foot">Punts plens: xifres d'Hisenda. Punts buits, sobre fons gris, i quadrats: estimació pròpia. Hisenda només va calcular el consum dels residents; el consum territorial és una estimació pròpia tots els anys. Del 2015 al 2020 no hi ha dades.</p>
+  <p class="fig-font">Font: 2011-2014, Ministeri d'Hisenda (SCPT), recalculat sense Navarra ni el País Basc; consum territorial amb la liquidació del sistema de finançament i la recaptació real de l'ITP. 2021-2022, estimació pròpia amb dades de l'Institut d'Estudis Fiscals, el SEPE, l'INE i FEDEA.</p>
 </figure>
 
 <section class="cap">
   <p class="nota"><b>Dos criteris per a l'IVA.</b> El <i>consum dels residents</i> és el criteri d'Hisenda: l'IVA i els impostos especials compten segons el que consumeixen els residents de cada comunitat, i el que paguen els turistes estrangers es reparteix entre totes per població. El <i>consum territorial</i> és el que aplica la Generalitat de Catalunya en la seva balança: aquests impostos compten allà on es paguen, turistes inclosos, i igual amb l'ITP dels compradors no residents. Hisenda només va publicar el primer; el segon és una estimació pròpia per a tots els anys, que per al 2011-2014 reparteix de nou els totals de l'SCPT amb els indicadors de la liquidació del sistema de finançament i la recaptació real de l'ITP. Amb el consum territorial, el saldo de les Balears del 2011-2014 va entre el −7,7% i el −8,5% del PIB, i el 2011 eren la comunitat més deficitària. L'<a href="/deficit_fiscal_balears/">article sobre el 2022</a> ho explica amb més detall.</p>
 </section>
+
+<figure class="ample doble" aria-labelledby="p-titol-panells">
+  <p class="fig-titol" id="p-titol-panells">Saldo fiscal de les comunitats amb cada criteri, 2011-2022</p>
+  <p class="fig-sub">Les Balears, en vermell; la resta de comunitats de règim comú, en gris. Els dos gràfics tenen la mateixa escala. Zero és la mitjana. Toca una línia o tria una comunitat per comparar-la.</p>
+  <div class="controls" id="p-ctl-mesura-p" role="group" aria-label="Unitat"><span class="lbl">Unitat</span></div>
+  <div class="controls"><label class="sel-lbl">Compara amb <select class="sel" id="p-compara"></select></label></div>
+  <div class="panells">
+    <div class="panell">
+      <p class="sub-grafic">Consum dels residents <span class="crit">criteri d'Hisenda</span></p>
+      <div class="grafic" id="p-evol-res"><div class="tip" role="status"></div></div>
+    </div>
+    <div class="panell">
+      <p class="sub-grafic">Consum territorial <span class="crit">estimació pròpia tots els anys</span></p>
+      <div class="grafic" id="p-evol-ter"><div class="tip" role="status"></div></div>
+    </div>
+  </div>
+  <p class="chart-foot">Punts plens: xifres d'Hisenda. Punts buits: estimació pròpia. Del 2015 al 2020 no hi ha dades. Ceuta i Melilla no es dibuixen perquè el seu saldo, entre el 22% i el 34% del PIB, aixafaria l'escala.</p>
+  <p class="fig-font">Font: la mateixa del gràfic anterior.</p>
+</figure>
 
 <figure class="ample" aria-labelledby="p-titol-rank">
   <p class="fig-titol" id="p-titol-rank">Saldo fiscal per comunitats, <span id="p-rank-any">2022</span></p>
@@ -175,7 +193,7 @@
 
 <footer>© 2026 Pau Torres · <a href="/#blog">Blog</a> · <a href="/#observatori">Observatori</a></footer>
 <div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
-<script src="principal.js?v=2"></script>
+<script src="principal.js?v=3"></script>
 <script src="app.js?v=2"></script>
 </body>
 </html>

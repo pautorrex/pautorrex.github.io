@@ -10,7 +10,7 @@
   var UNITATS = [["pct_pib", "% del PIB"], ["eur_hab", "Euros per habitant"], ["meur", "Milions d'euros"]];
   var NS = "http://www.w3.org/2000/svg";
   var DB, NOM, TERR, ALT = {}, SCPT = new Map();
-  var E = { m: "pct_pib", h: "" }, R = { m: "pct_pib", y: 2022, c: "min" };
+  var E1 = { m: "pct_pib" }, E = { m: "pct_pib", h: "" }, R = { m: "pct_pib", y: 2022, c: "min" };
   var CRITERIS = [["min", "Consum dels residents"], ["flux", "Consum territorial"]];
 
   // ---------------------------------------------------------------- format
@@ -36,7 +36,7 @@
   // ---------------------------------------------------------------- dades
   var fila = function (t, y) { return DB.get(t + "|" + y); };
   var val = function (t, y, m) { var r = fila(t, y); return r ? r["n_pob_" + m] : null; };
-  // variant amb l'IVA dels turistes imputat on es gasta (consum territorial), tots els anys
+  // variant amb l'IVA, els especials i l'ITP imputats on es paguen (consum territorial), tots els anys
   var alt = function (t, y, m) { return ALT[y] && ALT[y][t] ? ALT[y][t][m] : null; };
   function ordenats(y, m, fn) {
     fn = fn || val;
@@ -88,119 +88,172 @@
     return out;
   }
 
-  // ---------------------------------------------------------------- 1. evolució
-  function evolucio() {
-    var cont = document.getElementById("p-evol");
+  // ---------------------------------------------------------------- marc comú dels gràfics d'evolució
+  // eix trencat: 2011-2014 | 2015-2020 (sense dades) | 2021-2022
+  var GAP = 2.2;
+  var noNul = function (p) { return p.y != null; };
+  var serie = function (t, fn, m) { return ANYS.map(function (y) { return { x: y, y: fn(t, y, m) }; }).filter(noNul); };
+  function marc(cont, o) {
     var vell = cont.querySelector("svg"); if (vell) vell.remove();
-    var W = cont.clientWidth, estret = W < 560, H = estret ? 300 : 380, m = E.m;
-    var mL = estret ? 46 : 56, mR = estret ? 10 : 165, mT = 26, mB = 26;
-    var terrs = TERR.filter(function (t) { return t !== "CEML"; });
-    var series = terrs.map(function (t) {
-      return { t: t, pts: ANYS.map(function (y) { return { x: y, y: val(t, y, m) }; }).filter(function (p) { return p.y != null; }) };
-    });
-    var tots = [0];
-    series.forEach(function (s) { s.pts.forEach(function (p) { tots.push(p.y); }); });
-    var ptsAlt = ANYS.map(function (y) { return { x: y, y: alt("IB", y, m) }; }).filter(function (p) { return p.y != null; });
-    ptsAlt.forEach(function (p) { tots.push(p.y); });
-    var lo = Math.min.apply(null, tots), hi = Math.max.apply(null, tots);
-    var tk = ticks(lo, hi, estret ? 4 : 6); lo = Math.min(lo, tk[0]); hi = Math.max(hi, tk[tk.length - 1]);
-    // eix trencat: 2011-2014 | 2015-2020 | 2021-2022
-    var GAP = 2.2;
+    var W = cont.clientWidth, estret = W < (o.minW || 560), H = estret ? 300 : (o.H || 380), m = o.m;
+    var mL = estret ? 46 : 56, mR = estret ? 10 : o.mR, mT = 26, mB = 26;
+    var tk = ticks(o.lo, o.hi, estret ? 4 : 6), lo = Math.min(o.lo, tk[0]), hi = Math.max(o.hi, tk[tk.length - 1]);
     var pos = function (y) { return y <= 2014 ? y - 2011 : 3 + GAP + (y - 2021); };
     var X = function (p) { return mL + (p + 0.5) / (4 + GAP + 1) * (W - mL - mR); };
     var x = function (y) { return X(pos(y)); };
     var Y = function (v) { return mT + (H - mT - mB) * (1 - (v - lo) / (hi - lo)); };
-
-    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, width: W, height: H, role: "img",
-      "aria-label": "Saldo fiscal neutralitzat de les comunitats de règim comú, 2011-2014 i 2021-2022. Les Balears tenen saldo negatiu tots els anys." });
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, width: W, height: H, role: "img", "aria-label": o.aria });
     cont.insertBefore(svg, cont.firstChild);
-    el("rect", { x: X(2.5 + GAP), y: mT, width: X(4.5 + GAP) - X(2.5 + GAP), height: H - mT - mB, fill: BANDA }, svg);
+    var mig = X((3.5 + 2.5 + GAP) / 2), curtAny = estret || (W - mL - mR) / (5 + GAP) < 44;
+    if (o.banda) el("rect", { x: X(2.5 + GAP), y: mT, width: X(4.5 + GAP) - X(2.5 + GAP), height: H - mT - mB, fill: BANDA }, svg);
     tk.forEach(function (g) {
       el("line", { x1: mL, x2: W - mR, y1: Y(g), y2: Y(g), stroke: g === 0 ? "#888" : GRID, "stroke-width": 1 }, svg);
       el("text", { x: mL - 6, y: Y(g) + 4, "text-anchor": "end", "font-size": 10.5, fill: MUTED }, svg).textContent = curt(g, m);
     });
-    el("text", { x: X((3.5 + 2.5 + GAP) / 2), y: Y(0) + 14, "text-anchor": "middle", "font-size": 10.5, fill: MUTED }, svg).textContent = "0 = mitjana";
-    var cap = function (p, t) { el("text", { x: X(p), y: 12, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "#333" }, svg).textContent = t; };
-    cap(1.5, estret ? "Hisenda" : "Xifres d'Hisenda");
-    cap(3.5 + GAP, estret ? "Estimació" : "Estimació pròpia");
-    (estret ? ["sense", "dades"] : ["2015-2020", "sense dades"]).forEach(function (t, i) {
-      el("text", { x: X((3.5 + 2.5 + GAP) / 2), y: mT + 14 + i * 14, "text-anchor": "middle", "font-size": 10.5, fill: MUTED }, svg).textContent = t;
+    el("text", { x: mig, y: Y(0) + 14, "text-anchor": "middle", "font-size": 10.5, fill: MUTED }, svg).textContent = "0 = mitjana";
+    (o.caps || []).forEach(function (c, i) {
+      el("text", { x: X(i ? 3.5 + GAP : 1.5), y: 12, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "#333" }, svg).textContent = estret ? c[1] : c[0];
+    });
+    (curtAny ? ["sense", "dades"] : ["2015-2020", "sense dades"]).forEach(function (t, i) {
+      var y0 = Y(0) < mT + 44 ? H - mB - 24 : mT + 14;   // si el zero és a dalt, el text va a baix
+      el("text", { x: mig, y: y0 + i * 14, "text-anchor": "middle", "font-size": 10.5, fill: MUTED }, svg).textContent = t;
     });
     ANYS.forEach(function (y) {
-      el("text", { x: x(y), y: H - 8, "text-anchor": "middle", "font-size": 11, fill: "#333" }, svg).textContent = estret ? "'" + String(y).slice(2) : y;
+      el("text", { x: x(y), y: H - 8, "text-anchor": "middle", "font-size": 11, fill: "#333" }, svg).textContent = curtAny ? "'" + String(y).slice(2) : y;
     });
+    var g = {
+      svg: svg, W: W, H: H, estret: estret, x: x, Y: Y, mL: mL, mR: mR, mT: mT, mB: mB,
+      path: function (pts) { return "M" + pts.map(function (p) { return x(p.x) + "," + Y(p.y); }).join("L"); },
+      trams: function (pts) { return [pts.filter(function (p) { return p.x <= 2014; }), pts.filter(function (p) { return p.x >= 2021; })]; },
+      anyProper: function (ev) {
+        var r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * W;
+        return ANYS.reduce(function (b, a) { return Math.abs(x(a) - px) < Math.abs(x(b) - px) ? a : b; });
+      }
+    };
+    // fons sensible: tooltip per any
+    g.fons = function (html) {
+      var f = el("rect", { x: mL, y: mT, width: W - mL - mR, height: H - mT - mB, fill: "transparent" }, svg);
+      svg.insertBefore(f, svg.querySelector("g"));
+      f.addEventListener("mousemove", function (ev) { tip(cont, ev, html(g.anyProper(ev))); });
+      f.addEventListener("mouseleave", function () { amaga(cont); });
+    };
+    return g;
+  }
+  // etiquetes al final de les línies (una o dues línies de text), separades si es toquen
+  function etiquetes(g, ets) {
+    if (g.estret) return;
+    ets.sort(function (a, b) { return a.y - b.y; });
+    for (var i = 1; i < ets.length; i++) {
+      var d = Array.isArray(ets[i - 1].t) ? 27 : 15;
+      if (ets[i].y - ets[i - 1].y < d) ets[i].y = ets[i - 1].y + d;
+    }
+    ets.forEach(function (e) {
+      var t = el("text", { x: e.x + 10, y: e.y + 4, "font-size": e.fs || 12, "font-weight": e.fw || 600,
+        "font-style": e.it ? "italic" : "normal", fill: e.col }, g.svg);
+      if (Array.isArray(e.t)) e.t.forEach(function (l, k) { el("tspan", { x: e.x + 10, dy: k ? 13 : 0 }, t).textContent = l; });
+      else t.textContent = e.t;
+    });
+  }
+  var posicio = function (y, fn) {
+    var o = ordenats(y, "pct_pib", fn), p = o.findIndex(function (d) { return d.t === "IB"; }) + 1;
+    return "Les Balears, " + (ORD[p - 1] || p + "a") + " més deficitària de " + o.length;
+  };
 
-    var path = function (pts) { return "M" + pts.map(function (p) { return x(p.x) + "," + Y(p.y); }).join("L"); };
-    var trams = function (pts) { return [pts.filter(function (p) { return p.x <= 2014; }), pts.filter(function (p) { return p.x >= 2021; })]; };
-    var gG = el("g", {}, svg), gH = el("g", {}, svg);
-    var ets = [];
-    series.forEach(function (s) {
-      var ib = s.t === "IB", hl = s.t === E.h;
-      var col = ib ? IB_COL : hl ? INK : GRIS;
-      var g = ib || hl ? gH : gG;
-      trams(s.pts).forEach(function (tr) {
-        if (tr.length > 1) el("path", { d: path(tr), fill: "none", stroke: col, "stroke-width": ib ? 2.75 : hl ? 2 : 1.2, "stroke-linejoin": "round" }, g);
+  // ---------------------------------------------------------------- 1. les Balears amb els dos criteris
+  function evolIB() {
+    var cont = document.getElementById("p-evol-ib"), m = E1.m;
+    var res = serie("IB", val, m), ter = serie("IB", alt, m);
+    var tots = [0].concat(res.map(function (p) { return p.y; }), ter.map(function (p) { return p.y; }));
+    var g = marc(cont, { m: m, lo: Math.min.apply(null, tots), hi: Math.max.apply(null, tots), mR: 170, banda: true,
+      caps: [["Xifres d'Hisenda", "Hisenda"], ["Estimació pròpia", "Estimació"]],
+      aria: "Saldo fiscal de les Balears amb el criteri del consum dels residents i amb el del consum territorial, 2011-2014 i 2021-2022. Amb el territorial és més negatiu tots els anys." });
+    var gr = el("g", {}, g.svg);
+    // l'ombra entre les dues línies: el que canvia segons el criteri
+    var tr = g.trams(ter);
+    g.trams(res).forEach(function (a, i) {
+      var b = tr[i];
+      if (a.length > 1 && b.length === a.length)
+        el("path", { d: g.path(a) + "L" + b.slice().reverse().map(function (p) { return g.x(p.x) + "," + g.Y(p.y); }).join("L") + "Z", fill: IB_COL, opacity: 0.09 }, gr);
+    });
+    tr.forEach(function (t) {
+      if (t.length > 1) el("path", { d: g.path(t), fill: "none", stroke: IB_COL, "stroke-width": 2, "stroke-dasharray": "5 4" }, gr);
+    });
+    g.trams(res).forEach(function (t) {
+      if (t.length > 1) el("path", { d: g.path(t), fill: "none", stroke: IB_COL, "stroke-width": 2.75, "stroke-linejoin": "round" }, gr);
+    });
+    ter.forEach(function (p) {
+      el("rect", { x: g.x(p.x) - 3.5, y: g.Y(p.y) - 3.5, width: 7, height: 7, fill: "#fff", stroke: IB_COL, "stroke-width": 1.75 }, gr);
+    });
+    res.forEach(function (p) {
+      var of = oficial(p.x);
+      el("circle", { cx: g.x(p.x), cy: g.Y(p.y), r: 4.5, fill: of ? IB_COL : "#fff", stroke: of ? "#fff" : IB_COL, "stroke-width": 2 }, gr);
+    });
+    var ur = res[res.length - 1], ut = ter[ter.length - 1], ets = [];
+    if (ur) ets.push({ x: g.x(ur.x), y: g.Y(ur.y), t: ["Consum dels residents", fmt(ur.y, m)], col: IB_COL, fw: 700 });
+    if (ut) ets.push({ x: g.x(ut.x), y: g.Y(ut.y), t: ["Consum territorial", fmt(ut.y, m)], col: IB_COL, fw: 400, it: true });
+    etiquetes(g, ets);
+    g.fons(function (y) {
+      var a = val("IB", y, m), b = alt("IB", y, m);
+      return "<b>Illes Balears, " + y + "</b><br>Consum dels residents: " + fmt(a, m) +
+        (oficial(y) ? " <span style='color:#6b6b6b'>(Hisenda)</span>" : "") +
+        "<br>Consum territorial: " + fmt(b, m) +
+        (a != null && b != null ? "<br><span style='color:#6b6b6b'>Diferència: " + (m === "pct_pib" ? signe(b - a) + dec(b - a, 1) + " punts" : fmt(b - a, m)) + "</span>" : "");
+    });
+  }
+
+  // ---------------------------------------------------------------- 2. totes les comunitats, un gràfic per criteri
+  function evolucio() {
+    var m = E.m, terrs = TERR.filter(function (t) { return t !== "CEML"; }), tots = [0];
+    terrs.forEach(function (t) {
+      ANYS.forEach(function (y) { [val(t, y, m), alt(t, y, m)].forEach(function (v) { if (v != null) tots.push(v); }); });
+    });
+    var lo = Math.min.apply(null, tots), hi = Math.max.apply(null, tots);
+    panell("p-evol-res", val, true, lo, hi, terrs);
+    panell("p-evol-ter", alt, false, lo, hi, terrs);
+  }
+  function panell(id, fn, hisenda, lo, hi, terrs) {
+    var cont = document.getElementById(id), m = E.m;
+    var g = marc(cont, { m: m, lo: lo, hi: hi, mR: 96, minW: 380, H: 360, banda: hisenda,
+      caps: hisenda ? [["Xifres d'Hisenda", "Hisenda"], ["Estimació pròpia", "Estimació"]] : null,
+      aria: "Saldo fiscal de les comunitats de règim comú amb el criteri del " + (hisenda ? "consum dels residents" : "consum territorial") + ", 2011-2014 i 2021-2022." });
+    var gG = el("g", {}, g.svg), gH = el("g", {}, g.svg), ets = [];
+    terrs.forEach(function (t) {
+      var pts = serie(t, fn, m), ib = t === "IB", hl = t === E.h;
+      var col = ib ? IB_COL : hl ? INK : GRIS, grup = ib || hl ? gH : gG;
+      g.trams(pts).forEach(function (tr) {
+        if (tr.length > 1) el("path", { d: g.path(tr), fill: "none", stroke: col, "stroke-width": ib ? 2.75 : hl ? 2 : 1.2, "stroke-linejoin": "round" }, grup);
       });
       if (ib || hl) {
-        s.pts.forEach(function (p) {
-          var of = oficial(p.x);
-          el("circle", { cx: x(p.x), cy: Y(p.y), r: 4, fill: of ? col : "#fff", stroke: of ? "#fff" : col, "stroke-width": 2 }, g);
+        pts.forEach(function (p) {
+          var ple = hisenda && oficial(p.x);
+          el("circle", { cx: g.x(p.x), cy: g.Y(p.y), r: 4, fill: ple ? col : "#fff", stroke: ple ? "#fff" : col, "stroke-width": 2 }, grup);
         });
-        var u = s.pts[s.pts.length - 1];
-        if (u) ets.push({ y: Y(u.y), x: x(u.x), t: NOM[s.t] + " " + fmt(u.y, m), col: col, ib: ib });
+        var u = pts[pts.length - 1];
+        if (u) ets.push({ x: g.x(u.x), y: g.Y(u.y), t: [NOM[t], fmt(u.y, m)], col: ib ? IB_COL : INK, fw: ib ? 700 : 600, fs: 11.5 });
       }
-      // zona sensible ampla per a cada línia: tooltip i clic per ressaltar
-      trams(s.pts).forEach(function (tr) {
+      // zona sensible ampla per a cada línia: tooltip i clic per comparar
+      g.trams(pts).forEach(function (tr) {
         if (tr.length < 2) return;
-        var h = el("path", { d: path(tr), fill: "none", stroke: "transparent", "stroke-width": 12, style: "cursor:pointer" }, svg);
+        var h = el("path", { d: g.path(tr), fill: "none", stroke: "transparent", "stroke-width": 12, style: "cursor:pointer" }, g.svg);
         h.addEventListener("mousemove", function (ev) {
-          var r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * W;
-          var y = ANYS.reduce(function (b, a) { return Math.abs(x(a) - px) < Math.abs(x(b) - px) ? a : b; });
-          tip(cont, ev, "<b>" + NOM[s.t] + "</b>, " + y + "<br>" + fmt(val(s.t, y, m), m) +
-            (s.t === "IB" ? "" : "<br><span style='color:#6b6b6b'>Toca per comparar-la</span>"));
+          var y = g.anyProper(ev);
+          tip(cont, ev, "<b>" + NOM[t] + "</b>, " + y + "<br>" + fmt(fn(t, y, m), m) +
+            (ib ? "" : "<br><span style='color:#6b6b6b'>Toca per comparar-la</span>"));
         });
         h.addEventListener("mouseleave", function () { amaga(cont); });
-        h.addEventListener("click", function () { if (s.t !== "IB") { E.h = s.t; document.getElementById("p-compara").value = s.t; evolucio(); } });
+        h.addEventListener("click", function () { if (!ib) compara(t); });
       });
     });
-    // variant de l'IVA dels turistes: les Balears, linia discontinua
-    if (ptsAlt.length) {
-      trams(ptsAlt).forEach(function (tr) {
-        if (tr.length > 1) el("path", { d: path(tr), fill: "none", stroke: IB_COL, "stroke-width": 1.5, "stroke-dasharray": "3 3", opacity: 0.9 }, gH);
-      });
-      ptsAlt.forEach(function (p) {
-        el("rect", { x: x(p.x) - 2.5, y: Y(p.y) - 2.5, width: 5, height: 5, fill: "#fff", stroke: IB_COL, "stroke-width": 1.25 }, gH);
-      });
-      var ua = ptsAlt[ptsAlt.length - 1];
-      ets.push({ y: Y(ua.y), x: x(ua.x), t: ["Consum territorial", fmt(ua.y, m)], col: IB_COL, ib: false, alt: true });
-    }
-    // etiquetes finals (separades si es toquen)
-    if (!estret) {
-      ets.sort(function (a, b) { return a.y - b.y; });
-      for (var i = 1; i < ets.length; i++) if (ets[i].y - ets[i - 1].y < 15) ets[i].y = ets[i - 1].y + 15;
-      ets.forEach(function (e) {
-        var t = el("text", { x: e.x + 10, y: e.y + 4, "font-size": e.alt ? 10.5 : 12, "font-weight": e.ib ? 700 : e.alt ? 400 : 600,
-          "font-style": e.alt ? "italic" : "normal", fill: e.ib || e.alt ? IB_COL : INK }, svg);
-        if (Array.isArray(e.t)) {
-          e.t.forEach(function (l, k) { el("tspan", { x: e.x + 10, dy: k ? 12 : 0 }, t).textContent = l; });
-        } else t.textContent = e.t;
-      });
-    }
-    // tooltip per any (fons)
-    var fons = el("rect", { x: mL, y: mT, width: W - mL - mR, height: H - mT - mB, fill: "transparent" }, svg);
-    svg.insertBefore(fons, gG);
-    fons.addEventListener("mousemove", function (ev) {
-      var r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * W;
-      var y = ANYS.reduce(function (b, a) { return Math.abs(x(a) - px) < Math.abs(x(b) - px) ? a : b; });
-      var o = ordenats(y, "pct_pib"), p = o.findIndex(function (d) { return d.t === "IB"; }) + 1;
-      tip(cont, ev, "<b>" + y + "</b> · " + (oficial(y) ? "xifres d'Hisenda" : "estimació pròpia") +
-        "<br><span style='color:" + IB_COL + "'>Illes Balears, consum dels residents: " + fmt(val("IB", y, m), m) + "</span>" +
-        (alt("IB", y, m) != null ? "<br><span style='color:" + IB_COL + "'>Illes Balears, consum territorial: " + fmt(alt("IB", y, m), m) + "</span>" : "") +
-        (E.h ? "<br>" + NOM[E.h] + ": " + fmt(val(E.h, y, m), m) : "") +
-        "<br><span style='color:#6b6b6b'>Les Balears, " + (ORD[p - 1] || p + "a") + " més deficitària de " + o.length + "</span>");
+    etiquetes(g, ets);
+    g.fons(function (y) {
+      return "<b>" + y + "</b> · " + (hisenda ? (oficial(y) ? "xifres d'Hisenda" : "estimació pròpia") : "estimació pròpia") +
+        "<br><span style='color:" + IB_COL + "'>Illes Balears: " + fmt(fn("IB", y, m), m) + "</span>" +
+        (E.h ? "<br>" + NOM[E.h] + ": " + fmt(fn(E.h, y, m), m) : "") +
+        "<br><span style='color:#6b6b6b'>" + posicio(y, fn) + "</span>";
     });
-    fons.addEventListener("mouseleave", function () { amaga(cont); });
   }
+
+  function compara(t) { E.h = t; document.getElementById("p-compara").value = t; evolucio(); }
 
   // ---------------------------------------------------------------- 2. rànquing
   function ranquing() {
@@ -295,7 +348,8 @@
       if (o.serie === "scpt") SCPT.set(o.territori + "|" + o.any, o);
     });
     TERR = Array.from(new Set(Array.from(DB.values()).map(function (o) { return o.territori; })));
-    chips("p-ctl-mesura-e", UNITATS, E.m, function (v) { E.m = v; evolucio(); });
+    chips("p-ctl-mesura-e", UNITATS, E1.m, function (v) { E1.m = v; evolIB(); });
+    chips("p-ctl-mesura-p", UNITATS, E.m, function (v) { E.m = v; evolucio(); });
     var sel = document.getElementById("p-compara");
     [["", "Cap comunitat"]].concat(TERR.filter(function (t) { return t !== "IB" && t !== "CEML"; })
       .sort(function (a, b) { return NOM[a].localeCompare(NOM[b], "ca"); }).map(function (t) { return [t, NOM[t]]; }))
@@ -304,8 +358,8 @@
     chips("p-ctl-criteri", CRITERIS, R.c, function (v) { R.c = v; ranquing(); });
     chips("p-ctl-any", ANYS.slice().reverse().map(function (y) { return [y, String(y)]; }), R.y, function (v) { R.y = +v; ranquing(); });
     chips("p-ctl-mesura-r", UNITATS, R.m, function (v) { R.m = v; ranquing(); });
-    evolucio(); ranquing();
-    var t; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(function () { evolucio(); ranquing(); }, 120); });
+    evolIB(); evolucio(); ranquing();
+    var t; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(function () { evolIB(); evolucio(); ranquing(); }, 120); });
   }).catch(function (e) {
     document.getElementById("p-evol").textContent = "No s'han pogut carregar les dades.";
     if (window.console) console.error(e);
