@@ -46,13 +46,15 @@ const h = (tag, attrs = {}, text) => {
   return n;
 };
 const nf = (d) => new Intl.NumberFormat("ca-ES", { minimumFractionDigits: d, maximumFractionDigits: d });
+// mateix format que la secció principal: signe menys tipogràfic i un decimal en % del PIB
+const menys = (t) => t.replace("-", "−");
 function fmt(v, mesura = state.mesura) {
   if (v === null || v === undefined || Number.isNaN(v)) return "–";
-  if (mesura === "pct_pib") return nf(2).format(v) + " %";
-  if (mesura === "eur_hab") return nf(0).format(v) + " €";
-  if (mesura === "meur") return nf(0).format(v) + " M€";
+  if (mesura === "pct_pib") return menys(nf(1).format(v)) + "%";
+  if (mesura === "eur_hab") return menys(nf(0).format(v)) + " €";
+  if (mesura === "meur") return menys(nf(0).format(v)) + " M€";
   if (mesura === "iaf") return nf(1).format(v);
-  return nf(2).format(v);
+  return menys(nf(2).format(v));
 }
 function niceTicks(lo, hi, n = 5) {
   const span = hi - lo || 1;
@@ -64,9 +66,9 @@ function niceTicks(lo, hi, n = 5) {
   return t;
 }
 const tickFmt = (v, m = state.mesura) => {
-  if (m === "pct_pib") return nf(Number.isInteger(v) ? 0 : 1).format(v) + " %";
-  if (Math.abs(v) >= 10000) return nf(0).format(v / 1000) + " mil";
-  return nf(0).format(v);
+  if (m === "pct_pib") return menys(nf(Number.isInteger(v) ? 0 : 1).format(v)) + "%";
+  if (Math.abs(v) >= 10000) return menys(nf(0).format(v / 1000)) + " mil";
+  return menys(nf(0).format(v));
 };
 
 function valor(r, mesura = state.mesura, neutr = state.neutr) {
@@ -279,7 +281,7 @@ function drawEvolucio() {
   const cap = [];
   if (state.neutr !== "obs" && state.mesura !== "iaf") cap.push("El valor de 2005 de l'SCPT només existeix com a saldo relatiu (neutralitzat per població).");
   if (state.neutr === "obs" && state.mesura !== "iaf") cap.push("Sense neutralitzar, el saldo depèn del dèficit o superàvit de l'Administració central de cada any; per això el 2009-2011 i el 2021 surt positiu.");
-  cap.push("Del 2015 al 2020 no hi ha cap estimació. La sèrie groga (2021-2022) és càlcul propi d'aquest observatori, només de règim comú: vegeu-ne la nota.");
+  cap.push("Del 2015 al 2020 no hi ha cap estimació. La sèrie de l'estimació pròpia (2021-2022) és càlcul propi d'aquest observatori, només de règim comú: vegeu-ne la nota.");
   cap.push("Línia horitzontal: " + (state.mesura === "iaf" ? "IAF = 100 (ni contribuent ni receptor net)." : "saldo zero."));
   document.getElementById("evol-caption").textContent = cap.join(" ");
 }
@@ -516,14 +518,15 @@ function drawDumbbell() {
 // ---------------------------------------------------------------- xifres destacades i fonts
 function fonts() {
   const box = document.getElementById("sources"); box.replaceChildren();
-  const grups = [["scpt", ["scpt"]], ["ief", Object.keys(DB.series).filter((k) => k.startsWith("ief2005_"))], ["bu2018", ["bu2018"]], ["ub2007", ["ub2007"]], ["ief2122", ["ief2122"]], ["rc", ["rc"]]];
+  const grups = [["scpt", ["scpt"]], ["rc", ["rc"]], ["ief2122", ["ief2122"]], ["ub2007", ["ub2007"]], ["bu2018", ["bu2018"]], ["ief", Object.keys(DB.series).filter((k) => k.startsWith("ief2005_"))]];
   for (const [, keys] of grups) {
     const m = DB.series[keys[0]];
-    const d = h("div", { class: "source" });
-    const t = h("h4", {}, keys.length > 1 ? "Instituto de Estudios Fiscales (2008): balances fiscals de 2005" : m.nom);
-    t.appendChild(h("span", { class: "badge" }, m.enfocament === "flux_monetari" || keys.length > 1 ? "càrrega-benefici i flux monetari" : "càrrega-benefici"));
-    if (keys[0] === "ief2122") t.appendChild(h("span", { class: "badge warn" }, "càlcul propi"));
-    d.appendChild(t);
+    if (!m) continue;
+    const d = h("div", { class: "font-item" });
+    d.appendChild(h("h4", {}, keys.length > 1 ? "Instituto de Estudios Fiscales (2008): balances fiscals de 2005" : m.nom));
+    const tipus = [m.enfocament === "flux_monetari" || keys.length > 1 ? "Càrrega-benefici i flux monetari" : "Càrrega-benefici"];
+    if (keys[0] === "ief2122" || keys[0] === "rc") tipus.push("càlcul propi");
+    d.appendChild(h("p", { class: "tipus" }, tipus.join(" · ")));
     const dl = h("dl");
     const add = (k, v) => { if (!v) return; dl.append(h("dt", {}, k), h("dd", {}, v)); };
     add("Qui l'elabora", m.autoria);
@@ -537,10 +540,12 @@ function fonts() {
     add("Preus", m.preus);
     add("Document", m.font);
     const calc = Object.entries(m.calculat || {}).map(([k, v]) => `${k}: ${v}`).join(" · ");
-    add("Càlcul propi d'aquest observatori", calc);
+    add("Càlcul propi de l'observatori", calc);
     add("Nota", m.nota);
-    const a = h("a", { href: m.url, rel: "noopener" }, "Font original");
-    dl.append(h("dt", {}, "Enllaç"), (() => { const dd = h("dd"); dd.appendChild(a); return dd; })());
+    if (m.url) {
+      const dd = h("dd"); dd.appendChild(h("a", { href: m.url, rel: "noopener" }, "Font original"));
+      dl.append(h("dt", {}, "Enllaç"), dd);
+    }
     d.appendChild(dl);
     box.appendChild(d);
   }
@@ -573,7 +578,7 @@ const NEUTR_INFO = {
     "Barberán i Uriel (2018): un dels dos criteris més habituals a Espanya.",
     "Qui rep més despesa n'assumeix més part, com si el dèficit hagués finançat aquesta despesa. Barberán i Uriel (2018) en publiquen la mitjana 1991-2011 (taula 5)."],
 };
-const NEUTR_COMU = "Cap criteri de repartiment no és «el correcte»: Uriel i Barberán el qualifiquen d'«ad hoc». Per això la web els mostra tots.";
+const NEUTR_COMU = "Cap criteri de repartiment no és «el correcte»: Uriel i Barberán el qualifiquen d'«ad hoc». Per això l'observatori els mostra tots.";
 const IAF_INFO = ["Índex d'autofinançament (IAF)", "Quota d'ingressos ÷ quota de despesa × 100. Per sobre de 100, la comunitat és contribuent neta.",
   "Barberán i Uriel (2018) el recomanen en lloc de neutralitzar.",
   "No cal neutralitzar, perquè compara proporcions: no depèn del dèficit o superàvit de l'Administració central. Per sota de 100, la comunitat és receptora neta."];
@@ -633,17 +638,15 @@ function notaSerie(s) {
   return ["propi", "", ""];
 }
 
-// series: claus de les fonts que mostra el gràfic
+// series: claus de les fonts que mostra el gràfic. Es dibuixa dins un <details> plegat.
 function context(id, series, nota = {}) {
   const box = document.getElementById(id);
   if (!box) return;
   box.replaceChildren();
+  box.appendChild(h("summary", {}, "Supòsits i nota metodològica d'aquest gràfic"));
   const iaf = state.mesura === "iaf";
   const enf = [...new Set(series.map((s) => DB.series[s].enfocament))];
   const [tit, curt, qui, llarg] = iaf ? IAF_INFO : NEUTR_INFO[state.neutr];
-  const detall = [];
-
-  box.appendChild(h("h4", {}, "Supòsits d'aquesta vista"));
   const dl = h("dl");
   const item = (dt, ...ps) => {
     dl.appendChild(h("dt", {}, dt));
@@ -651,24 +654,20 @@ function context(id, series, nota = {}) {
     for (const [cls, txt] of ps) if (txt) dd.appendChild(h("p", cls ? { class: cls } : {}, txt));
     dl.appendChild(dd);
   };
-  item("Enfocament", ...enf.map((e) => ["", ENFOC_INFO[e][0] + (nota[e] ? " " + nota[e] : "")]));
-  item(iaf ? "Mesura" : "Dèficit de l'Administració central", ["", `${tit}. ${curt}`], ["who", qui]);
-  if (!iaf) item("Unitat", ["", MESURA_INFO[state.mesura][0]]);
+  item("Enfocament", ...enf.map((e) => ["", ENFOC_INFO[e][1] + (nota[e] ? " " + nota[e] : "")]));
+  item(iaf ? "Mesura" : "Dèficit de l'Administració central", ["", `${tit}. ${llarg}`], ["who", qui]);
+  if (!iaf && state.neutr !== "obs") dl.lastChild.appendChild(h("p", { class: "who" }, NEUTR_COMU));
+  if (!iaf) item("Unitat", ["", MESURA_INFO[state.mesura][0] + " " + MESURA_INFO[state.mesura][1]]);
   if (nota.mitjana) {
     const nm = nomMitjana(nota.mitjana);
     const txt = state.mesura === "meur" ? "En milions d'euros no es mostra: una mitjana de saldos absoluts no és comparable entre comunitats de mida diferent."
       : iaf ? `${nm}: 100 per definició (el conjunt ingressa el mateix percentatge que gasta).`
       : state.neutr === "obs" ? `${nm}: suma dels saldos ÷ suma ${state.mesura === "pct_pib" ? "dels PIB" : "de la població"} de tots els territoris de la font (línia discontínua). Sense neutralitzar, recull el dèficit o superàvit de l'Estat de cada any.`
       : `${nm}: zero per construcció, perquè la neutralització reparteix tot el dèficit de l'Estat. Un valor negatiu vol dir aportar més que la mitjana.`;
-    item("Mitjana", ["", txt], ["who", nota.mitjana === "ief2122" ? "Només règim comú: 15 comunitats, Ceuta i Melilla." : "Agregat ponderat, no la mitjana simple de les comunitats."]);
+    item("Mitjana", ["", txt], ["who", nota.mitjana === "ief2122" || nota.mitjana === "rc" ? "Només règim comú: 15 comunitats, Ceuta i Melilla." : "Agregat ponderat, no la mitjana simple de les comunitats."]);
   }
   box.appendChild(dl);
-  for (const e of enf) detall.push(["", ENFOC_INFO[e][1]]);
-  detall.push(["", `${tit}. ${llarg}`]);
-  if (!iaf && state.neutr !== "obs") detall.push(["", NEUTR_COMU]);
-  if (!iaf) detall.push(["", MESURA_INFO[state.mesura][1]]);
-
-  box.appendChild(h("h4", {}, "Nota metodològica"));
+  box.appendChild(h("h4", {}, "Qui publica cada xifra"));
   const ul = h("ul");
   const vistes = new Map(); // les variants de l'IEF comparteixen nota
   for (const s of series) { const c = s.startsWith("ief2005_") ? "ief" : s; if (!vistes.has(c)) vistes.set(c, s); }
@@ -676,19 +675,16 @@ function context(id, series, nota = {}) {
     const [est, txt, mes] = notaSerie(s);
     const nom = c === "ief" ? "IEF (2008), any 2005" : SERIE_CURT[s] || DB.series[s].nom;
     const li = h("li");
-    li.append(h("b", {}, nom), h("span", { class: "badge" }, ESTAT_TXT[est]), h("p", {}, txt));
+    const cap = h("p"); cap.append(h("b", {}, nom), h("span", { class: "estat-dada" }, " · " + ESTAT_TXT[est]));
+    li.append(cap, h("p", {}, txt));
+    if (mes) li.appendChild(h("p", { class: "who" }, mes));
+    li.appendChild(h("p", { class: "who" }, `Àmbit: ${DB.series[s].ambit}.`));
     ul.appendChild(li);
-    detall.push(["strong", nom], ["", mes], ["who", `Àmbit: ${DB.series[s].ambit}.`]);
   }
   box.appendChild(ul);
-
-  const d = h("details");
-  d.appendChild(h("summary", {}, "Què vol dir cada supòsit"));
-  for (const [cls, txt] of detall) if (txt) d.appendChild(h("p", cls ? { class: cls } : {}, txt));
-  const p = h("p", { class: "more" });
+  const p = h("p", { class: "who" });
   p.append(h("a", { href: "#metodologia" }, "Metodologia"), document.createTextNode(" · "), h("a", { href: "#fonts" }, "Fitxa de cada font"));
-  d.appendChild(p);
-  box.appendChild(d);
+  box.appendChild(p);
 }
 
 // ---------------------------------------------------------------- controls
@@ -698,13 +694,28 @@ function omple(sel, opts, val) {
   if (val !== undefined && opts.some(([v]) => String(v) === String(val))) sel.value = val;
 }
 function seriesOpts() {
-  return [["scpt", "SCPT – Hisenda (oficial), 2011-2014"], ["bu2018", "Barberán i Uriel (2018), 1991-2011"], ["ub2007", "Uriel i Barberán (2007), 1991-2005"],
+  return [["bu2018", "Barberán i Uriel (2018), 1991-2011"], ["ub2007", "Uriel i Barberán (2007), 1991-2005"], ["scpt", "SCPT – Hisenda, totes les comunitats, 2011-2014"],
     ["ief2122", "Estimació pròpia amb dades de l'IEF, 2021-2022"],
     ["rc", "SCPT 2011-2014 i estimació pròpia 2021-2022 (règim comú)"],
     ...Object.keys(DB.series).filter((k) => k.startsWith("ief2005_")).map((k) => [k, `IEF 2005, ${k.split("_")[1]} (${DB.series[k].enfocament === "flux_monetari" ? "flux monetari" : "càrrega-benefici"})`])];
 }
+// botons de text (com als articles) per a la mesura i el repartiment del dèficit
+function chips(id, opts, actiu, fn) {
+  const c = document.getElementById(id);
+  for (const [v, t] of opts) {
+    const b = h("button", { type: "button", class: "chip", "aria-pressed": String(v === actiu) }, t);
+    b.dataset.id = v;
+    b.addEventListener("click", () => {
+      c.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      fn(v);
+    });
+    c.appendChild(b);
+  }
+}
 function updateControls() {
-  document.getElementById("f-neutr").disabled = state.mesura === "iaf";
+  const iaf = state.mesura === "iaf";
+  document.querySelectorAll("#f-neutr .chip").forEach((b) => { b.disabled = iaf; b.title = iaf ? "L'IAF no depèn del repartiment del dèficit" : ""; });
+  document.getElementById("f-neutr-nota").textContent = iaf ? IAF_INFO[1] + " " + IAF_INFO[2] : NEUTR_INFO[state.neutr][1] + " " + NEUTR_INFO[state.neutr][2];
   const cs = document.getElementById("c-serie");
   const ts = territorisDe(cs.value).filter((t) => t !== "IB").sort((a, b) => nomT(a).localeCompare(nomT(b), "ca"));
   const prev1 = document.getElementById("c-t1").value || "CT", prev2 = document.getElementById("c-t2").value || "MD";
@@ -727,17 +738,17 @@ function renderAdv() {
 }
 
 async function init() {
-  const res = await fetch(DADES + "saldos.json?v=4");
+  const res = await fetch(DADES + "saldos.json?v=11");
   const raw = await res.json();
   DB = { series: raw.series, territoris: raw.territoris, files: raw.files.map((r) => Object.fromEntries(raw.columnes.map((c, i) => [c, r[i]]))) };
   IDX = new Map(DB.files.map((r) => [`${r.serie}|${r.any}|${r.territori}`, r]));
   omple(document.getElementById("c-serie"), seriesOpts().slice(0, 5), "bu2018");
-  omple(document.getElementById("r-serie"), seriesOpts(), "scpt");
-  document.getElementById("f-mesura").addEventListener("change", (e) => { state.mesura = e.target.value; renderAdv(); });
-  document.getElementById("f-neutr").addEventListener("change", (e) => { state.neutr = e.target.value; renderAdv(); });
+  omple(document.getElementById("r-serie"), seriesOpts(), "bu2018");
+  chips("f-mesura", [["pct_pib", "% del PIB"], ["eur_hab", "Euros per habitant"], ["meur", "Milions d'euros"], ["iaf", "Autofinançament (IAF)"]], state.mesura, (v) => { state.mesura = v; renderAdv(); });
+  chips("f-neutr", [["pob", "Per població (Hisenda)"], ["obs", "Sense repartir"], ["ingr", "Per ingressos"], ["desp", "Per despeses"], ["pib", "Per PIB"]], state.neutr, (v) => { state.neutr = v; renderAdv(); });
   for (const id of ["c-serie", "c-t1", "c-t2", "r-serie", "r-any", "d-cb", "d-fm"]) document.getElementById(id).addEventListener("change", renderAdv);
   fonts(); renderAll();
   let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(renderAll, 150); });
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderAll);
 }
-init().catch((err) => { document.querySelector("main").prepend(h("p", {}, "No s'han pogut carregar les dades: " + err.message)); });
+init().catch((err) => { document.getElementById("altres").appendChild(h("p", { class: "nota" }, "No s'han pogut carregar les dades: " + err.message)); });

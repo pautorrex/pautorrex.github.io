@@ -4,143 +4,125 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Observatori del finançament · Pau Torres</title>
-<meta name="description" content="Observatori del finançament: les balances fiscals de les comunitats autònomes publicades des del 1991 i l'estimació pròpia a partir de les dades de l'Institut d'Estudis Fiscals, amb rànquings i tots els criteris. S'actualitza quan surten dades noves.">
+<meta name="description" content="Observatori del finançament: el saldo fiscal de les comunitats autònomes amb les dades del Ministeri d'Hisenda i l'estimació pròpia dels anys recents, i les altres balances fiscals publicades des del 1991. S'actualitza quan surten dades noves.">
 <link rel="canonical" href="https://pautorres.cat/observatori/financament/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="obs.css?v=2">
 </head>
 <body>
 <nav class="top">
   <a class="logo" href="/#blog">Pau Torres · <span>Blog</span></a>
   <a class="back" href="/#observatori">← Observatori</a>
 </nav>
-<main>
-<header>
-  <p class="kicker">Observatori · Balances fiscals</p>
+
+<article>
+<header class="article cap">
+  <p class="kicker">Observatori</p>
   <h1>Observatori del finançament</h1>
-  <p class="lead">Quant aporta cada comunitat a l'Administració central i quant en rep. Aquí hi ha les balances fiscals oficials i acadèmiques publicades des del 1991 i l'estimació pròpia dels anys recents, amb les dades completes de totes les comunitats; els dos enfocaments, càrrega-benefici i flux monetari; i les diferents maneres de repartir el dèficit de l'Estat. També hi ha la fitxa de cada font. L'observatori s'actualitza cada vegada que surten dades noves.</p>
-  <p class="estat small"><strong>Darrera actualització:</strong> 13 de desembre de 2026. <strong>Darrer any amb dades:</strong> 2022, publicat per l'Institut d'Estudis Fiscals el 2025. <strong>Pròxima actualització:</strong> quan l'IEF publiqui les dades de base del 2023. L'anàlisi dels resultats del 2022 és a l'article <a href="/deficit_fiscal_balears/">«Les Balears aporten a l'Estat més del que en reben»</a>, que també comenta altres xifres que circulen, com la de l'Assemblea Sobiranista de Mallorca.</p>
+  <p class="deck">Quant aporta cada comunitat autònoma a l'Administració central i quant en rep. Les xifres del Ministeri d'Hisenda i l'estimació pròpia dels anys que Hisenda ja no publica, amb les dades oficials. S'actualitza cada vegada que surten dades noves.</p>
+  <p class="estat"><b>Darrera actualització:</b> 13 de desembre de 2026 · <b>Darrer any amb dades:</b> 2022 · <b>Pròxima actualització:</b> quan l'Institut d'Estudis Fiscals publiqui les dades del 2023</p>
+  <nav class="index-obs" aria-label="Continguts">
+    <p>En aquesta pàgina</p>
+    <ol>
+      <li><a href="#principal">El saldo fiscal de les comunitats</a>: dades d'Hisenda i estimació pròpia</li>
+      <li><a href="#altres">Altres dades</a>: altres balances fiscals publicades i altres criteris</li>
+      <li><a href="#metodologia">Metodologia</a>, <a href="#fonts">fonts</a> i descàrregues</li>
+    </ol>
+  </nav>
 </header>
 
-<div class="note-box small">
-  <strong>Abans de llegir els gràfics.</strong> No hi ha una única balança fiscal «correcta». El resultat depèn sobretot de tres decisions: l'<em>enfocament</em> (càrrega-benefici o flux monetari), la <em>neutralització</em> del dèficit o superàvit de l'Administració central i l'<em>àmbit</em> institucional que es compta. Les sèries de fonts diferents no s'han d'empalmar. Les explicacions són a la secció <a href="#metodologia">Metodologia</a>, i la fitxa de cada font és a <a href="#fonts">Fonts</a>.
-  <p style="margin:.6rem 0 0"><strong>Sigles.</strong> <em>SCPT</em>: Sistema de Cuentas Públicas Territorializadas, les balances oficials del Ministeri d'Hisenda (2011-2014). <em>IEF</em>: Instituto de Estudios Fiscales, organisme del Ministeri. <em>CB</em> i <em>FM</em>: càrrega-benefici i flux monetari; les variants CB-1A, FM-1, etc. de l'IEF només canvien com es reparteixen l'impost de societats i els interessos del deute (vegeu-ne la fitxa). <em>IAF</em>: índex d'autofinançament.</p>
-</div>
+<!-- ============================================================ PRINCIPAL -->
+<section class="cap" id="principal">
+  <p class="seccio">Dades d'Hisenda i estimació pròpia</p>
+  <h2 class="obs">El saldo fiscal de les comunitats</h2>
+  <p class="text petit">El Ministeri d'Hisenda va publicar les balances fiscals de les comunitats autònomes per als anys 2011 a 2014, amb el nom de Sistema de Cuentas Públicas Territorializadas (SCPT), i després ho va deixar de fer. L'Institut d'Estudis Fiscals (IEF), del mateix Ministeri, publica des del 2024 les dades de base per calcular-les, de moment per al 2021 i el 2022. Amb aquestes dades i els criteris de l'SCPT, l'observatori estima el saldo de cada comunitat.</p>
+  <p class="text petit">La sèrie inclou les comunitats de règim comú, perquè l'IEF no publica els ingressos de Navarra i el País Basc. Per poder comparar els anys, les xifres d'Hisenda del 2011-2014 també es presenten sense aquests dos territoris; la que va publicar el Ministeri surt al quadre emergent i a la taula. El dèficit o superàvit de l'Estat de cada any es reparteix per població, com feia Hisenda. Per això la mitjana és zero.</p>
+</section>
 
-<nav class="filters" aria-label="Opcions de visualització">
-  <label>Mesura
-    <select id="f-mesura">
-      <option value="pct_pib">% del PIB regional</option>
-      <option value="eur_hab">Euros per habitant</option>
-      <option value="meur">Milions d'euros corrents</option>
-      <option value="iaf">Índex d'autofinançament (IAF)</option>
-    </select>
-  </label>
-  <label>Tractament del dèficit de l'Administració central
-    <select id="f-neutr">
-      <option value="pob">Neutralitzat per població (criteri de l'SCPT)</option>
-      <option value="obs">Sense neutralitzar (saldo observat)</option>
-      <option value="ingr">Neutralitzat per ingressos</option>
-      <option value="desp">Neutralitzat per despeses</option>
-      <option value="pib">Neutralitzat per PIB</option>
-    </select>
-  </label>
-</nav>
+<figure class="ample" aria-labelledby="p-titol-evol">
+  <p class="fig-titol" id="p-titol-evol">Saldo fiscal de les comunitats, 2011-2022</p>
+  <p class="fig-sub">Les Balears, en vermell; la resta de comunitats de règim comú, en gris. Toca una línia o tria una comunitat per comparar-la.</p>
+  <div class="controls" id="p-ctl-mesura-e" role="group" aria-label="Unitat"><span class="lbl">Unitat</span></div>
+  <div class="controls"><label class="sel-lbl">Compara amb <select class="sel" id="p-compara"></select></label></div>
+  <p class="llegenda-evol"><span><svg width="26" height="10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke="#b3261e" stroke-width="2.75"/></svg> Consum dels residents</span><span><svg width="26" height="10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="3 3"/></svg> Consum territorial (2021-2022)</span></p>
+  <div class="grafic" id="p-evol"><div class="tip" role="status"></div></div>
+  <p class="chart-foot">Punts plens: xifres d'Hisenda. Punts buits, sobre fons gris: estimació pròpia. Quadrats: consum territorial. Del 2015 al 2020 no hi ha dades. Ceuta i Melilla no es dibuixen perquè el seu saldo, entre el 22% i el 34% del PIB, aixafaria l'escala.</p>
+  <p class="fig-font">Font: 2011-2014, Ministeri d'Hisenda (SCPT), recalculat sense Navarra ni el País Basc. 2021-2022, estimació pròpia amb dades de l'Institut d'Estudis Fiscals, el SEPE, l'INE i FEDEA.</p>
+</figure>
 
-<h2>1. Evolució del saldo de les Balears</h2>
-<div class="card">
-  <div class="card-head">
-    <div>
-      <h3 id="evol-title">Illes Balears</h3>
-      <p class="sub" id="evol-sub"></p>
-    </div>
-  </div>
-  <div class="card-body">
-  <div class="chart-col">
+<section class="cap">
+  <p class="nota"><b>Dos criteris per a l'IVA.</b> El <i>consum dels residents</i> és el criteri d'Hisenda: l'IVA i els impostos especials compten segons el que consumeixen els residents de cada comunitat, i el que paguen els turistes estrangers es reparteix entre totes per població. El <i>consum territorial</i> és el que aplica la Generalitat de Catalunya en la seva balança: aquests impostos compten allà on es paguen, turistes inclosos. Només es pot calcular per als anys de l'estimació pròpia. L'<a href="/deficit_fiscal_balears/">article sobre el 2022</a> ho explica amb més detall.</p>
+</section>
+
+<figure class="ample" aria-labelledby="p-titol-rank">
+  <p class="fig-titol" id="p-titol-rank">Saldo fiscal per comunitats, <span id="p-rank-any">2022</span></p>
+  <p class="fig-sub" id="p-rank-sub"></p>
+  <div class="controls" id="p-ctl-any" role="group" aria-label="Any"><span class="lbl">Any</span></div>
+  <div class="controls" id="p-ctl-mesura-r" role="group" aria-label="Unitat"><span class="lbl">Unitat</span></div>
+  <div class="controls" id="p-ctl-criteri" role="group" aria-label="Criteri per a l'IVA"><span class="lbl">IVA</span></div>
+  <div class="grafic" id="p-rank"><div class="tip" role="status"></div></div>
+  <p class="fig-font" id="p-rank-font"></p>
+  <details class="taula">
+    <summary>Taula de dades d'aquest any</summary>
+    <div class="taula-wrap"><table id="p-taula"><thead></thead><tbody></tbody></table></div>
+    <p class="caption" id="p-taula-nota"></p>
+  </details>
+</figure>
+
+<!-- ============================================================ ALTRES DADES -->
+<section class="cap" id="altres">
+  <p class="seccio">Altres dades</p>
+  <h2 class="obs">Altres balances fiscals i altres criteris</h2>
+  <p class="text petit">Abans de l'SCPT, altres autors havien calculat balances fiscals de les comunitats: Uriel i Barberán (1991-2005), Barberán i Uriel (1991-2011) i l'Institut d'Estudis Fiscals, per encàrrec del Govern, per al 2005. Cada font fa servir un perímetre i unes dades de base diferents, i algunes calculen també l'enfocament de flux monetari. Aquí es poden consultar totes, juntament amb les xifres oficials de l'SCPT amb totes les comunitats, amb diferents maneres de repartir el dèficit de l'Estat i amb l'índex d'autofinançament. Les sèries de fonts diferents no s'han d'empalmar.</p>
+  <p class="nota"><b>Sigles.</b> <i>SCPT</i>: Sistema de Cuentas Públicas Territorializadas, les balances del Ministeri d'Hisenda (2011-2014). <i>IEF</i>: Institut d'Estudis Fiscals, organisme del Ministeri. <i>CB</i> i <i>FM</i>: càrrega-benefici i flux monetari; les variants CB-1A, FM-1, etc. de l'IEF només canvien com es reparteixen l'impost de societats i els interessos del deute. <i>IAF</i>: índex d'autofinançament.</p>
+
+  <div class="controls" id="f-mesura" role="group" aria-label="Mesura" style="margin-top:1.6rem"><span class="lbl">Mesura</span></div>
+  <div class="controls" id="f-neutr" role="group" aria-label="Dèficit de l'Estat"><span class="lbl">Dèficit de l'Estat</span></div>
+  <p class="chart-foot" id="f-neutr-nota"></p>
+
+  <h3 class="obs">Evolució del saldo de les Balears segons cada font</h3>
+  <p class="fig-sub" id="evol-sub"></p>
   <div class="legend" id="evol-legend"></div>
-    <div class="chart" id="evol"></div>
-    <p class="caption" id="evol-caption"></p>
-  </div>
-  <aside class="context" id="evol-ctx" aria-label="Supòsits i nota metodològica"></aside>
-  </div>
-</div>
+  <div class="chart" id="evol"></div>
+  <p class="caption" id="evol-caption"></p>
+  <details class="supos" id="evol-ctx"></details>
 
-<h2>2. Les Balears i altres comunitats</h2>
-<div class="card">
-  <div class="card-head">
-    <div>
-      <h3>Comparació al llarg del temps, amb la mateixa font</h3>
-      <p class="sub" id="comp-sub"></p>
-    </div>
-    <div class="local">
-      <label class="small muted">Font<br><select id="c-serie"></select></label>
-      <label class="small muted">Comparar amb<br><select id="c-t1"></select></label>
-      <label class="small muted">i amb<br><select id="c-t2"></select></label>
-    </div>
-  </div>
-  <div class="card-body">
-  <div class="chart-col">
+  <h3 class="obs">Les Balears i altres comunitats</h3>
+  <p class="fig-sub" id="comp-sub"></p>
+  <div class="controls"><label class="sel-lbl">Font <select class="sel" id="c-serie"></select></label></div>
+  <div class="controls"><label class="sel-lbl">Compara amb <select class="sel" id="c-t1"></select></label><label class="sel-lbl">i amb <select class="sel" id="c-t2"></select></label></div>
   <div class="legend" id="comp-legend"></div>
-    <div class="chart" id="comp"></div>
-  </div>
-  <aside class="context" id="comp-ctx" aria-label="Supòsits i nota metodològica"></aside>
-  </div>
-</div>
+  <div class="chart" id="comp"></div>
+  <details class="supos" id="comp-ctx"></details>
 
-<h2>3. Totes les comunitats en un any</h2>
-<div class="card">
-  <div class="card-head">
-    <div>
-      <h3 id="rank-title">Rànquing</h3>
-      <p class="sub" id="rank-sub"></p>
-    </div>
-    <div class="local">
-      <label class="small muted">Font<br><select id="r-serie"></select></label>
-      <label class="small muted">Any<br><select id="r-any"></select></label>
-    </div>
-  </div>
-  <div class="card-body">
-  <div class="chart-col">
+  <h3 class="obs">Totes les comunitats en un any</h3>
+  <p class="fig-titol" id="rank-title"></p>
+  <p class="fig-sub" id="rank-sub"></p>
+  <div class="controls"><label class="sel-lbl">Font <select class="sel" id="r-serie"></select></label><label class="sel-lbl">Any <select class="sel" id="r-any"></select></label></div>
   <div class="chart" id="rank"></div>
-    <p class="caption" id="rank-mit"></p>
-    <p class="caption">* Comunitats de règim foral (concert econòmic basc i conveni navarrès): bona part dels seus fluxos fiscals passen pel cupo i l'aportació, i no pel sistema comú.</p>
-    <details>
-      <summary>Taula de dades d'aquest any</summary>
-      <div id="rank-table"></div>
-    </details>
-  </div>
-  <aside class="context" id="rank-ctx" aria-label="Supòsits i nota metodològica"></aside>
-  </div>
-</div>
+  <p class="caption" id="rank-mit"></p>
+  <p class="caption">* Comunitats de règim foral (concert econòmic basc i conveni navarrès): bona part dels seus fluxos fiscals passen pel cupo i l'aportació, i no pel sistema comú.</p>
+  <details class="dades"><summary>Taula de dades d'aquest any</summary><div id="rank-table"></div></details>
+  <details class="supos" id="rank-ctx"></details>
 
-<h2>4. Els dos enfocaments, cara a cara (2005)</h2>
-<div class="card">
-  <div class="card-head">
-    <div>
-      <h3>Càrrega-benefici i flux monetari amb les mateixes dades oficials</h3>
-      <p class="sub" id="dumb-sub"></p>
-    </div>
-    <div class="local">
-      <label class="small muted">Variant de càrrega-benefici<br><select id="d-cb">
-        <option value="CB-1A">CB-1A</option><option value="CB-1B">CB-1B</option>
-        <option value="CB-2A">CB-2A</option><option value="CB-2B">CB-2B</option></select></label>
-      <label class="small muted">Variant de flux monetari<br><select id="d-fm">
-        <option value="FM-1">FM-1</option><option value="FM-2">FM-2</option></select></label>
-    </div>
+  <h3 class="obs">Els dos enfocaments, cara a cara (2005)</h3>
+  <p class="fig-sub" id="dumb-sub"></p>
+  <div class="controls">
+    <label class="sel-lbl">Càrrega-benefici <select class="sel" id="d-cb"><option value="CB-1A">CB-1A</option><option value="CB-1B">CB-1B</option><option value="CB-2A">CB-2A</option><option value="CB-2B">CB-2B</option></select></label>
+    <label class="sel-lbl">Flux monetari <select class="sel" id="d-fm"><option value="FM-1">FM-1</option><option value="FM-2">FM-2</option></select></label>
   </div>
-  <div class="card-body">
-  <div class="chart-col">
   <div class="legend" id="dumb-legend"></div>
-    <div class="chart" id="dumb"></div>
-    <p class="caption">L'any 2005 és l'únic per al qual una institució oficial (l'Institut d'Estudis Fiscals, IEF) ha calculat els dos enfocaments per a totes les comunitats amb un marc comú. Aquest gràfic és, per tant, la comparació més neta entre tots dos.</p>
-  </div>
-  <aside class="context" id="dumb-ctx" aria-label="Supòsits i nota metodològica"></aside>
-  </div>
-</div>
+  <div class="chart" id="dumb"></div>
+  <p class="caption">El 2005 és l'únic any per al qual una institució oficial, l'Institut d'Estudis Fiscals, ha calculat tots dos enfocaments per a totes les comunitats amb un marc comú. És, per tant, la comparació més neta entre tots dos.</p>
+  <details class="supos" id="dumb-ctx"></details>
+</section>
 
-<h2 id="metodologia">Metodologia</h2>
+<!-- ============================================================ METODOLOGIA -->
+<section class="cap metodologia" id="metodologia">
+<h2>Metodologia</h2>
+
 <h3>Què és una balança fiscal</h3>
 <p>És un instrument estadístic que reparteix per territoris els ingressos i les despeses del sector públic central i en calcula la diferència: <em>saldo = despesa imputada − ingressos imputats</em>. Un saldo negatiu (dèficit fiscal) vol dir que els residents del territori suporten més ingressos dels que reben en despesa. Si el saldo és positiu, és a l'inrevés.</p>
 
@@ -156,7 +138,7 @@
 <p>L'IEF (2008) associa la càrrega-benefici a l'anàlisi redistributiva i el flux monetari a l'impacte sobre l'activitat econòmica. L'SCPT d'Hisenda i de la Fuente (2024) consideren la càrrega-benefici l'únic enfocament adequat per a les preguntes d'equitat territorial. També qüestionen que el flux monetari mesuri bé l'impacte econòmic, perquè el que compta és on es produeixen els béns i serveis que compra l'Estat, i això sovint no se sap. Aquest observatori mostra tots dos enfocaments, etiquetats, sense barrejar-los.</p>
 
 <h3>Per què el flux monetari dona un dèficit molt més gran a les Balears</h3>
-<p>Amb les regles de l'IEF i de l'SCPT, en càrrega-benefici els impostos suportats per no residents no s'imputen a les Balears: els que paguen els turistes, per exemple. L'IEF els assigna a la «resta del món» i l'SCPT els reparteix entre totes les comunitats per població. En flux monetari, en canvi, els impostos sobre el consum es localitzen on es fa el consum. Per a una economia turística, això fa créixer els ingressos imputats a les Illes. A més, segons l'SCPT, la despesa per habitant que reben les Balears és inferior a la mitjana, i l'informe de 2011 assenyala que aquest component pesa més en el dèficit balear que el dels ingressos. El 2005, amb les mateixes dades oficials, el saldo de les Balears sense neutralitzar era del −7,5 % del PIB en càrrega-benefici (CB-1A) i del −14,2 % en flux monetari (FM-1). Neutralitzat per població, com al gràfic 4, és del −6,4 % i del −13,0 %. Aquest −14,2 % és el percentatge que l'Assemblea Sobiranista de Mallorca aplica al PIB actual per estimar el dèficit fiscal de les Illes: l'<a href="/deficit_fiscal_balears/#altres-xifres">article sobre el 2022</a> explica què implica.</p>
+<p>Amb les regles de l'IEF i de l'SCPT, en càrrega-benefici els impostos suportats per no residents no s'imputen a les Balears: els que paguen els turistes, per exemple. L'IEF els assigna a la «resta del món» i l'SCPT els reparteix entre totes les comunitats per població. En flux monetari, en canvi, els impostos sobre el consum es localitzen on es fa el consum. Per a una economia turística, això fa créixer els ingressos imputats a les Illes. A més, segons l'SCPT, la despesa per habitant que reben les Balears és inferior a la mitjana, i l'informe de 2011 assenyala que aquest component pesa més en el dèficit balear que el dels ingressos. El 2005, amb les mateixes dades oficials, el saldo de les Balears sense neutralitzar era del −7,5 % del PIB en càrrega-benefici (CB-1A) i del −14,2 % en flux monetari (FM-1). Neutralitzat per població, com al gràfic dels dos enfocaments, és del −6,4 % i del −13,0 %. Aquest −14,2 % és el percentatge que l'Assemblea Sobiranista de Mallorca aplica al PIB actual per estimar el dèficit fiscal de les Illes: l'<a href="/deficit_fiscal_balears/#altres-xifres">article sobre el 2022</a> explica què implica.</p>
 
 <h3>La neutralització</h3>
 <p>L'Administració central gairebé mai no té el pressupost equilibrat. Quan té dèficit, la suma dels saldos regionals és positiva i totes les comunitats en «guanyen» en aparença. Quan té superàvit, passa el contrari. Per comparar anys i comunitats, el dèficit o superàvit central es pot repartir entre territoris («neutralitzar») amb diversos criteris: població, PIB, participació en els ingressos o participació en la despesa. L'SCPT treballa amb saldos <em>relatius</em>, que equivalen a una neutralització per població. Barberán i Uriel (2018) calculen els quatre criteris i observen que a Espanya els més habituals són les quotes d'ingressos o de despesa. També adverteixen que l'elecció del criteri és arbitrària i recomanen, en lloc de neutralitzar, l'<em>índex d'autofinançament</em> (IAF): la quota d'ingressos d'un territori dividida per la seva quota de despesa (×100). Si l'IAF supera 100, el territori és contribuent net. Aquí es poden consultar totes les opcions. Només l'SCPT publica directament el saldo neutralitzat per població. L'IEF (2008) declara que no introdueix «ajuste alguno» per aquest motiu, i Uriel i Barberán publiquen el saldo observat. Per tant, la resta de neutralitzacions i l'IAF són càlcul propi, amb les fórmules detallades a METODOLOGIA.md.</p>
@@ -173,26 +155,27 @@
 <h3>Limitacions que convé tenir presents</h3>
 <ul>
   <li><strong>No hi ha cap balança oficial ni acadèmica després de 2014.</strong> Hisenda va deixar de publicar l'SCPT després de l'exercici 2014. L'IEF ha publicat les dades de base de 2021 (2024) i de 2022 (2025), però sense calcular-ne saldos. Del 2015 al 2020 no hi ha res.</li>
-  <li><strong>L'estimació de 2021-2022 és càlcul propi.</strong> Aplica a les dades de base de l'IEF els criteris d'imputació de l'SCPT (de la Fuente, Barberán i Uriel, 2014). Hi ha tres limitacions principals: només cobreix el règim comú, perquè l'IEF no publica els ingressos de Navarra i el País Basc; el 2021 és un any de COVID; i a les dades de la Seguretat Social del 2021 hi falten partides, que s'han completat amb l'estructura del 2022. Sense Navarra ni el País Basc, el dèficit de l'Estat es reparteix només entre les comunitats de règim comú: amb aquest perímetre, l'SCPT oficial de 2014 dona per a les Balears −5,4 % del PIB en lloc de −5,8 %. Per això l'estimació tendeix a quedar uns 0,3 punts per sota, en valor absolut, del que donaria l'SCPT complet. En aquest observatori, l'IVA i els impostos especials es reparteixen segons el consum dels residents; l'<a href="/deficit_fiscal_balears/#titol-iva">article</a> dona també el resultat amb el consum territorial, allà on es paguen, turistes inclosos (Balears 2022: −7,5 % del PIB, en lloc del −5,5 %). Els detalls i les proves de sensibilitat són a METODOLOGIA.md (apartat 5.6).</li>
-  <li><strong>Mitjana estatal.</strong> Als gràfics 2 i 3 és l'agregat de tots els territoris de la font: la suma dels saldos dividida per la suma del PIB o de la població. No és la mitjana simple de les comunitats. Amb saldos neutralitzats val zero per construcció, i amb l'IAF val 100. A l'estimació de 2021-2022 és la mitjana del règim comú.</li>
+  <li><strong>L'estimació de 2021-2022 és càlcul propi.</strong> Aplica a les dades de base de l'IEF els criteris d'imputació de l'SCPT (de la Fuente, Barberán i Uriel, 2014). Hi ha tres limitacions principals: només cobreix el règim comú, perquè l'IEF no publica els ingressos de Navarra i el País Basc; el 2021 és un any de COVID; i a les dades de la Seguretat Social del 2021 hi falten partides, que s'han completat amb l'estructura del 2022. Sense Navarra ni el País Basc, el dèficit de l'Estat es reparteix només entre les comunitats de règim comú: amb aquest perímetre, l'SCPT oficial de 2014 dona per a les Balears −5,4 % del PIB en lloc de −5,8 %. Per això l'estimació tendeix a quedar uns 0,3 punts per sota, en valor absolut, del que donaria l'SCPT complet. A la secció «Altres dades», l'IVA i els impostos especials es reparteixen segons el consum dels residents; la sèrie principal dona també el resultat amb el consum territorial, allà on es paguen, turistes inclosos (Balears 2022: −7,5 % del PIB, en lloc del −5,5 %). Els detalls i les proves de sensibilitat són a METODOLOGIA.md (apartat 5.6).</li>
+  <li><strong>Mitjana estatal.</strong> Als gràfics d'altres dades és l'agregat de tots els territoris de la font: la suma dels saldos dividida per la suma del PIB o de la població. No és la mitjana simple de les comunitats. Amb saldos neutralitzats val zero per construcció, i amb l'IAF val 100. A l'estimació de 2021-2022 és la mitjana del règim comú.</li>
   <li><strong>2009-2011 a Barberán i Uriel (2018).</strong> El dèficit de l'Administració central va ser enorme aquests anys. El saldo observat de les Balears hi passa a ser positiu, i el neutralitzat és molt més petit que el de l'SCPT del 2011. Els àmbits i les dades de base són diferents, i les fonts no expliquen la discrepància. No s'han d'empalmar les dues sèries.</li>
   <li><strong>Revisions oficials.</strong> Cada informe de l'SCPT revisa el saldo relatiu de l'any anterior, per «mejoras metodológicas menores y corrección de algunos errores». Per a les Balears, el 2012 va passar de −1.327 M€ (−5,07 % del PIB) a −1.658 M€ (−6,34 %). Les revisions només publiquen el saldo relatiu, no els ingressos ni les despeses. Per això, perquè totes les xifres d'un any surtin d'una mateixa edició, els gràfics mostren l'informe original de cada any, i el valor revisat apareix al quadre emergent i a la taula.</li>
   <li><strong>Errada detectada en una font oficial.</strong> Al quadre 5 de l'informe de l'SCPT de 2012, la columna de saldo per habitant no és coherent amb el saldo total ni amb el llibre de resultats en Excel del mateix Ministeri. Per exemple, per a Navarra l'informe diu 573 €/hab i l'Excel 417 €/hab. Fem servir el valor coherent amb l'Excel.</li>
 </ul>
 <p>La metodologia detallada de cada càlcul, les fórmules i les validacions automàtiques són al document <a id="link-metod" href="https://github.com/pautorrex/deficit_fiscal_balears/blob/main/METODOLOGIA.md">METODOLOGIA.md</a> del repositori.</p>
 
-<h2 id="fonts">Fonts: qui ha fet cada càlcul i amb quines dades</h2>
-<p class="muted small">Cada sèrie indica qui l'elabora, si la xifra és oficial o una estimació acadèmica, quines dades de base fa servir i què és càlcul propi d'aquest observatori.</p>
-<div class="sources" id="sources"></div>
+
+<h2 id="fonts" style="margin-top:2.6rem">Fonts</h2>
+<p>Qui ha fet cada càlcul, si la xifra és oficial o una estimació acadèmica, quines dades de base fa servir i què és càlcul propi de l'observatori.</p>
+<div class="fonts-llista" id="sources"></div>
 
 <h3>Descàrregues</h3>
-<p><a href="/deficit_fiscal_balears/data/saldos_fiscals.csv" download>saldos_fiscals.csv</a> (totes les sèries, format llarg) · <a href="/deficit_fiscal_balears/data/series.json" download>series.json</a> (fitxes de les fonts). Els fitxers originals, els scripts que els processen i les validacions són al <a href="https://github.com/pautorrex/deficit_fiscal_balears">repositori</a>.</p>
+<p><a href="/deficit_fiscal_balears/data/saldos_fiscals.csv" download>saldos_fiscals.csv</a> (totes les sèries, format llarg) · <a href="/deficit_fiscal_balears/data/series.json" download>series.json</a> (fitxes de les fonts) · <a href="/deficit_fiscal_balears/data/variant_iva_turistes.json" download>variant_iva_turistes.json</a> (consum territorial, 2021-2022). Els fitxers originals, els scripts que els processen i les validacions són al <a href="https://github.com/pautorrex/deficit_fiscal_balears">repositori</a>.</p>
+</section>
+</article>
 
-
-<p class="small muted" style="margin-top:2rem"><a href="/#observatori">← Observatori</a> · <a href="/deficit_fiscal_balears/">Article sobre el 2022</a></p>
-</main>
 <footer>© 2026 Pau Torres · <a href="/#blog">Blog</a> · <a href="/#observatori">Observatori</a></footer>
 <div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
-<script src="app.js?v=1"></script>
+<script src="principal.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
