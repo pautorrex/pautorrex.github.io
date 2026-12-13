@@ -6,7 +6,7 @@
 <title>Pau Torres</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Libre+Franklin:wght@400;600;700&display=swap"/>
 <style>
   /* Fons blanc i tinta; l'accent és el vermell maó del mapa */
   :root{
@@ -110,25 +110,34 @@
   .form-status.err{color:var(--accent);}
   footer.acad-footer,footer.blog-footer{border-top:1px solid var(--rule);color:var(--muted);text-align:center;padding:2rem 1rem;font-size:.92rem;font-style:italic;}
 
-  /* ---------- BLOG ---------- */
-  #view-blog,#view-post{min-height:100vh;}
-  .blog-header{max-width:720px;margin:0 auto;padding:4.5rem 2rem 1.5rem;}
-  .blog-header p{font-style:italic;font-size:clamp(1.4rem,3vw,1.8rem);line-height:1.3;}
-  .blog-posts{max-width:720px;margin:0 auto;padding:0 2rem 5rem;}
-  .blog-card{padding:1.5rem 0;border-bottom:1px solid var(--rule);cursor:pointer;}
-  .blog-card:hover h2{color:var(--accent);}
-  .blog-card-tag,.post-tag{font-variant-caps:all-small-caps;letter-spacing:.08em;color:var(--accent);margin-bottom:.3rem;}
-  .blog-card h2{font-size:1.45rem;font-weight:500;line-height:1.25;margin-bottom:.4rem;}
-  .blog-card .excerpt{margin-bottom:.5rem;}
-  .blog-card-meta{color:var(--muted);font-size:.95rem;font-style:italic;}
-  .read-more{color:var(--accent);font-style:normal;}
-  .blog-empty{color:var(--muted);font-style:italic;padding:1.5rem 0;}
+  /* ---------- BLOG (mateix estil que els articles: barra fosca, titulars en Newsreader, la resta en Libre Franklin) ---------- */
+  #view-blog,#view-post{min-height:100vh;display:none;flex-direction:column;--sans:'Libre Franklin',Arial,sans-serif;--bink:#111;--bink2:#3a3a3a;--bmuted:#6b6b6b;--brule:#e3e3e3;--bred:#b3261e;}
+  #view-blog nav.blog-nav,#view-post nav.blog-nav{background:#2d2016;border-bottom:none;height:56px;padding:0 2rem;}
+  #view-blog .blog-nav-logo,#view-post .blog-nav-logo{color:#fff;font-family:Georgia,serif;font-size:1.15rem;font-weight:400;letter-spacing:.02em;}
+  #view-blog .blog-nav-logo span,#view-post .blog-nav-logo span{color:#d97706;font-style:italic;}
+  #view-blog .blog-back-btn,#view-post .blog-back-btn,#view-blog .lang-btn-blog,#view-post .lang-btn-blog{font-family:var(--sans);font-variant-caps:normal;letter-spacing:0;font-size:.85rem;color:rgba(255,255,255,.8);}
+  #view-blog .blog-back-btn:hover,#view-post .blog-back-btn:hover,#view-blog .lang-btn-blog:hover,#view-post .lang-btn-blog:hover{color:#fff;}
+  #view-blog .lang-btn-blog,#view-post .lang-btn-blog{border-left:1px solid rgba(255,255,255,.3);}
+  .blog-header{max-width:calc(760px + 4rem);width:100%;margin:0 auto;padding:3rem 2rem 0;}
+  .blog-header h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.4rem,6vw,3.4rem);line-height:1;letter-spacing:-.015em;color:var(--bink);padding-bottom:.9rem;border-bottom:3px solid var(--bink);}
+  .blog-header p{font-family:var(--sans);font-size:.92rem;color:var(--bmuted);margin-top:.7rem;}
+  .blog-posts{max-width:calc(760px + 4rem);width:100%;margin:0 auto;padding:1rem 2rem 5rem;flex:1;}
+  a.bl-item{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:1.5rem;padding:1.6rem 0;border-bottom:1px solid var(--brule);color:inherit;text-decoration:none;}
+  a.bl-item:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em;}
+  .bl-data{font-family:var(--sans);font-size:.78rem;color:var(--bmuted);line-height:1.4;padding-top:.2rem;}
+  .bl-kicker{font-family:var(--sans);font-size:.8rem;font-weight:700;color:var(--bred);margin-bottom:.35rem;}
+  a.bl-item h2{font-family:var(--serif);font-weight:600;font-size:1.6rem;line-height:1.15;letter-spacing:-.005em;color:var(--bink);margin-bottom:.5rem;}
+  a.bl-item.bl-primer h2{font-size:clamp(1.8rem,4vw,2.3rem);line-height:1.08;}
+  .bl-entradeta{font-family:var(--serif);font-size:1.1rem;line-height:1.45;color:var(--bink2);}
+  .blog-empty{font-family:var(--sans);color:var(--bmuted);padding:1.5rem 0;}
+  #view-blog footer.blog-footer,#view-post footer.blog-footer{background:#2d2016;color:rgba(255,255,255,.75);border-top:none;font-family:var(--sans);font-style:normal;font-size:.8rem;padding:1.6rem 1rem;}
 
-  .post-container{max-width:680px;margin:0 auto;padding:3.5rem 2rem 5rem;}
-  .post-back{background:none;border:none;color:var(--accent);font-family:var(--serif);font-size:1rem;cursor:pointer;margin-bottom:2.5rem;padding:0;}
+  .post-container{max-width:680px;width:100%;margin:0 auto;padding:3.5rem 2rem 5rem;flex:1;}
+  .post-back{background:none;border:none;color:var(--bmuted);font-family:var(--sans);font-size:.85rem;cursor:pointer;margin-bottom:2rem;padding:0;}
+  .post-tag{font-family:var(--sans);font-size:.85rem;font-weight:700;color:var(--bred);margin-bottom:.8rem;}
   .post-back:hover{text-decoration:underline;}
-  .post-title{font-size:clamp(2rem,5vw,2.8rem);font-weight:500;line-height:1.12;margin-bottom:.7rem;}
-  .post-meta{color:var(--muted);font-style:italic;margin-bottom:2.2rem;padding-bottom:1.4rem;border-bottom:1px solid var(--rule);}
+  .post-title{font-size:clamp(2.2rem,5.6vw,3.1rem);font-weight:600;line-height:1.06;letter-spacing:-.012em;margin-bottom:1rem;}
+  .post-meta{font-family:var(--sans);font-size:.82rem;color:var(--bmuted);margin-bottom:2.2rem;padding-top:.9rem;border-top:1px solid var(--brule);}
   .post-body{font-size:1.15rem;line-height:1.7;}
   .post-body p{margin-bottom:1.2rem;}
   .post-body h3{font-size:1.3rem;font-weight:500;margin:2.2rem 0 .6rem;}
@@ -178,8 +187,13 @@
     .timeline .year{grid-row:auto;font-size:.95rem;}
 
     /* Blog */
-    .blog-header{padding:3rem 1.25rem 1.2rem;}
-    .blog-posts{padding:0 1.25rem 3rem;}
+    #view-blog nav.blog-nav,#view-post nav.blog-nav{padding:0 1.1rem;}
+    .blog-header{padding:2rem 1.25rem 0;}
+    .blog-posts{padding:.5rem 1.25rem 3rem;}
+    a.bl-item{grid-template-columns:1fr;gap:.35rem;padding:1.3rem 0;}
+    .bl-data{order:2;padding-top:.3rem;}
+    a.bl-item h2{font-size:1.4rem;}
+    .bl-entradeta{font-size:1.02rem;}
     .post-container{padding:2.2rem 1.25rem 3rem;}
     .post-body{font-size:1.06rem;}
   }
@@ -385,9 +399,10 @@
     <button class="lang-btn-blog" id="langBtnBlog">CA</button>
   </div>
 </nav>
-<div class="blog-header">
+<header class="blog-header">
+  <h1 data-i="blog_word">Blog</h1>
   <p data-i="blog_subtitle">Personal essays, observations and ideas</p>
-</div>
+</header>
 <div class="blog-posts" id="blogList"></div>
 <footer class="blog-footer"><span data-i="blog_footer">© 2026 Pau Torres</span></footer>
 </div>
@@ -417,6 +432,13 @@
   Si la publicació és una pàgina pròpia (amb gràfics, etc.), posa-hi url:"carpeta/" en lloc de body.
 */
 const posts = [
+  {
+    id:2, url:"deficit_fiscal_balears/", tag:{en:"Fiscal balance",ca:"Balança fiscal"},
+    title:{en:"The Balearic Islands pay the State more than they get back (in Catalan)",ca:"Les Balears aporten a l'Estat més del que en reben"},
+    date:{en:"13 December 2026",ca:"13 de desembre de 2026"},
+    excerpt:{en:"In 2022 Balearic residents paid the central government 6.4% of GDP more than they received, second only to Madrid. The Ministry of Finance has published no figures since 2014; this estimate uses its own data and method.",
+             ca:"El 2022, els residents de les Illes van aportar a l'Administració central un 6,4% del PIB més del que en van rebre; només Madrid hi surt més deficitària. Hisenda no publica aquestes xifres des del 2014: aquesta estimació en fa servir les dades i el mètode."}
+  },
   {
     id:1, url:"eleccions/", tag:{en:"Elections",ca:"Eleccions"},
     title:{en:"Where did the votes of 29 November come from? (in Catalan)",ca:"D'on ve el vot del 29-N?"},
@@ -548,12 +570,15 @@ function applyLang(l) {
 function renderBlogList() {
   const t = T[lang];
   document.getElementById('blogList').innerHTML =
-    posts.map(p => `<div class="blog-card" onclick="${p.url ? `openPage('${p.url}')` : `showPost(${p.id})`}">
-      <div class="blog-card-tag">${p.tag[lang]}</div>
-      <h2>${p.title[lang]}</h2>
-      <p class="excerpt">${p.excerpt[lang]}</p>
-      <div class="blog-card-meta">${p.date[lang]} &nbsp;·&nbsp; <span class="read-more">${t.blog_read}</span></div>
-    </div>`).join('') +
+    posts.map((p, i) => `<a class="bl-item${i === 0 ? ' bl-primer' : ''}" href="${p.url || '#blog'}"
+        onclick="${p.url ? `event.preventDefault();openPage('${p.url}')` : `event.preventDefault();showPost(${p.id})`}">
+      <div class="bl-data">${p.date[lang]}</div>
+      <div>
+        <p class="bl-kicker">${p.tag[lang]}</p>
+        <h2>${p.title[lang]}</h2>
+        <p class="bl-entradeta">${p.excerpt[lang]}</p>
+      </div>
+    </a>`).join('') +
     (posts.length === 0 ? `<p class="blog-empty">${t.blog_empty}</p>` : '');
 }
 
@@ -570,7 +595,7 @@ function renderPost(id) {
 
 function showView(v) {
   ['academic','blog','post'].forEach(x => {
-    document.getElementById('view-'+x).style.display = x === v ? 'block' : 'none';
+    document.getElementById('view-'+x).style.display = x === v ? (x === 'academic' ? 'block' : 'flex') : 'none';
   });
   // Tanca el menú hamburguesa quan canviem de vista
   closeMenu();
