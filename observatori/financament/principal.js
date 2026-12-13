@@ -36,7 +36,7 @@
   // ---------------------------------------------------------------- dades
   var fila = function (t, y) { return DB.get(t + "|" + y); };
   var val = function (t, y, m) { var r = fila(t, y); return r ? r["n_pob_" + m] : null; };
-  // variant amb l'IVA dels turistes imputat on es gasta (consum territorial), nomes 2021-2022
+  // variant amb l'IVA dels turistes imputat on es gasta (consum territorial), tots els anys
   var alt = function (t, y, m) { return ALT[y] && ALT[y][t] ? ALT[y][t][m] : null; };
   function ordenats(y, m, fn) {
     fn = fn || val;
@@ -100,7 +100,7 @@
     });
     var tots = [0];
     series.forEach(function (s) { s.pts.forEach(function (p) { tots.push(p.y); }); });
-    var ptsAlt = [2021, 2022].map(function (y) { return { x: y, y: alt("IB", y, m) }; }).filter(function (p) { return p.y != null; });
+    var ptsAlt = ANYS.map(function (y) { return { x: y, y: alt("IB", y, m) }; }).filter(function (p) { return p.y != null; });
     ptsAlt.forEach(function (p) { tots.push(p.y); });
     var lo = Math.min.apply(null, tots), hi = Math.max.apply(null, tots);
     var tk = ticks(lo, hi, estret ? 4 : 6); lo = Math.min(lo, tk[0]); hi = Math.max(hi, tk[tk.length - 1]);
@@ -164,12 +164,14 @@
       });
     });
     // variant de l'IVA dels turistes: les Balears, linia discontinua
-    if (ptsAlt.length === 2) {
-      el("path", { d: path(ptsAlt), fill: "none", stroke: IB_COL, "stroke-width": 1.5, "stroke-dasharray": "3 3", opacity: 0.9 }, gH);
+    if (ptsAlt.length) {
+      trams(ptsAlt).forEach(function (tr) {
+        if (tr.length > 1) el("path", { d: path(tr), fill: "none", stroke: IB_COL, "stroke-width": 1.5, "stroke-dasharray": "3 3", opacity: 0.9 }, gH);
+      });
       ptsAlt.forEach(function (p) {
         el("rect", { x: x(p.x) - 2.5, y: Y(p.y) - 2.5, width: 5, height: 5, fill: "#fff", stroke: IB_COL, "stroke-width": 1.25 }, gH);
       });
-      var ua = ptsAlt[1];
+      var ua = ptsAlt[ptsAlt.length - 1];
       ets.push({ y: Y(ua.y), x: x(ua.x), t: ["Consum territorial", fmt(ua.y, m)], col: IB_COL, ib: false, alt: true });
     }
     // etiquetes finals (separades si es toquen)
@@ -208,7 +210,7 @@
     if (flux && !ALT[R.y]) R.y = 2022;
     document.querySelectorAll("#p-ctl-any .chip").forEach(function (b) {
       var off = flux && !ALT[b.dataset.id];
-      b.disabled = off; b.title = off ? "Amb aquest criteri només hi ha dades del 2021 i el 2022" : "";
+      b.disabled = off; b.title = off ? "No hi ha dades d'aquest any amb aquest criteri" : "";
       b.setAttribute("aria-pressed", b.dataset.id === String(R.y));
     });
     var fv = flux ? alt : val, fr = flux ? function (t, y) { return ALT[y][t]; } : fila;
@@ -245,11 +247,12 @@
     var p = d.findIndex(function (r) { return r.t === "IB"; }) + 1;
     document.getElementById("p-rank-any").textContent = y;
     document.getElementById("p-rank-sub").textContent = (flux
-      ? "Consum territorial: l'IVA i els impostos especials, allà on es paguen, turistes inclosos. "
-      : "Consum dels residents: l'IVA i els impostos especials, segons el que consumeixen els residents. ") +
+      ? "Consum territorial: l'IVA, els impostos especials i l'ITP, allà on es paguen, turistes inclosos. "
+      : "Consum dels residents: l'IVA, els impostos especials i l'ITP, segons el que consumeixen els residents. ") +
       "De més deficitària a més excedentària. Les Balears són la " + (ORD[p - 1] || p + "a") + " de " + d.length + ". Zero és la mitjana.";
     document.getElementById("p-rank-font").textContent = oficial(y)
-      ? "Font: Ministeri d'Hisenda (Sistema de Cuentas Públicas Territorializadas). Ingressos i despeses oficials; saldo recalculat sense Navarra ni el País Basc."
+      ? "Font: Ministeri d'Hisenda (Sistema de Cuentas Públicas Territorializadas). Ingressos i despeses oficials; saldo recalculat sense Navarra ni el País Basc" +
+        (flux ? ". Consum territorial: estimació pròpia, amb els indicadors de la liquidació del sistema de finançament (IVA i especials) i la recaptació real de l'ITP." : ".")
       : "Font: estimació pròpia amb dades de l'Institut d'Estudis Fiscals, el SEPE, l'INE i FEDEA" +
         (flux ? " (IVA i especials: liquidació del sistema de finançament, quadre A.6)." : ".");
     taula(y, fr);
@@ -279,8 +282,8 @@
 
   // ---------------------------------------------------------------- càrrega
   var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  Promise.all([fetch(DADES + "saldos.json?v=11").then(function (r) { return r.json(); }), fonts,
-    fetch(DADES + "variant_iva_turistes.json?v=11").then(function (r) { return r.json(); }).catch(function () { return { anys: {} }; })
+  Promise.all([fetch(DADES + "saldos.json?v=12").then(function (r) { return r.json(); }), fonts,
+    fetch(DADES + "variant_iva_turistes.json?v=12").then(function (r) { return r.json(); }).catch(function () { return { anys: {} }; })
   ]).then(function (res) {
     var raw = res[0];
     ALT = res[2].anys || {};
