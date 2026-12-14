@@ -240,7 +240,7 @@ figure.doble{max-width:calc(1060px + 2.5rem);}
 @media(max-width:820px){figure.doble{max-width:calc(740px + 2.5rem);} .panells{grid-template-columns:1fr;gap:.5rem;}}
 
 /* Variants de l'IEF */
-.variants{margin-top:2rem;}
+.variants{margin-top:1rem;}
 .variants-clau{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--ink2);margin:.8rem 0 1rem 1.1rem;}
 .variants-clau li{margin-bottom:.55rem;}
 .variants-clau b{color:var(--ink);font-weight:600;}

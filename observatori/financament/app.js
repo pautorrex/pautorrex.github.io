@@ -249,7 +249,7 @@ function drawEvolucio() {
     if (yr === 2005) {
       for (const k of Object.keys(DB.series).filter((k) => k.startsWith("ief2005_"))) {
         const v = valor(fila(k, 2005, "IB"));
-        if (v !== null) rows.push({ color: css("--neutral-mark-strong"), valor: fmt(v), nom: "IEF 2005 " + k.split("_")[1] });
+        if (v !== null) rows.push({ color: css("--neutral-mark-strong"), valor: fmt(v), nom: "IEF 2005 " + k.split("_")[1] + " (" + VAR_CURT[k.split("_")[1]] + ")" });
       }
     }
     if (rows.length) tooltip(evt, `Illes Balears, ${yr}`, rows); else amaga();
@@ -282,6 +282,7 @@ function drawEvolucio() {
   if (state.neutr !== "obs" && state.mesura !== "iaf") cap.push("El valor de 2005 de l'SCPT només existeix com a saldo relatiu (neutralitzat per població).");
   if (state.neutr === "obs" && state.mesura !== "iaf") cap.push("Sense neutralitzar, el saldo depèn del dèficit o superàvit de l'Administració central de cada any; per això el 2009-2011 i el 2021 surt positiu.");
   cap.push("Del 2015 al 2020 no hi ha cap estimació. La sèrie de l'estimació pròpia (2021-2022) és càlcul propi d'aquest observatori, només de règim comú: vegeu-ne la nota.");
+  cap.push("Els punts de 2005 són les sis versions de les balances de l'Institut d'Estudis Fiscals: en passar-hi per damunt o tocar-los es veu què canvia en cada una.");
   cap.push("Línia horitzontal: " + (state.mesura === "iaf" ? "IAF = 100 (ni contribuent ni receptor net)." : "saldo zero."));
   document.getElementById("evol-caption").textContent = cap.join(" ");
 }
@@ -463,19 +464,41 @@ function taula(s, yr, n = n, tableId = "rank-table") {
   cont.appendChild(h("p", { class: "caption" }, `Neutralització de la taula: ${NEUTR_TXT[n === "obs" ? "pob" : n]}. «–» indica que la font no permet calcular-ho.`));
 }
 
+// ---------------------------------------------------------------- explicació de les versions de l'IEF
+const VAR_CURT = {
+  "CB-1A": "societats 70/30, interessos per població", "CB-1B": "societats 70/30, interessos per estalvi",
+  "CB-2A": "societats 50/50, interessos per població", "CB-2B": "societats 50/50, interessos per estalvi",
+  "FM-1": "societats 1/3 sous, VAB, inversió", "FM-2": "societats 50/25/25 sous, VAB, inversió",
+};
+const VAR_TXT = {
+  "CB-1A": "l'impost de societats el paguen un 70 % els accionistes i un 30 % els consumidors; els interessos del deute públic es reparteixen per població",
+  "CB-1B": "l'impost de societats el paguen un 70 % els accionistes i un 30 % els consumidors; els interessos del deute públic es reparteixen segons l'estalvi de cada comunitat",
+  "CB-2A": "l'impost de societats el paguen meitat els accionistes i meitat els consumidors; els interessos del deute públic es reparteixen per població",
+  "CB-2B": "l'impost de societats el paguen meitat els accionistes i meitat els consumidors; els interessos del deute públic es reparteixen segons l'estalvi de cada comunitat",
+  "FM-1": "l'impost de societats s'imputa on les empreses fan l'activitat, un terç segons els sous, un terç segons el valor afegit i un terç segons la inversió",
+  "FM-2": "l'impost de societats s'imputa on les empreses fan l'activitat, un 50 % segons els sous, un 25 % segons el valor afegit i un 25 % segons la inversió",
+};
+function obrirVariants(e) {
+  const d = document.getElementById("variants");
+  if (!d) return;
+  e.preventDefault(); d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function varNota(id, series) {
+  const el = document.getElementById(id);
+  const vs = series.filter((s) => s.startsWith("ief2005_")).map((s) => s.split("_")[1]);
+  if (!vs.length) { el.hidden = true; el.replaceChildren(); return; }
+  el.hidden = false;
+  const parts = [];
+  vs.forEach((v) => parts.push(h("b", {}, `Versió ${v}: `), VAR_TXT[v].charAt(0).toUpperCase() + VAR_TXT[v].slice(1) + ". "));
+  const a = h("a", { href: "#variants" }, "Per què hi ha diverses versions");
+  a.addEventListener("click", obrirVariants);
+  el.replaceChildren(...parts, a);
+}
+
 // ---------------------------------------------------------------- 4. dumbbell 2005
 function drawDumbbell() {
   const cb = "ief2005_" + document.getElementById("d-cb").value, fm = "ief2005_" + document.getElementById("d-fm").value;
-  const VAR_TXT = {
-    "CB-1A": "impost de societats 70 % accionistes i 30 % consumidors; interessos del deute per població",
-    "CB-1B": "impost de societats 70 % accionistes i 30 % consumidors; interessos del deute segons l'estalvi",
-    "CB-2A": "impost de societats meitat accionistes i meitat consumidors; interessos del deute per població",
-    "CB-2B": "impost de societats meitat accionistes i meitat consumidors; interessos del deute segons l'estalvi",
-    "FM-1": "impost de societats repartit un terç per sous, un terç per valor afegit i un terç per inversió",
-    "FM-2": "impost de societats repartit 50 % per sous, 25 % per valor afegit i 25 % per inversió",
-  };
-  const vn = document.getElementById("d-var-nota"), vc = cb.split("_")[1], vf = fm.split("_")[1];
-  vn.replaceChildren(`${vc}: ${VAR_TXT[vc]}. ${vf}: ${VAR_TXT[vf]}. `, h("a", { href: "#variants" }, "Què vol dir cada versió"));
+  varNota("d-var-nota", [cb, fm]);
   const box = document.getElementById("dumb");
   const data = territorisDe(cb).map((t) => ({ t, a: valor(fila(cb, 2005, t)), b: valor(fila(fm, 2005, t)) })).filter((d) => d.a !== null && d.b !== null);
   data.sort((p, q) => p.b - q.b);
@@ -744,6 +767,7 @@ function renderAdv() {
   context("evol-ctx", [...LINIES, ...iefKeys], { flux_monetari: "Al gràfic, només els rombes de l'IEF 2005." });
   context("comp-ctx", [document.getElementById("c-serie").value], { mitjana: document.getElementById("c-serie").value });
   context("rank-ctx", [document.getElementById("r-serie").value], { mitjana: document.getElementById("r-serie").value });
+  varNota("r-var-nota", [document.getElementById("r-serie").value]);
   context("dumb-ctx", ["ief2005_" + document.getElementById("d-cb").value, "ief2005_" + document.getElementById("d-fm").value]);
 }
 
