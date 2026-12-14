@@ -305,8 +305,12 @@ function drawComparacio() {
   let lo = Math.min(...all), hi = Math.max(...all);
   const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
   const ticks = niceTicks(lo, hi, 5); lo = Math.min(lo, ticks[0]); hi = Math.max(hi, ticks[ticks.length - 1]);
-  const x0 = ys[0] - 0.5, x1 = ys[ys.length - 1] + 0.5;
-  const x = (v) => f.m.l + ((v - x0) / (x1 - x0)) * f.iw;
+  // anys sense dades (2015-2020): un buit curt, no proporcional, i la línia s'hi talla
+  const pos = new Map(); let k = 0;
+  ys.forEach((yr, i) => { if (i && yr - ys[i - 1] > 1) k += 1.5; pos.set(yr, k); k += 1; });
+  const x0 = -0.5, x1 = k - 0.5;
+  const x = (v) => f.m.l + ((pos.get(v) - x0) / (x1 - x0)) * f.iw;
+  const traç = (pts) => pts.map((p, i) => (i && p.x - pts[i - 1].x > 1 ? "M" : i ? "L" : "M") + `${x(p.x)},${y(p.y)}`).join("");
   const y = (v) => f.m.t + (1 - (v - lo) / (hi - lo)) * f.ih;
   yAxis(f, ticks, y);
   const gx = el("g", { class: "tick" }, f.svg);
@@ -320,7 +324,7 @@ function drawComparacio() {
   const ends = [];
   const colMit = css("--neutral-mark-strong");
   if (mit.length && !mitRef) {
-    if (mit.length > 1) el("path", { d: "M" + mit.map((p) => `${x(p.x)},${y(p.y)}`).join("L"), fill: "none", stroke: colMit, "stroke-width": 2, "stroke-dasharray": "5 4" }, f.svg);
+    if (mit.length > 1) el("path", { d: traç(mit), fill: "none", stroke: colMit, "stroke-width": 2, "stroke-dasharray": "5 4" }, f.svg);
     for (const p of mit) el("circle", { cx: x(p.x), cy: y(p.y), r: 3, fill: colMit, stroke: css("--surface-1"), "stroke-width": 2 }, f.svg);
     const lm = mit[mit.length - 1];
     ends.push({ x: x(lm.x), y: y(lm.y), txt: nomMitjana(s) });
@@ -330,7 +334,7 @@ function drawComparacio() {
   }
   for (const l of lines) {
     if (!l.pts.length) continue;
-    if (l.pts.length > 1) el("path", { d: "M" + l.pts.map((p) => `${x(p.x)},${y(p.y)}`).join("L"), fill: "none", stroke: l.c, "stroke-width": 2, "stroke-linejoin": "round" }, f.svg);
+    if (l.pts.length > 1) el("path", { d: traç(l.pts), fill: "none", stroke: l.c, "stroke-width": 2, "stroke-linejoin": "round" }, f.svg);
     const last = l.pts[l.pts.length - 1];
     for (const p of (l.pts.length < 6 ? l.pts : [last])) el("circle", { cx: x(p.x), cy: y(p.y), r: 4, fill: l.c, stroke: css("--surface-1"), "stroke-width": 2 }, f.svg);
     ends.push({ x: x(last.x), y: y(last.y), txt: nomT(l.t) });
@@ -483,16 +487,34 @@ function obrirVariants(e) {
   if (!d) return;
   e.preventDefault(); d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" });
 }
+const FONT_TXT = {
+  ub2007: ["Uriel i Barberán (2007)", "balances fiscals de dos economistes de les universitats de València i Saragossa, publicades per la Fundación BBVA. Enfocament càrrega-benefici, amb una metodologia pròpia propera a la de la comissió d'experts de 2006. Només inclouen l'Administració central: l'Estat, els seus organismes i la Seguretat Social."],
+  bu2018: ["Barberán i Uriel (2018)", "la mateixa metodologia que Uriel i Barberán (2007), revisada i allargada fins al 2011. En els anys comuns, els valors són molt semblants però no idèntics als de 2007."],
+  scpt: ["SCPT", "les balances oficials del Ministeri d'Hisenda, amb totes les comunitats, Navarra i el País Basc inclosos. Consum dels residents per a l'IVA, perímetre ampli (el finançament autonòmic compta com a despesa). Hisenda les va publicar per al 2011-2014; del 2005 només en va donar el saldo neutralitzat per població, com a referència."],
+  ief2122: ["Estimació pròpia 2021-2022", "càlcul d'aquesta web amb la metodologia de l'SCPT i les dades de base que va publicar l'Institut d'Estudis Fiscals, sense saldos. Només les 15 comunitats de règim comú i Ceuta i Melilla. No és una xifra oficial."],
+  rc: ["Sèrie de l'article", "les xifres oficials de l'SCPT del 2011-2014, recalculades només per a les comunitats de règim comú perquè siguin comparables amb l'estimació pròpia del 2021-2022. Mateixa metodologia als dos trams."],
+};
 function varNota(id, series) {
   const el = document.getElementById(id);
-  const vs = series.filter((s) => s.startsWith("ief2005_")).map((s) => s.split("_")[1]);
-  if (!vs.length) { el.hidden = true; el.replaceChildren(); return; }
-  el.hidden = false;
+  if (!el) return;
   const parts = [];
-  vs.forEach((v) => parts.push(h("b", {}, `Versió ${v}: `), VAR_TXT[v].charAt(0).toUpperCase() + VAR_TXT[v].slice(1) + ". "));
-  const a = h("a", { href: "#variants" }, "Per què hi ha diverses versions");
-  a.addEventListener("click", obrirVariants);
-  el.replaceChildren(...parts, a);
+  let ief = false;
+  for (const s of series) {
+    if (s.startsWith("ief2005_")) {
+      const v = s.split("_")[1]; ief = true;
+      parts.push(h("b", {}, `Versió ${v} de l'IEF (2005): `), VAR_TXT[v] + ". ");
+    } else if (FONT_TXT[s]) {
+      parts.push(h("b", {}, FONT_TXT[s][0] + ": "), FONT_TXT[s][1] + " ");
+    }
+  }
+  if (!parts.length) { el.hidden = true; el.replaceChildren(); return; }
+  el.hidden = false;
+  if (ief) {
+    const a = h("a", { href: "#variants" }, "Per què hi ha diverses versions");
+    a.addEventListener("click", obrirVariants);
+    parts.push(a);
+  }
+  el.replaceChildren(...parts);
 }
 
 // ---------------------------------------------------------------- 4. dumbbell 2005
@@ -767,6 +789,7 @@ function renderAdv() {
   context("evol-ctx", [...LINIES, ...iefKeys], { flux_monetari: "Al gràfic, només els rombes de l'IEF 2005." });
   context("comp-ctx", [document.getElementById("c-serie").value], { mitjana: document.getElementById("c-serie").value });
   context("rank-ctx", [document.getElementById("r-serie").value], { mitjana: document.getElementById("r-serie").value });
+  varNota("c-var-nota", [document.getElementById("c-serie").value]);
   varNota("r-var-nota", [document.getElementById("r-serie").value]);
   context("dumb-ctx", ["ief2005_" + document.getElementById("d-cb").value, "ief2005_" + document.getElementById("d-fm").value]);
 }
