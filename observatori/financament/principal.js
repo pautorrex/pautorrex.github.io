@@ -12,6 +12,10 @@
   var DB, NOM, TERR, ALT = {}, SCPT = new Map();
   var E1 = { m: "pct_pib" }, E = { m: "pct_pib", h: "" }, R = { m: "pct_pib", y: 2022, c: "min" };
   var CRITERIS = [["min", "Consum dels residents"], ["flux", "Consum territorial"]];
+  // euros constants: multiplicador d'euros corrents a euros de la base (saldos.json, "preus")
+  var PREUS = "c22", BASE = 2022, FACT = {};
+  var kPreus = function (y, m) { return PREUS === "c22" && m !== "pct_pib" ? FACT[y] : 1; };
+  var escala = function (v, y, m) { return v == null ? null : v * kPreus(y, m); };
 
   // ---------------------------------------------------------------- format
   var dec = function (x, d) {
@@ -35,9 +39,9 @@
 
   // ---------------------------------------------------------------- dades
   var fila = function (t, y) { return DB.get(t + "|" + y); };
-  var val = function (t, y, m) { var r = fila(t, y); return r ? r["n_pob_" + m] : null; };
+  var val = function (t, y, m) { var r = fila(t, y); return r ? escala(r["n_pob_" + m], y, m) : null; };
   // variant amb l'IVA, els especials i l'ITP imputats on es paguen (consum territorial), tots els anys
-  var alt = function (t, y, m) { return ALT[y] && ALT[y][t] ? ALT[y][t][m] : null; };
+  var alt = function (t, y, m) { return ALT[y] && ALT[y][t] ? escala(ALT[y][t][m], y, m) : null; };
   function ordenats(y, m, fn) {
     fn = fn || val;
     return TERR.map(function (t) { return { t: t, v: fn(t, y, m) }; })
@@ -289,7 +293,7 @@
         tip(cont, ev, "<b>" + NOM[r.t] + "</b>, " + y + " · " + (i + 1) + "a de " + d.length + "<br>" +
           fmt(fv(r.t, y, "pct_pib"), "pct_pib") + " del PIB · " + fmt(fv(r.t, y, "eur_hab"), "eur_hab") + " per habitant · " + fmt(fv(r.t, y, "meur"), "meur") +
           (flux ? "<br><span style='color:#6b6b6b'>Amb el consum dels residents: " + fmt(val(r.t, y, m), m) + "</span>" : "") +
-          (oficial(y) && SCPT.get(r.t + "|" + y) ? "<br><span style='color:#6b6b6b'>Xifra publicada per Hisenda, amb Navarra i el País Basc: " + fmt(SCPT.get(r.t + "|" + y)["n_pob_" + m], m) + "</span>" : ""));
+          (oficial(y) && SCPT.get(r.t + "|" + y) ? "<br><span style='color:#6b6b6b'>Xifra publicada per Hisenda, amb Navarra i el País Basc: " + fmt(escala(SCPT.get(r.t + "|" + y)["n_pob_" + m], y, m), m) + "</span>" : ""));
       });
       row.addEventListener("mouseleave", function () { amaga(cont); });
       cont.appendChild(row);
@@ -319,6 +323,7 @@
     document.getElementById("p-taula-nota").textContent = of
       ? "Ingressos i despeses: xifres oficials d'Hisenda. Saldo: el dèficit de l'Estat repartit per població entre les comunitats de règim comú. L'última columna és el saldo que va publicar Hisenda, repartit entre totes les comunitats, Navarra i el País Basc inclosos."
       : "Estimació pròpia. Saldo: el dèficit de l'Estat repartit per població entre les comunitats de règim comú.";
+    document.getElementById("p-taula-nota").textContent += " Imports en euros corrents, tal com els publiquen les fonts.";
     var tb = t.querySelector("tbody"); tb.innerHTML = "";
     ordenats(y, "pct_pib", function (t, yy) { var g = fr(t, yy); return g ? (g.n_pob_pct_pib != null ? g.n_pob_pct_pib : g.pct_pib) : null; }).forEach(function (r) {
       var g = fr(r.t, y), tr = document.createElement("tr");
@@ -335,10 +340,11 @@
 
   // ---------------------------------------------------------------- càrrega
   var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  Promise.all([fetch(DADES + "saldos.json?v=12").then(function (r) { return r.json(); }), fonts,
+  Promise.all([fetch(DADES + "saldos.json?v=13").then(function (r) { return r.json(); }), fonts,
     fetch(DADES + "variant_iva_turistes.json?v=12").then(function (r) { return r.json(); }).catch(function () { return { anys: {} }; })
   ]).then(function (res) {
     var raw = res[0];
+    if (raw.preus) { BASE = raw.preus.base; FACT = raw.preus.factor; }
     ALT = res[2].anys || {};
     NOM = raw.territoris;
     DB = new Map();
@@ -348,8 +354,28 @@
       if (o.serie === "scpt") SCPT.set(o.territori + "|" + o.any, o);
     });
     TERR = Array.from(new Set(Array.from(DB.values()).map(function (o) { return o.territori; })));
-    chips("p-ctl-mesura-e", UNITATS, E1.m, function (v) { E1.m = v; evolIB(); });
-    chips("p-ctl-mesura-p", UNITATS, E.m, function (v) { E.m = v; evolucio(); });
+    var PREUS_ID = { e: function () { return E1.m; }, p: function () { return E.m; }, r: function () { return R.m; } };
+    var nota = function () {
+      return PREUS === "c22"
+        ? "En euros de " + BASE + ": corregeix la inflació amb el deflactor del PIB de l'INE. Càlcul propi: les fonts publiquen en euros corrents."
+        : "En euros corrents, tal com els publiquen les fonts: no corregeix la inflació.";
+    };
+    var preusVisibles = function () {
+      Object.keys(PREUS_ID).forEach(function (k) {
+        var on = PREUS_ID[k]() !== "pct_pib";
+        document.getElementById("p-ctl-preus-" + k).hidden = !on;
+        var n = document.getElementById("p-preus-nota-" + k); n.hidden = !on; n.textContent = on ? nota() : "";
+      });
+    };
+    Object.keys(PREUS_ID).forEach(function (k) {
+      chips("p-ctl-preus-" + k, [["c22", "de " + BASE], ["corr", "corrents"]], PREUS, function (v) {
+        PREUS = v;
+        document.querySelectorAll("[id^='p-ctl-preus-'] .chip").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.id === v); });
+        preusVisibles(); evolIB(); evolucio(); ranquing();
+      });
+    });
+    chips("p-ctl-mesura-e", UNITATS, E1.m, function (v) { E1.m = v; preusVisibles(); evolIB(); });
+    chips("p-ctl-mesura-p", UNITATS, E.m, function (v) { E.m = v; preusVisibles(); evolucio(); });
     var sel = document.getElementById("p-compara");
     [["", "Cap comunitat"]].concat(TERR.filter(function (t) { return t !== "IB" && t !== "CEML"; })
       .sort(function (a, b) { return NOM[a].localeCompare(NOM[b], "ca"); }).map(function (t) { return [t, NOM[t]]; }))
@@ -357,8 +383,8 @@
     sel.addEventListener("change", function () { E.h = sel.value; evolucio(); });
     chips("p-ctl-criteri", CRITERIS, R.c, function (v) { R.c = v; ranquing(); });
     chips("p-ctl-any", ANYS.slice().reverse().map(function (y) { return [y, String(y)]; }), R.y, function (v) { R.y = +v; ranquing(); });
-    chips("p-ctl-mesura-r", UNITATS, R.m, function (v) { R.m = v; ranquing(); });
-    evolIB(); evolucio(); ranquing();
+    chips("p-ctl-mesura-r", UNITATS, R.m, function (v) { R.m = v; preusVisibles(); ranquing(); });
+    preusVisibles(); evolIB(); evolucio(); ranquing();
     var t; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(function () { evolIB(); evolucio(); ranquing(); }, 120); });
   }).catch(function (e) {
     document.getElementById("p-evol").textContent = "No s'han pogut carregar les dades.";

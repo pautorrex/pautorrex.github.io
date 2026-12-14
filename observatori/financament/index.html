@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="obs.css?v=7">
+<link rel="stylesheet" href="obs.css?v=8">
 </head>
 <body>
 <nav class="top">
@@ -48,6 +48,8 @@
   <p class="fig-titol" id="p-titol-evol">El saldo fiscal de les Balears amb els dos criteris, 2011-2022</p>
   <p class="fig-sub">Zero és la mitjana. L'ombra és la diferència entre els dos criteris: on es compten l'IVA, els impostos especials i l'ITP.</p>
   <div class="controls" id="p-ctl-mesura-e" role="group" aria-label="Unitat"><span class="lbl">Unitat</span></div>
+  <div class="controls" id="p-ctl-preus-e" role="group" aria-label="Preus" hidden><span class="lbl">Euros</span></div>
+  <p class="chart-foot preus-nota" id="p-preus-nota-e" hidden></p>
   <p class="llegenda-evol"><span><svg width="26" height="10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke="#b3261e" stroke-width="2.75"/></svg> Consum dels residents</span><span><svg width="26" height="10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke="#b3261e" stroke-width="2" stroke-dasharray="5 4"/></svg> Consum territorial</span></p>
   <div class="grafic" id="p-evol-ib"><div class="tip" role="status"></div></div>
   <p class="chart-foot">Punts plens: xifres d'Hisenda. Punts buits, sobre fons gris, i quadrats: estimació pròpia. Hisenda només va calcular el consum dels residents; el consum territorial és una estimació pròpia tots els anys. Del 2015 al 2020 no hi ha dades.</p>
@@ -62,6 +64,8 @@
   <p class="fig-titol" id="p-titol-panells">Saldo fiscal de les comunitats amb cada criteri, 2011-2022</p>
   <p class="fig-sub">Les Balears, en vermell; la resta de comunitats de règim comú, en gris. Els dos gràfics tenen la mateixa escala. Zero és la mitjana. Toca una línia o tria una comunitat per comparar-la.</p>
   <div class="controls" id="p-ctl-mesura-p" role="group" aria-label="Unitat"><span class="lbl">Unitat</span></div>
+  <div class="controls" id="p-ctl-preus-p" role="group" aria-label="Preus" hidden><span class="lbl">Euros</span></div>
+  <p class="chart-foot preus-nota" id="p-preus-nota-p" hidden></p>
   <div class="controls"><label class="sel-lbl">Compara amb <select class="sel" id="p-compara"></select></label></div>
   <div class="panells">
     <div class="panell">
@@ -82,6 +86,8 @@
   <p class="fig-sub" id="p-rank-sub"></p>
   <div class="controls" id="p-ctl-any" role="group" aria-label="Any"><span class="lbl">Any</span></div>
   <div class="controls" id="p-ctl-mesura-r" role="group" aria-label="Unitat"><span class="lbl">Unitat</span></div>
+  <div class="controls" id="p-ctl-preus-r" role="group" aria-label="Preus" hidden><span class="lbl">Euros</span></div>
+  <p class="chart-foot preus-nota" id="p-preus-nota-r" hidden></p>
   <div class="controls" id="p-ctl-criteri" role="group" aria-label="Criteri per a l'IVA"><span class="lbl">IVA</span></div>
   <div class="grafic" id="p-rank"><div class="tip" role="status"></div></div>
   <p class="fig-font" id="p-rank-font"></p>
@@ -122,6 +128,8 @@
   </details>
 
   <div class="controls" id="f-mesura" role="group" aria-label="Mesura" style="margin-top:1.6rem"><span class="lbl">Mesura</span></div>
+  <div class="controls" id="f-preus" role="group" aria-label="Preus" hidden><span class="lbl">Euros</span></div>
+  <p class="chart-foot preus-nota" id="f-preus-nota" hidden></p>
   <div class="controls" id="f-neutr" role="group" aria-label="Dèficit de l'Estat"><span class="lbl">Dèficit de l'Estat</span></div>
   <p class="chart-foot" id="f-neutr-nota"></p>
 
@@ -189,6 +197,10 @@
 <h3>La neutralització</h3>
 <p>L'Administració central gairebé mai no té el pressupost equilibrat. Quan té dèficit, la suma dels saldos regionals és positiva i totes les comunitats en «guanyen» en aparença. Quan té superàvit, passa el contrari. Per comparar anys i comunitats, el dèficit o superàvit central es pot repartir entre territoris («neutralitzar») amb diversos criteris: població, PIB, participació en els ingressos o participació en la despesa. L'SCPT treballa amb saldos <em>relatius</em>, que equivalen a una neutralització per població. Barberán i Uriel (2018) calculen els quatre criteris i observen que a Espanya els més habituals són les quotes d'ingressos o de despesa. També adverteixen que l'elecció del criteri és arbitrària i recomanen, en lloc de neutralitzar, l'<em>índex d'autofinançament</em> (IAF): la quota d'ingressos d'un territori dividida per la seva quota de despesa (×100). Si l'IAF supera 100, el territori és contribuent net. Aquí es poden consultar totes les opcions. Només l'SCPT publica directament el saldo neutralitzat per població. L'IEF (2008) declara que no introdueix «ajuste alguno» per aquest motiu, i Uriel i Barberán publiquen el saldo observat. Per tant, la resta de neutralitzacions i l'IAF són càlcul propi, amb les fórmules detallades a METODOLOGIA.md.</p>
 
+<h3>Euros corrents i euros de 2022</h3>
+<p>Quan el saldo es mostra en euros per habitant o en milions d'euros, per defecte es passa a euros constants de 2022, perquè els imports d'anys diferents siguin comparables. Es fa servir el deflactor del PIB d'Espanya: fins al 2004, el que es dedueix de les dades de Barberán i Uriel, i del 2005 en endavant, el de l'INE (Comptabilitat Regional). Entre el 2011 i el 2022, per exemple, els preus pugen un 13,8 %. És el mateix deflactor amb què Barberán i Uriel publiquen la seva sèrie, en euros de 2011.</p>
+<p>És càlcul propi: les fonts publiquen en euros corrents. Per això les taules de dades mostren sempre els imports en euros corrents, i als gràfics es poden tornar a veure en corrents amb el botó «corrents». Les xifres en % del PIB i l'índex d'autofinançament no canvien, perquè no depenen de la inflació. Tampoc no canvia l'ordre de les comunitats d'un mateix any, perquè totes es multipliquen pel mateix factor.</p>
+
 <h3>Àmbit institucional</h3>
 <p>Cada font compta un perímetre diferent:</p>
 <ul>
@@ -221,7 +233,7 @@
 
 <footer>© 2026 Pau Torres · <a href="/#blog">Blog</a> · <a href="/#observatori">Observatori</a></footer>
 <div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
-<script src="principal.js?v=3"></script>
-<script src="app.js?v=5"></script>
+<script src="principal.js?v=4"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

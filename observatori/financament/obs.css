@@ -260,3 +260,7 @@ table.variants-taula tr.fm td{background:#f6f6f4;}
 }
 /* sense requadre de focus en clicar un gràfic amb el ratolí (es manté amb el teclat) */
 .chart [tabindex]:focus:not(:focus-visible),.chart svg:focus:not(:focus-visible){outline:none;}
+
+/* l'atribut hidden guanya sempre (p. ex. sobre .controls{display:flex}) */
+[hidden]{display:none !important;}
+.preus-nota{margin:-.2rem 0 .9rem;}

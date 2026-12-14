@@ -5,7 +5,8 @@ const DADES = "/deficit_fiscal_balears/data/";
 // Tot el text que prove de dades s'insereix amb textContent / createTextNode.
 
 const SVGNS = "http://www.w3.org/2000/svg";
-const state = { mesura: "pct_pib", neutr: "pob" };
+const state = { mesura: "pct_pib", neutr: "pob", preus: "c22" };
+let PREUS = { base: 2022, factor: {} };  // multiplicador d'euros corrents a euros constants (saldos.json)
 let DB = null;          // {series, territoris, files:[{...}]}
 let IDX = new Map();    // "serie|any|territori" -> fila
 
@@ -19,9 +20,10 @@ const SERIE_COLOR = { scpt: "--series-1", bu2018: "--series-2", ub2007: "--serie
 const LINIES = ["scpt", "bu2018", "ub2007", "ief2122"];
 const FORALS = new Set(["NC", "PV"]);
 
+const EUROS = () => (state.preus === "c22" ? `euros de ${PREUS.base}` : "euros corrents");
 const MESURA_TXT = {
-  pct_pib: "% del PIB regional", eur_hab: "euros per habitant",
-  meur: "milions d'euros corrents", iaf: "índex d'autofinançament (100 = equilibri)",
+  pct_pib: "% del PIB regional", get eur_hab() { return EUROS() + " per habitant"; },
+  get meur() { return "milions d'" + EUROS(); }, iaf: "índex d'autofinançament (100 = equilibri)",
 };
 const NEUTR_TXT = {
   obs: "saldo observat, sense neutralitzar",
@@ -71,7 +73,15 @@ const tickFmt = (v, m = state.mesura) => {
   return menys(nf(0).format(v));
 };
 
+// euros constants: factor de l'any (1 en euros corrents o si la mesura no és en euros)
+const enEuros = (m) => m === "meur" || m === "eur_hab";
+const fPreus = (y, m) => (state.preus === "c22" && enEuros(m) ? PREUS.factor[y] : 1);
 function valor(r, mesura = state.mesura, neutr = state.neutr) {
+  const v = valorCorrent(r, mesura, neutr);
+  return v === null ? null : v * fPreus(r.any, mesura);
+}
+// tal com el publiquen les fonts (euros corrents)
+function valorCorrent(r, mesura = state.mesura, neutr = state.neutr) {
   if (!r) return null;
   if (mesura === "iaf") return r.iaf;
   const k = neutr === "obs" ? `saldo_${mesura}` : `n_${neutr}_${mesura}`;
@@ -82,9 +92,9 @@ const fila = (s, y, t) => IDX.get(`${s}|${y}|${t}`);
 // SCPT: saldo relatiu (neutralitzat per poblacio) revisat a l'informe de l'any seguent, si n'hi ha
 function revisio(r, mesura = state.mesura, neutr = state.neutr) {
   if (!r || r.serie !== "scpt" || neutr !== "pob" || r.pub_rel_rev_meur == null) return null;
-  if (mesura === "meur") return r.pub_rel_rev_meur;
+  if (mesura === "meur") return r.pub_rel_rev_meur * fPreus(r.any, mesura);
   if (mesura === "pct_pib") return r.pub_rel_rev_pct_pib;
-  if (mesura === "eur_hab") return r.pub_rel_rev_meur * 1e6 / r.poblacio;
+  if (mesura === "eur_hab") return r.pub_rel_rev_meur * 1e6 / r.poblacio * fPreus(r.any, mesura);
   return null;
 }
 // Mitjana estatal (agregat de tots els territoris de la font): % del PIB i euros per habitant ponderats;
@@ -93,12 +103,12 @@ function mitjana(s, yr, mesura = state.mesura, neutr = state.neutr) {
   if (mesura === "iaf") return 100;
   if (mesura === "meur") return null;
   const rows = territorisDe(s).map((t) => fila(s, yr, t)).filter(Boolean);
-  const v = rows.map((r) => valor(r, "meur", neutr));
+  const v = rows.map((r) => valorCorrent(r, "meur", neutr));
   if (!rows.length || v.some((x) => x === null)) return null;
   const num = v.reduce((a, b) => a + b, 0);
   const den = rows.reduce((a, r) => a + (mesura === "pct_pib" ? r.pib_meur : r.poblacio), 0);
   if (!den) return null;
-  return mesura === "pct_pib" ? (num / den) * 100 : (num * 1e6) / den;
+  return mesura === "pct_pib" ? (num / den) * 100 : (num * 1e6) / den * fPreus(yr, mesura);
 }
 const nomMitjana = (s) => (s === "ief2122" || s === "rc" ? "Mitjana del règim comú" : "Mitjana estatal");
 const anys = (s) => [...new Set(DB.files.filter((r) => r.serie === s).map((r) => r.any))].sort((a, b) => a - b);
@@ -446,9 +456,9 @@ function taula(s, yr, n = n, tableId = "rank-table") {
   const t = h("table");
   const cols = [["Territori", null], ["Ingressos (M€)", (r) => r.ingressos_meur, "meur"], ["Despeses (M€)", (r) => r.despeses_meur, "meur"],
     ["Saldo observat (M€)", (r) => r.saldo_meur, "meur"], ["Saldo observat (% PIB)", (r) => r.saldo_pct_pib, "pct_pib"],
-    ["Neutralitzat (M€)", (r) => valor(r, "meur", n === "obs" ? "pob" : n), "meur"],
-    ["Neutralitzat (% PIB)", (r) => valor(r, "pct_pib", n === "obs" ? "pob" : n), "pct_pib"],
-    ["Neutralitzat (€/hab)", (r) => valor(r, "eur_hab", n === "obs" ? "pob" : n), "eur_hab"],
+    ["Neutralitzat (M€)", (r) => valorCorrent(r, "meur", n === "obs" ? "pob" : n), "meur"],
+    ["Neutralitzat (% PIB)", (r) => valorCorrent(r, "pct_pib", n === "obs" ? "pob" : n), "pct_pib"],
+    ["Neutralitzat (€/hab)", (r) => valorCorrent(r, "eur_hab", n === "obs" ? "pob" : n), "eur_hab"],
     ["IAF", (r) => r.iaf, "iaf"]];
   if (s === "scpt" && DB.files.some((r) => r.serie === s && r.any === yr && r.pub_rel_rev_meur != null))
     cols.splice(8, 0, ["Saldo relatiu revisat l'any següent (% PIB)", (r) => r.pub_rel_rev_pct_pib, "pct_pib"]);
@@ -465,7 +475,7 @@ function taula(s, yr, n = n, tableId = "rank-table") {
     tb.appendChild(row);
   }
   t.appendChild(tb); cont.appendChild(t);
-  cont.appendChild(h("p", { class: "caption" }, `Neutralització de la taula: ${NEUTR_TXT[n === "obs" ? "pob" : n]}. «–» indica que la font no permet calcular-ho.`));
+  cont.appendChild(h("p", { class: "caption" }, `Neutralització de la taula: ${NEUTR_TXT[n === "obs" ? "pob" : n]}. Imports en euros corrents, tal com els publiquen les fonts (Barberán i Uriel, passats d'euros de 2011 a corrents). «–» indica que la font no permet calcular-ho.`));
 }
 
 // ---------------------------------------------------------------- explicació de les versions de l'IEF
@@ -637,10 +647,13 @@ const NEUTR_COMU = "Cap criteri de repartiment no és «el correcte»: Uriel i B
 const IAF_INFO = ["Índex d'autofinançament (IAF)", "Quota d'ingressos ÷ quota de despesa × 100. Per sobre de 100, la comunitat és contribuent neta.",
   "Barberán i Uriel (2018) el recomanen en lloc de neutralitzar.",
   "No cal neutralitzar, perquè compara proporcions: no depèn del dèficit o superàvit de l'Administració central. Per sota de 100, la comunitat és receptora neta."];
+const PREUS_INFO = () => (state.preus === "c22"
+  ? `En euros de ${PREUS.base}: corregeix la inflació amb el deflactor del PIB d'Espanya (de Barberán i Uriel fins al 2004 i de l'INE des del 2005). És càlcul propi: les fonts publiquen en euros corrents (Barberán i Uriel, en euros de 2011).`
+  : "En euros corrents, tal com els publiquen les fonts: no corregeix la inflació, i un euro de 1991 no equival a un de 2022.");
 const MESURA_INFO = {
   pct_pib: ["% del PIB de la comunitat: elimina l'efecte de la mida i de la inflació.", "És la mesura habitual per comparar comunitats i anys."],
-  eur_hab: ["Euros per habitant resident: elimina la mida, però no la inflació.", "Els turistes no compten com a població. Un euro de 1991 no equival a un de 2014."],
-  meur: ["Milions d'euros corrents: sense corregir la mida ni la inflació.", "Serveix per conèixer l'import, no per comparar comunitats ni anys."],
+  get eur_hab() { return ["Euros per habitant resident: elimina la mida.", PREUS_INFO() + " Els turistes no compten com a població."]; },
+  get meur() { return ["Milions d'euros: no corregeix la mida.", PREUS_INFO() + " Serveix per conèixer l'import, no per comparar comunitats."]; },
 };
 const ESTAT_TXT = { publicat: "Xifra publicada", mixt: "Publicada + càlcul propi", propi: "Càlcul propi" };
 
@@ -662,7 +675,7 @@ function notaSerie(s) {
     if (m === "iaf") return ["propi", "Càlcul propi amb les dades dels autors.", "Reprodueix la mitjana 1991-2011 que publiquen a la taula 6 (Balears: 120,5)." + avis];
     if (n !== "obs") return ["propi", "Saldo neutralitzat: càlcul propi. Els autors publiquen el saldo sense neutralitzar de cada any, i el neutralitzat només com a mitjana 1991-2011.",
       "La mateixa fórmula reprodueix la seva taula 5: exacta amb ingressos i despeses; amb població i PIB, la diferència és de 19 M€ de 2011 o menys." + avis];
-    if (m === "meur") return ["mixt", "Publicat pels autors en euros de 2011; el pas a euros corrents és càlcul propi.",
+    if (m === "meur") return ["mixt", `Publicat pels autors en euros de 2011; el pas a ${EUROS()} és càlcul propi.`,
       "Deflactor dels mateixos autors fins al 2004 (exacte) i de l'INE del 2005 al 2011." + avis];
     return ["mixt", "Saldo publicat pels autors; el PIB i la població anuals són aproximació pròpia.",
       "Els d'Uriel i Barberán (2007) fins al 2005, i de l'INE després. Contrastat amb la taula 1 dels autors: desviació mitjana del 0,9 % en % del PIB i del 0,5 % per habitant." + avis];
@@ -769,6 +782,10 @@ function chips(id, opts, actiu, fn) {
 }
 function updateControls() {
   const iaf = state.mesura === "iaf";
+  const eur = enEuros(state.mesura);
+  document.getElementById("f-preus").hidden = !eur;
+  document.getElementById("f-preus-nota").hidden = !eur;
+  document.getElementById("f-preus-nota").textContent = eur ? PREUS_INFO() : "";
   document.querySelectorAll("#f-neutr .chip").forEach((b) => { b.disabled = iaf; b.title = iaf ? "L'IAF no depèn del repartiment del dèficit" : ""; });
   document.getElementById("f-neutr-nota").textContent = iaf ? IAF_INFO[1] + " " + IAF_INFO[2] : NEUTR_INFO[state.neutr][1] + " " + NEUTR_INFO[state.neutr][2];
   const cs = document.getElementById("c-serie");
@@ -795,13 +812,15 @@ function renderAdv() {
 }
 
 async function init() {
-  const res = await fetch(DADES + "saldos.json?v=12");
+  const res = await fetch(DADES + "saldos.json?v=13");
   const raw = await res.json();
+  if (raw.preus) PREUS = { base: raw.preus.base, factor: raw.preus.factor };
   DB = { series: raw.series, territoris: raw.territoris, files: raw.files.map((r) => Object.fromEntries(raw.columnes.map((c, i) => [c, r[i]]))) };
   IDX = new Map(DB.files.map((r) => [`${r.serie}|${r.any}|${r.territori}`, r]));
   omple(document.getElementById("c-serie"), seriesOpts().slice(0, 5), "bu2018");
   omple(document.getElementById("r-serie"), seriesOpts(), "bu2018");
   chips("f-mesura", [["pct_pib", "% del PIB"], ["eur_hab", "Euros per habitant"], ["meur", "Milions d'euros"], ["iaf", "Autofinançament (IAF)"]], state.mesura, (v) => { state.mesura = v; renderAdv(); });
+  chips("f-preus", [["c22", `de ${PREUS.base}`], ["corr", "corrents"]], state.preus, (v) => { state.preus = v; renderAdv(); });
   chips("f-neutr", [["pob", "Per població (Hisenda)"], ["obs", "Sense repartir"], ["ingr", "Per ingressos"], ["desp", "Per despeses"], ["pib", "Per PIB"]], state.neutr, (v) => { state.neutr = v; renderAdv(); });
   for (const id of ["c-serie", "c-t1", "c-t2", "r-serie", "r-any", "d-cb", "d-fm"]) document.getElementById(id).addEventListener("change", renderAdv);
   fonts(); renderAll();
