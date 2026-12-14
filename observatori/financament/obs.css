@@ -256,6 +256,7 @@ table.variants-taula tr.fm td{background:#f6f6f4;}
   table.variants-taula td:nth-child(2)::before{content:'Impost de societats: ';color:var(--muted);}
   table.variants-taula td:nth-child(3)::before{content:'Interessos del deute: ';color:var(--muted);}
   table.variants-taula td.num{grid-row:1;grid-column:2;font-weight:600;}
+  table.variants-taula td.num::before{content:"Balears, 2005: ";font-weight:400;color:var(--muted);}
 }
 /* sense requadre de focus en clicar un gràfic amb el ratolí (es manté amb el teclat) */
 .chart [tabindex]:focus:not(:focus-visible),.chart svg:focus:not(:focus-visible){outline:none;}
