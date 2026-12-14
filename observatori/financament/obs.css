@@ -238,3 +238,22 @@ figure.doble{max-width:calc(1060px + 2.5rem);}
 .panell .sub-grafic{margin:1rem 0 0;border-top:1px solid #d6d6d6;padding-top:.5rem;}
 .panell .crit{display:block;font-weight:400;color:var(--muted);font-size:.8rem;}
 @media(max-width:820px){figure.doble{max-width:calc(740px + 2.5rem);} .panells{grid-template-columns:1fr;gap:.5rem;}}
+
+/* Variants de l'IEF */
+.variants{margin-top:2rem;}
+.variants-clau{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--ink2);margin:.8rem 0 1rem 1.1rem;}
+.variants-clau li{margin-bottom:.55rem;}
+.variants-clau b{color:var(--ink);font-weight:600;}
+table.variants-taula td{white-space:normal;vertical-align:top;}
+table.variants-taula td:first-child{font-weight:600;color:var(--ink);white-space:nowrap;}
+table.variants-taula td.num{white-space:nowrap;}
+table.variants-taula tr.fm td{background:#f6f6f4;}
+@media(max-width:640px){
+  table.variants-taula thead{display:none;}
+  table.variants-taula tr{display:grid;grid-template-columns:1fr auto;padding:.55rem .3rem;border-bottom:1px solid var(--rule);}
+  table.variants-taula td{border:0;padding:.08rem 0;line-height:1.4;}
+  table.variants-taula td:nth-child(2),table.variants-taula td:nth-child(3){grid-column:1 / -1;color:var(--ink2);}
+  table.variants-taula td:nth-child(2)::before{content:'Impost de societats: ';color:var(--muted);}
+  table.variants-taula td:nth-child(3)::before{content:'Interessos del deute: ';color:var(--muted);}
+  table.variants-taula td.num{grid-row:1;grid-column:2;font-weight:600;}
+}

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="obs.css?v=3">
+<link rel="stylesheet" href="obs.css?v=4">
 </head>
 <body>
 <nav class="top">
@@ -94,7 +94,29 @@
   <p class="seccio">Altres dades</p>
   <h2 class="obs">Altres balances fiscals i altres criteris</h2>
   <p class="text petit">Abans de l'SCPT, altres autors havien calculat balances fiscals de les comunitats: Uriel i Barberán (1991-2005), Barberán i Uriel (1991-2011) i l'Institut d'Estudis Fiscals, per encàrrec del Govern, per al 2005. Cada font fa servir un perímetre i unes dades de base diferents, i algunes calculen també l'enfocament de flux monetari. Aquí es poden consultar totes, juntament amb les xifres oficials de l'SCPT amb totes les comunitats, amb diferents maneres de repartir el dèficit de l'Estat i amb l'índex d'autofinançament. Les sèries de fonts diferents no s'han d'empalmar.</p>
-  <p class="nota"><b>Sigles.</b> <i>SCPT</i>: Sistema de Cuentas Públicas Territorializadas, les balances del Ministeri d'Hisenda (2011-2014). <i>IEF</i>: Institut d'Estudis Fiscals, organisme del Ministeri. <i>CB</i> i <i>FM</i>: càrrega-benefici i flux monetari; les variants CB-1A, FM-1, etc. de l'IEF només canvien com es reparteixen l'impost de societats i els interessos del deute. <i>IAF</i>: índex d'autofinançament.</p>
+  <p class="nota"><b>Sigles.</b> <i>SCPT</i>: Sistema de Cuentas Públicas Territorializadas, les balances del Ministeri d'Hisenda (2011-2014). <i>IEF</i>: Institut d'Estudis Fiscals, organisme del Ministeri. <i>CB</i> i <i>FM</i>: càrrega-benefici i flux monetari (vegeu-ne la <a href="#metodologia">metodologia</a>). <i>IAF</i>: índex d'autofinançament.</p>
+
+  <div class="variants" id="variants">
+    <h3 class="obs">Què volen dir CB-1A, CB-2B, FM-1…?</h3>
+    <p class="text petit">Són les sis versions de les balances de 2005 de l'Institut d'Estudis Fiscals. Hi ha dos fluxos que no se sap del cert a qui s'han d'atribuir: l'impost de societats i els interessos del deute públic. Per això l'IEF va fer una versió per a cada combinació de supòsits. La resta del càlcul és idèntica.</p>
+    <ul class="variants-clau">
+      <li><b>El número (1 o 2): qui paga de veres l'impost de societats.</b> Una part la suporten els accionistes, que cobren menys dividends, i una part els consumidors, que paguen preus més alts. La versió 1 l'atribueix un 70 % als accionistes i un 30 % als consumidors, com proposava l'informe d'experts de 2006. La 2 ho fa meitat i meitat. A les Balears, la versió 2 els imputa una mica més d'impost i, per tant, un saldo una mica més negatiu.</li>
+      <li><b>La lletra (A o B): a qui beneficien els interessos que paga l'Estat pel deute.</b> A: a tothom per igual, segons la població. B: als qui tenen títols de deute; com que no se sap on viuen, s'aproxima amb l'estalvi de cada comunitat. Amb la B, les Balears reben menys benefici imputat.</li>
+      <li><b>En flux monetari (FM-1 i FM-2) només canvia l'impost de societats</b>, que s'imputa on les empreses fan l'activitat. Aquesta activitat s'aproxima amb els sous que paguen, el valor afegit i la inversió de cada comunitat, amb pesos diferents a cada versió.</li>
+    </ul>
+    <div class="taula-wrap"><table class="variants-taula">
+      <thead><tr><th>Versió</th><th>Impost de societats</th><th>Interessos del deute</th><th class="num">Saldo de les Balears</th></tr></thead>
+      <tbody>
+        <tr><td>CB-1A</td><td>70 % accionistes, 30 % consumidors</td><td>per població</td><td class="num">−7,5 %</td></tr>
+        <tr><td>CB-1B</td><td>70 % accionistes, 30 % consumidors</td><td>segons l'estalvi</td><td class="num">−8,2 %</td></tr>
+        <tr><td>CB-2A</td><td>50 % accionistes, 50 % consumidors</td><td>per població</td><td class="num">−7,8 %</td></tr>
+        <tr><td>CB-2B</td><td>50 % accionistes, 50 % consumidors</td><td>segons l'estalvi</td><td class="num">−8,6 %</td></tr>
+        <tr class="fm"><td>FM-1</td><td>un terç per sous, un terç per valor afegit, un terç per inversió</td><td>no varia</td><td class="num">−14,2 %</td></tr>
+        <tr class="fm"><td>FM-2</td><td>50 % per sous, 25 % per valor afegit, 25 % per inversió</td><td>no varia</td><td class="num">−14,0 %</td></tr>
+      </tbody>
+    </table></div>
+    <p class="chart-foot">Saldo en percentatge del PIB, sense neutralitzar, tal com el publica l'IEF (2008). Entre les versions d'un mateix enfocament, el saldo de les Balears varia poc més d'un punt; la diferència gran és entre càrrega-benefici i flux monetari.</p>
+  </div>
 
   <div class="controls" id="f-mesura" role="group" aria-label="Mesura" style="margin-top:1.6rem"><span class="lbl">Mesura</span></div>
   <div class="controls" id="f-neutr" role="group" aria-label="Dèficit de l'Estat"><span class="lbl">Dèficit de l'Estat</span></div>
@@ -131,6 +153,7 @@
     <label class="sel-lbl">Càrrega-benefici <select class="sel" id="d-cb"><option value="CB-1A">CB-1A</option><option value="CB-1B">CB-1B</option><option value="CB-2A">CB-2A</option><option value="CB-2B">CB-2B</option></select></label>
     <label class="sel-lbl">Flux monetari <select class="sel" id="d-fm"><option value="FM-1">FM-1</option><option value="FM-2">FM-2</option></select></label>
   </div>
+  <p class="chart-foot" id="d-var-nota"></p>
   <div class="legend" id="dumb-legend"></div>
   <div class="chart" id="dumb"></div>
   <p class="caption">El 2005 és l'únic any per al qual una institució oficial, l'Institut d'Estudis Fiscals, ha calculat tots dos enfocaments per a totes les comunitats amb un marc comú. És, per tant, la comparació més neta entre tots dos.</p>
@@ -194,6 +217,6 @@
 <footer>© 2026 Pau Torres · <a href="/#blog">Blog</a> · <a href="/#observatori">Observatori</a></footer>
 <div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
 <script src="principal.js?v=3"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

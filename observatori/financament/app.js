@@ -466,6 +466,16 @@ function taula(s, yr, n = n, tableId = "rank-table") {
 // ---------------------------------------------------------------- 4. dumbbell 2005
 function drawDumbbell() {
   const cb = "ief2005_" + document.getElementById("d-cb").value, fm = "ief2005_" + document.getElementById("d-fm").value;
+  const VAR_TXT = {
+    "CB-1A": "impost de societats 70 % accionistes i 30 % consumidors; interessos del deute per població",
+    "CB-1B": "impost de societats 70 % accionistes i 30 % consumidors; interessos del deute segons l'estalvi",
+    "CB-2A": "impost de societats meitat accionistes i meitat consumidors; interessos del deute per població",
+    "CB-2B": "impost de societats meitat accionistes i meitat consumidors; interessos del deute segons l'estalvi",
+    "FM-1": "impost de societats repartit un terç per sous, un terç per valor afegit i un terç per inversió",
+    "FM-2": "impost de societats repartit 50 % per sous, 25 % per valor afegit i 25 % per inversió",
+  };
+  const vn = document.getElementById("d-var-nota"), vc = cb.split("_")[1], vf = fm.split("_")[1];
+  vn.replaceChildren(`${vc}: ${VAR_TXT[vc]}. ${vf}: ${VAR_TXT[vf]}. `, h("a", { href: "#variants" }, "Què vol dir cada versió"));
   const box = document.getElementById("dumb");
   const data = territorisDe(cb).map((t) => ({ t, a: valor(fila(cb, 2005, t)), b: valor(fila(fm, 2005, t)) })).filter((d) => d.a !== null && d.b !== null);
   data.sort((p, q) => p.b - q.b);
@@ -738,7 +748,7 @@ function renderAdv() {
 }
 
 async function init() {
-  const res = await fetch(DADES + "saldos.json?v=11");
+  const res = await fetch(DADES + "saldos.json?v=12");
   const raw = await res.json();
   DB = { series: raw.series, territoris: raw.territoris, files: raw.files.map((r) => Object.fromEntries(raw.columnes.map((c, i) => [c, r[i]]))) };
   IDX = new Map(DB.files.map((r) => [`${r.serie}|${r.any}|${r.territori}`, r]));
