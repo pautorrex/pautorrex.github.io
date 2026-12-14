@@ -281,4 +281,5 @@ h2.part-titol{font-size:2.4rem;margin:0 0 .6rem;}
 table.taula-illes td:first-child{white-space:normal;min-width:15rem;}
 table.taula-illes tr.cap-bloc td{border-bottom:1px solid #bbb;padding-top:.6rem;}
 table.taula-illes tr.petit td:first-child{padding-left:1rem;}
+.detall-saldo{margin-top:1.4rem;padding-top:1rem;border-top:1px solid #ddd;}
 @media (max-width:600px){table.taula-illes td:first-child{min-width:9rem;}}
