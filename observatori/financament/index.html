@@ -7,12 +7,12 @@
 <link rel="icon" href="/observatori/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/observatori/favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="/observatori/apple-touch-icon.png?v=2">
-<meta name="description" content="Observatori del finançament: el saldo fiscal de les comunitats autònomes amb les dades del Ministeri d'Hisenda i l'estimació pròpia dels anys recents, i les altres balances fiscals publicades des del 1991. S'actualitza quan surten dades noves.">
+<meta name="description" content="Observatori del finançament: el saldo fiscal de les comunitats autònomes amb les dades del Ministeri d'Hisenda i l'estimació pròpia dels anys recents, les altres balances fiscals publicades des del 1991 i la balança fiscal de cada illa. S'actualitza quan surten dades noves.">
 <link rel="canonical" href="https://pautorres.cat/observatori/financament/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="obs.css?v=7">
+<link rel="stylesheet" href="obs.css?v=8">
 </head>
 <body>
 <nav class="top">
@@ -25,16 +25,29 @@
   <p class="kicker">Observatori</p>
   <h1>Observatori del finançament</h1>
   <p class="deck">Quant aporta cada comunitat autònoma a l'Administració central i quant en rep. Les xifres del Ministeri d'Hisenda i l'estimació pròpia dels anys que Hisenda ja no publica, amb les dades oficials. S'actualitza cada vegada que surten dades noves.</p>
-  <p class="estat"><b>Darrera actualització:</b> 13 de desembre de 2026 · <b>Darrer any amb dades:</b> 2022 · <b>Pròxima actualització:</b> quan l'Institut d'Estudis Fiscals publiqui les dades del 2023</p>
+  <p class="estat"><b>Darrera actualització:</b> 13 de desembre de 2026 · <b>Darrer any amb dades:</b> 2022 amb l'Estat i 2025 entre illes · <b>Pròxima actualització:</b> quan l'Institut d'Estudis Fiscals publiqui les dades del 2023 i quan Hisenda publiqui les liquidacions locals del 2025</p>
   <nav class="index-obs" aria-label="Continguts">
     <p>En aquesta pàgina</p>
     <ol>
-      <li><a href="#principal">El saldo fiscal de les comunitats</a>: dades d'Hisenda i estimació pròpia</li>
-      <li><a href="#altres">Altres dades</a>: altres balances fiscals publicades i altres criteris</li>
+      <li><a href="#estat"><b>Balança amb l'Estat</b></a>
+        <ul>
+          <li><a href="#principal">El saldo fiscal de les comunitats</a>: dades d'Hisenda i estimació pròpia</li>
+          <li><a href="#illes-estat">Cada illa amb l'Estat</a>: Mallorca, Menorca, Eivissa i Formentera, 2021-2022</li>
+          <li><a href="#altres">Altres dades</a>: altres balances fiscals publicades i altres criteris</li>
+        </ul>
+      </li>
+      <li><a href="#entre-illes"><b>Entre illes</b></a>: què aporta i què rep cada illa del Govern, els consells i els ajuntaments, 2014-2025</li>
       <li><a href="#metodologia">Metodologia</a>, <a href="#fonts">fonts</a> i descàrregues</li>
     </ol>
   </nav>
 </header>
+
+<!-- ============================================================ APARTAT 1: BALANÇA AMB L'ESTAT -->
+<div class="cap part" id="estat">
+  <p class="part-num">Apartat 1</p>
+  <h2 class="part-titol">Balança amb l'Estat</h2>
+  <p class="part-deck">Quant aporten les Balears a l'Administració central i quant en reben, comparades amb la resta de comunitats, i com es reparteix aquest saldo entre les quatre illes.</p>
+</div>
 
 <!-- ============================================================ PRINCIPAL -->
 <section class="cap" id="principal">
@@ -91,6 +104,43 @@
     <p class="caption" id="p-taula-nota"></p>
   </details>
 </figure>
+
+<!-- ============================================================ CADA ILLA AMB L'ESTAT -->
+<section class="cap" id="illes-estat">
+  <p class="seccio">Per illes</p>
+  <h2 class="obs">Cada illa amb l'Estat</h2>
+  <p class="text petit">El saldo de les Balears amb l'Estat, repartit entre Mallorca, Menorca, Eivissa i Formentera. Parteix de l'estimació pròpia del 2021 i el 2022 i reparteix cada ingrés i cada despesa de l'Estat a les Balears amb un indicador d'illa: l'IRPF i les rendes de cada municipi, les pensions, l'atur, el consum dels residents o la població. És només de càrrega-benefici, i el dèficit de l'Estat es reparteix per població, com a la sèrie de les comunitats. Les illes sumen el saldo de les Balears.</p>
+</section>
+
+<figure class="ample" aria-labelledby="e-evol-titol">
+  <p class="fig-titol" id="e-evol-titol">Saldo fiscal de cada illa amb l'Estat</p>
+  <p class="fig-sub" id="e-evol-sub"></p>
+  <div class="controls" id="e-ctl-bal" role="group" aria-label="Balança"><span class="lbl">Balança</span></div>
+  <div class="controls" id="e-ctl-enf" role="group" aria-label="Enfocament"><span class="lbl">Enfocament</span></div>
+  <div class="controls" id="e-ctl-uni" role="group" aria-label="Unitat"><span class="lbl">Unitat</span></div>
+  <p class="llegenda-illes" id="e-llegenda"></p>
+  <div class="grafic" id="e-evol"><div class="tip" role="status"></div></div>
+  <p class="chart-foot" id="e-evol-nota"></p>
+  <p class="chart-foot">Negatiu: l'illa aporta més del que rep. Zero és la mitjana de les comunitats de règim comú. Només hi ha el 2021 i el 2022, els anys amb dades de base de l'Institut d'Estudis Fiscals; el 2021 és un any de COVID.</p>
+  <details class="taula"><summary>Mostra les dades del gràfic</summary>
+    <div class="taula-wrap"><table id="e-taula-evol"></table></div>
+  </details>
+  <p class="fig-font">Font: càlcul propi a partir de l'estimació de les Balears d'aquest observatori, amb l'IRPF per municipi (AEAT), l'Atles de distribució de renda de les llars i el padró (INE) i l'IPH (Ibestat).</p>
+</figure>
+
+<figure class="ample" aria-labelledby="e-detall-titol">
+  <p class="fig-titol" id="e-detall-titol">D'on surt el saldo</p>
+  <p class="fig-sub" id="e-detall-sub"></p>
+  <div class="controls" id="e-ctl-any" role="group" aria-label="Any"><span class="lbl">Any</span></div>
+  <details class="taula"><summary>Mostra els ingressos i les despeses de l'Estat a cada illa</summary>
+    <div class="taula-wrap"><table id="e-taula-detall" class="taula-illes"></table></div>
+  </details>
+  <p class="fig-font">La unitat és la triada al gràfic de dalt.</p>
+</figure>
+
+<section class="cap">
+  <p class="nota"><b>Què hi surt.</b> Totes les illes aporten a l'Estat més del que en reben. El 2022, el saldo d'Eivissa és de −2.476 euros per habitant; el de Mallorca, de −1.757; el de Formentera, de −1.092, i el de Menorca, de −541. Eivissa té menys pensionistes i més rendes d'activitats i del capital. El 2021, any de COVID, els saldos són molt més petits: de −92 euros per habitant a Menorca a −1.034 a Eivissa. La bonificació del transport de residents, els ports i els aeroports es reparteixen per població, perquè no n'hi ha dades per illa. Vegeu-ne la <a href="#metodologia-illes">metodologia</a>.</p>
+</section>
 
 <!-- ============================================================ ALTRES DADES -->
 <section class="cap" id="altres">
@@ -165,6 +215,48 @@
   <details class="supos" id="dumb-ctx"></details>
 </section>
 
+<!-- ============================================================ APARTAT 2: ENTRE ILLES -->
+<div class="cap part" id="entre-illes">
+  <p class="part-num">Apartat 2</p>
+  <h2 class="part-titol">Entre illes</h2>
+  <p class="part-deck">Què aporta i què rep cada illa del Govern de les Illes Balears, i del Govern, els consells insulars i els ajuntaments junts. Del 2014 al 2025.</p>
+</div>
+
+<section class="cap">
+  <p class="text petit">No hi ha cap balança fiscal entre illes publicada: aquesta és una primera estimació amb dades públiques. Cada impost s'atribueix a l'illa de qui el paga i cada despesa a l'illa de qui se'n beneficia. Quan hi ha dades d'illa, s'usen directament: els consells insulars, els ajuntaments, les gerències de l'IB-Salut, les partides del Govern amb codi d'illa i l'IRPF de cada municipi. Si no n'hi ha, es reparteix amb un indicador: la població, la renda o la població de cada edat.</p>
+  <p class="text petit">Hi ha dues balances. La del <b>Govern</b> diu què aporta cada illa al pressupost del Govern i què en rep. La del <b>Govern, els consells i els ajuntaments</b> fa el mateix amb totes les administracions de les Illes, i és la més completa, perquè part del que el Govern destina a cada illa passa pels consells. Les dues es poden mirar amb els dos enfocaments: <b>càrrega-benefici</b> (qui paga i qui se'n beneficia: els serveis centrals de Palma es reparteixen entre totes les illes) i <b>flux monetari</b> (on entren i surten els doblers: els serveis centrals compten a Mallorca, i els impostos dels turistes, on es paguen). No es poden sumar a la balança amb l'Estat: l'Estat finança el Govern i les entitats locals, i aquests doblers es comptarien dues vegades.</p>
+</section>
+
+<figure class="ample" aria-labelledby="i-evol-titol">
+  <p class="fig-titol" id="i-evol-titol">Saldo fiscal de cada illa</p>
+  <p class="fig-sub" id="i-evol-sub"></p>
+  <div class="controls" id="i-ctl-bal" role="group" aria-label="Balança"><span class="lbl">Balança</span></div>
+  <div class="controls" id="i-ctl-enf" role="group" aria-label="Enfocament"><span class="lbl">Enfocament</span></div>
+  <div class="controls" id="i-ctl-uni" role="group" aria-label="Unitat"><span class="lbl">Unitat</span></div>
+  <p class="llegenda-illes" id="i-llegenda"></p>
+  <div class="grafic" id="i-evol"><div class="tip" role="status"></div></div>
+  <p class="chart-foot" id="i-evol-nota"></p>
+  <p class="chart-foot">Positiu: l'illa rep més del que aporta. Les illes sumen zero: el superàvit o el dèficit de les administracions es reparteix per població. Els consells i els ajuntaments tenen dades fins al 2024.</p>
+  <details class="taula"><summary>Mostra les dades del gràfic</summary>
+    <div class="taula-wrap"><table id="i-taula-evol"></table></div>
+  </details>
+  <p class="fig-font">Font: càlcul propi amb la liquidació del pressupost de la CAIB (Intervenció General), les liquidacions de les entitats locals (Ministeri d'Hisenda, CONPREL), l'IRPF per municipi (AEAT), l'Atles de distribució de renda de les llars i el padró (INE) i l'IPH i la despesa turística per illa (Ibestat).</p>
+</figure>
+
+<figure class="ample" aria-labelledby="i-detall-titol">
+  <p class="fig-titol" id="i-detall-titol">D'on surt el saldo</p>
+  <p class="fig-sub" id="i-detall-sub"></p>
+  <div class="controls" id="i-ctl-any" role="group" aria-label="Any"><span class="lbl">Any</span></div>
+  <details class="taula"><summary>Mostra els ingressos i les despeses de cada illa</summary>
+    <div class="taula-wrap"><table id="i-taula-detall" class="taula-illes"></table></div>
+  </details>
+  <p class="fig-font">La balança, l'enfocament i la unitat són els triats al gràfic de dalt.</p>
+</figure>
+
+<section class="cap">
+  <p class="nota"><b>Què hi surt.</b> Amb el Govern, els consells i els ajuntaments, en càrrega-benefici, Menorca rep de mitjana uns 500 euros per habitant l'any més del que aporta, i Formentera, uns 1.300; Mallorca hi aporta uns 60 euros per habitant, i Eivissa, uns 35. Les illes petites tenen costos fixos (un hospital, un consell, uns instituts) per a poca població, i hi paguen menys IRPF per habitant. Eivissa rep sovint més del que aporta fins al 2020, sobretot els anys de grans inversions, i n'aporta més des del 2021. En flux monetari, Mallorca surt amb saldo positiu (uns 110 euros per habitant de mitjana) i Eivissa hi aporta uns 700. Més de la meitat de la despesa del Govern no té dada d'illa i es reparteix amb indicadors, cosa que aplana les diferències. Vegeu-ne la <a href="#metodologia-illes">metodologia</a>.</p>
+</section>
+
 <!-- ============================================================ METODOLOGIA -->
 <section class="cap metodologia" id="metodologia">
 <h2>Metodologia</h2>
@@ -198,6 +290,17 @@
 </ul>
 <p>Per això les xifres de nivell no són idèntiques entre fonts per a un mateix any.</p>
 
+<h3 id="metodologia-illes">La balança de cada illa: amb l'Estat i entre illes</h3>
+<p>És càlcul propi, sense cap precedent publicat, i té més supòsits que la balança de les comunitats. La CAIB no publica per illes els ingressos de l'Agència Tributària ni la major part de la despesa corrent, com el personal docent: entre un 56 i un 65 % de la despesa del Govern, segons l'any, es reparteix amb indicadors. Del 2024 i el 2025 la CAIB publica les partides sense codi d'illa i s'hi aplica l'estructura del 2023.</p>
+<ul>
+  <li><strong>Ingressos.</strong> IRPF, per la quota de cada municipi (AEAT). Successions i patrimoni, per les rendes del capital. ITP, IVA, impostos especials i impost de turisme sostenible, per la renda o el consum dels residents; la part dels turistes i dels compradors no residents, per població en càrrega-benefici o segons la despesa turística de cada illa en flux monetari. Transferències de l'Estat i de la UE, per població. Tributs dels consells i dels ajuntaments, on es recapten.</li>
+  <li><strong>Despeses.</strong> Les partides amb codi d'illa, a l'illa, llevat dels serveis centrals en càrrega-benefici. Sanitat, per gerències; Son Espases, a Mallorca en flux monetari i un 6 % a les altres illes en càrrega-benefici. Educació, per població de menys de 18 anys; dependència, per població de 65 anys o més; ocupació, per les prestacions d'atur; tren i autobusos interurbans, a Mallorca. Consells i ajuntaments, a la seva illa.</li>
+  <li><strong>Consolidació.</strong> Una transferència entre administracions només es compta una vegada, com a despesa de qui la gasta. Es resta tal com la declara l'entitat que la rep, a la seva illa.</li>
+  <li><strong>Neutralització.</strong> El superàvit o el dèficit de les administracions de les Illes es reparteix per població, de manera que les quatre illes sumen zero. A la balança amb l'Estat, el dèficit de l'Administració central es reparteix per població, com a la resta de l'observatori.</li>
+  <li><strong>Dades que falten.</strong> Quan un ajuntament o un consell no ha enviat la liquidació d'un any a Hisenda, s'imputa amb la de l'any més proper, escalada amb el creixement de la despesa de la resta: fins al 7 % de la despesa local, segons l'any. Formentera, que és consell i ajuntament alhora, només té liquidació del 2015, el 2016, el 2021 i el 2024; els altres anys surten amb punts buits. Abans del 2016 no hi ha despesa turística per illa: s'estima amb la del 2016 i la presència de turistes de cada any. A la balança amb l'Estat, la bonificació del transport de residents, els ports i els aeroports es reparteixen per població.</li>
+</ul>
+<p>Formentera té tan poca població que qualsevol error hi pesa molt per habitant. El càlcul complet, les comprovacions i les proves de sensibilitat són a la nota <a href="https://github.com/pautorrex/deficit_fiscal_balears/blob/main/BALANCA_ENTRE_ILLES.md">BALANCA_ENTRE_ILLES.md</a> i a l'script <code>scripts/balanca_illes.py</code> del repositori.</p>
+
 <h3>Limitacions que convé tenir presents</h3>
 <ul>
   <li><strong>No hi ha cap balança oficial ni acadèmica després de 2014.</strong> Hisenda va deixar de publicar l'SCPT després de l'exercici 2014. L'IEF ha publicat les dades de base de 2021 (2024) i de 2022 (2025), però sense calcular-ne saldos. Del 2015 al 2020 no hi ha res.</li>
@@ -215,7 +318,7 @@
 <div class="fonts-llista" id="sources"></div>
 
 <h3>Descàrregues</h3>
-<p><a href="/deficit_fiscal_balears/data/saldos_fiscals.csv" download>saldos_fiscals.csv</a> (totes les sèries, format llarg) · <a href="/deficit_fiscal_balears/data/series.json" download>series.json</a> (fitxes de les fonts) · <a href="/deficit_fiscal_balears/data/variant_iva_turistes.json" download>variant_iva_turistes.json</a> (consum territorial, 2021-2022). Els fitxers originals, els scripts que els processen i les validacions són al <a href="https://github.com/pautorrex/deficit_fiscal_balears">repositori</a>.</p>
+<p><a href="/deficit_fiscal_balears/data/saldos_fiscals.csv" download>saldos_fiscals.csv</a> (totes les sèries, format llarg) · <a href="/deficit_fiscal_balears/data/series.json" download>series.json</a> (fitxes de les fonts) · <a href="/deficit_fiscal_balears/data/variant_iva_turistes.json" download>variant_iva_turistes.json</a> (consum territorial, 2021-2022). Balança de cada illa: <a href="/deficit_fiscal_balears/data/balanca_illes_saldos.csv" download>balanca_illes_saldos.csv</a> (saldos per illa, any, balança i enfocament) · <a href="/deficit_fiscal_balears/data/balanca_illes_detall.csv" download>balanca_illes_detall.csv</a> (ingressos i despeses per concepte) · <a href="/deficit_fiscal_balears/data/balanca_illes.sqlite" download>balanca_illes.sqlite</a> (base de dades completa, amb els indicadors i les mesures de qualitat). Els fitxers originals, els scripts que els processen i les validacions són al <a href="https://github.com/pautorrex/deficit_fiscal_balears">repositori</a>.</p>
 </section>
 </article>
 
@@ -223,5 +326,7 @@
 <div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
 <script src="principal.js?v=3"></script>
 <script src="app.js?v=5"></script>
+<script src="/deficit_fiscal_balears/illes.js?v=6" data-prefix="e-" data-balances="estat" data-dades="/deficit_fiscal_balears/data/balanca_illes.json"></script>
+<script src="/deficit_fiscal_balears/illes.js?v=6" data-prefix="i-" data-balances="govern_eell,govern" data-dades="/deficit_fiscal_balears/data/balanca_illes.json"></script>
 </body>
 </html>
