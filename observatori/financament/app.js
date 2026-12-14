@@ -182,6 +182,24 @@ function drawEvolucio() {
   }
   // linia de referencia (0 o 100)
   el("line", { x1: f.m.l, x2: f.W - f.m.r, y1: y(refValor()), y2: y(refValor()), stroke: css("--axis"), "stroke-width": 1 }, f.svg);
+  // marques IEF 2005 (neutres, amb forma i etiqueta), abans de les línies perquè el punt de l'SCPT 2005 quedi a sobre
+  const iefMark = (vals, shape, label, dx, below) => {
+    if (!vals.length) return;
+    const a = Math.min(...vals), b = Math.max(...vals), cx = x(2005) + dx;
+    el("line", { x1: cx, x2: cx, y1: y(a), y2: y(b), stroke: css("--neutral-mark-strong"), "stroke-width": 2 }, f.svg);
+    for (const v of vals) {
+      if (shape === "diamond") el("rect", { x: cx - 4, y: y(v) - 4, width: 8, height: 8, transform: `rotate(45 ${cx} ${y(v)})`, fill: css("--neutral-mark-strong"), stroke: css("--surface-1"), "stroke-width": 1.5 }, f.svg);
+      else el("circle", { cx, cy: y(v), r: 4, fill: css("--surface-1"), stroke: css("--neutral-mark-strong"), "stroke-width": 2 }, f.svg);
+    }
+    // els punts van just damunt del 2005; l'etiqueta, a sota o a l'esquerra (al mobil, nomes la llegenda)
+    if (nar) return;
+    const t = below
+      ? el("text", { x: cx, y: y(a) + 18, "text-anchor": "middle" }, f.svg)
+      : el("text", { x: cx - 9, y: y((a + b) / 2) + 4, "text-anchor": "end" }, f.svg);
+    t.textContent = label;
+  };
+  iefMark(cb, "circle", "IEF 2005 CB", 0, true);
+  iefMark(fm, "diamond", "IEF 2005 FM", 0);
   // linies
   const ends = [];
   for (const d of series) {
@@ -206,24 +224,6 @@ function drawEvolucio() {
     const last = d.pts[d.pts.length - 1];
     ends.push({ y: y(last.y), x: x(last.x), txt: `${etiquetaCurta(d.s)} ${fmt(last.y)}`, col });
   }
-  // marques IEF 2005 (neutres, amb forma i etiqueta)
-  const iefMark = (vals, shape, label, dx, below) => {
-    if (!vals.length) return;
-    const a = Math.min(...vals), b = Math.max(...vals), cx = x(2005) + dx;
-    el("line", { x1: cx, x2: cx, y1: y(a), y2: y(b), stroke: css("--neutral-mark-strong"), "stroke-width": 2 }, f.svg);
-    for (const v of vals) {
-      if (shape === "diamond") el("rect", { x: cx - 4, y: y(v) - 4, width: 8, height: 8, transform: `rotate(45 ${cx} ${y(v)})`, fill: css("--neutral-mark-strong"), stroke: css("--surface-1"), "stroke-width": 1.5 }, f.svg);
-      else el("circle", { cx, cy: y(v), r: 4, fill: css("--surface-1"), stroke: css("--neutral-mark-strong"), "stroke-width": 2 }, f.svg);
-    }
-    // etiqueta a l'esquerra, per no topar amb el punt de l'SCPT 2005 (al mobil, nomes la llegenda)
-    if (nar) return;
-    const t = below
-      ? el("text", { x: cx, y: y(a) + 18, "text-anchor": "middle" }, f.svg)
-      : el("text", { x: cx - 9, y: y((a + b) / 2) + 4, "text-anchor": "end" }, f.svg);
-    t.textContent = label;
-  };
-  iefMark(cb, "circle", "IEF 2005 CB", -14, true);
-  iefMark(fm, "diamond", "IEF 2005 FM", -14);
   // etiquetes finals sense solapar: si xoquen, es deixa la llegenda
   ends.sort((a, b) => a.y - b.y);
   for (let i = 0; i < (nar ? 0 : ends.length); i++) {
