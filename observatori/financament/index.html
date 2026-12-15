@@ -37,7 +37,7 @@
         </ul>
       </li>
       <li><a href="#entre-illes"><b>Entre illes</b></a>: què aporta i què rep cada illa del Govern de les Illes Balears, 2014-2025</li>
-      <li><a href="#metodologia">Metodologia</a>, <a href="#fonts">fonts</a> i descàrregues</li>
+      <li><a href="#metodologia">Metodologia</a>, <a href="#reproduir">com es pot comprovar</a>, <a href="#fonts">fonts</a> i descàrregues</li>
     </ol>
   </nav>
 </header>
@@ -267,6 +267,14 @@
 <section class="cap metodologia" id="metodologia">
 <h2>Metodologia</h2>
 
+<h3 id="oficial-propi">Què és oficial i què és estimació pròpia</h3>
+<p>L'observatori combina xifres oficials, estimacions acadèmiques i càlculs propis. Cada gràfic diu de quina font és cada punt.</p>
+<ul>
+  <li><strong>Oficial.</strong> El saldo de les comunitats del 2011 al 2014 (Ministeri d'Hisenda, SCPT) i del 2005 (IEF). Només se'n refà la neutralització sense Navarra ni el País Basc, per tenir el mateix perímetre que el 2021-2022.</li>
+  <li><strong>Acadèmic.</strong> Les sèries de Barberán i Uriel, del 1991 al 2011.</li>
+  <li><strong>Estimació pròpia.</strong> El saldo de les comunitats del 2021 i el 2022, que aplica el mètode d'Hisenda a les dades de base de l'IEF, que no en calcula els saldos; l'IVA dels turistes comptat on es paga, tots els anys; les neutralitzacions que no publica cada font i l'índex d'autofinançament; els euros constants; i les balances de cada illa, amb l'Estat i amb el Govern, que no havia calculat ningú. Són càlculs de l'autor, amb criteris propis, i no reprodueixen el càlcul de cap institució.</li>
+</ul>
+
 <h3>Què és una balança fiscal</h3>
 <p>És un instrument estadístic que reparteix per territoris els ingressos i les despeses del sector públic central i en calcula la diferència: <em>saldo = despesa imputada − ingressos imputats</em>. Un saldo negatiu (dèficit fiscal) vol dir que els residents del territori suporten més ingressos dels que reben en despesa. Si el saldo és positiu, és a l'inrevés.</p>
 
@@ -312,7 +320,7 @@
   <li><strong>Dades que falten.</strong> Abans del 2016 no hi ha despesa turística per illa: s'estima amb la del 2016 i la presència de turistes de cada any. La d'Eivissa i Formentera només es publica junta: en flux monetari, les dues illes es presenten juntes. A la balança amb l'Estat, la bonificació del transport de residents es reparteix per població.</li>
   <li><strong>Balança amb l'Estat: despesa que no es reparteix per illa.</strong> Es cercaren dades per illa dels fons europeus, de la inversió d'ENAIRE i Aena, de les carreteres i dels ports. Només n'hi ha dels ports: l'Autoritat Portuària de Balears publica als plans d'empresa la inversió real de cada any a cada port, i es reparteix a l'illa del port; la inversió genèrica, sense port, en la mateixa proporció. De la resta no es publica on s'executa la despesa i no es reparteix: els fons europeus, la inversió d'ENAIRE i Aena (aeroports i navegació aèria) i les carreteres: 841 M€ el 2021 i 707 M€ el 2022 en euros corrents (992 i 797 M€ en euros de 2025), uns 700-850 euros de 2025 per habitant de les Balears. Per això la suma de les illes no és el saldo de les Balears: la diferència surt a part a la taula de detall.</li>
 </ul>
-<p>Formentera té tan poca població que qualsevol error hi pesa molt per habitant. El càlcul complet, les comprovacions i les proves de sensibilitat són a la nota <a href="https://github.com/pautorrex/deficit_fiscal_balears/blob/main/BALANCA_ENTRE_ILLES.md">BALANCA_ENTRE_ILLES.md</a> i a l'script <code>scripts/balanca_illes.py</code> del repositori.</p>
+<p>Formentera té tan poca població que qualsevol error hi pesa molt per habitant. Cada criteri, els resultats, les comprovacions i les proves de sensibilitat són a <a href="https://github.com/pautorrex/deficit_fiscal_balears/blob/main/BALANCA_ENTRE_ILLES.md">BALANCA_ENTRE_ILLES.md</a>, i el càlcul, a <a href="https://github.com/pautorrex/deficit_fiscal_balears/blob/main/scripts/balanca_illes.py">scripts/balanca_illes.py</a>.</p>
 
 <h3>Limitacions que convé tenir presents</h3>
 <ul>
@@ -323,7 +331,14 @@
   <li><strong>Revisions oficials.</strong> Cada informe de l'SCPT revisa el saldo relatiu de l'any anterior, per «mejoras metodológicas menores y corrección de algunos errores». Per a les Balears, el 2012 va passar de −1.327 M€ (−5,07 % del PIB) a −1.658 M€ (−6,34 %). Les revisions només publiquen el saldo relatiu, no els ingressos ni les despeses. Per això, perquè totes les xifres d'un any surtin d'una mateixa edició, els gràfics mostren l'informe original de cada any, i el valor revisat apareix al quadre emergent i a la taula.</li>
   <li><strong>Errada detectada en una font oficial.</strong> Al quadre 5 de l'informe de l'SCPT de 2012, la columna de saldo per habitant no és coherent amb el saldo total ni amb el llibre de resultats en Excel del mateix Ministeri. Per exemple, per a Navarra l'informe diu 573 €/hab i l'Excel 417 €/hab. Fem servir el valor coherent amb l'Excel.</li>
 </ul>
-<p>La metodologia detallada de cada càlcul, les fórmules i les validacions automàtiques són al document <a id="link-metod" href="https://github.com/pautorrex/deficit_fiscal_balears/blob/main/METODOLOGIA.md">METODOLOGIA.md</a> del repositori.</p>
+<h3 id="reproduir">Com es pot comprovar</h3>
+<p>Tot el càlcul és públic al <a href="https://github.com/pautorrex/deficit_fiscal_balears">repositori de GitHub</a>, i es pot refer de cap a peus:</p>
+<ul>
+  <li><strong>Les dades originals</strong> són a <code>data/raw/</code>, tal com es van baixar. El fitxer <a href="https://github.com/pautorrex/deficit_fiscal_balears/blob/main/data/raw/MANIFEST.csv">MANIFEST.csv</a> diu d'on surt cada una, quan es va baixar i quina és la seva empremta SHA-256.</li>
+  <li><strong>Els càlculs</strong> són tres scripts de Python: <a href="https://github.com/pautorrex/deficit_fiscal_balears/blob/main/scripts/build_dataset.py">build_dataset.py</a> (les comunitats), <a href="https://github.com/pautorrex/deficit_fiscal_balears/blob/main/scripts/balanca_illes.py">balanca_illes.py</a> (les illes) i <a href="https://github.com/pautorrex/deficit_fiscal_balears/blob/main/scripts/validate.py">validate.py</a>, que comprova que les sumes quadrin, que les xifres copiades de les fonts coincideixin amb les publicades i que els fitxers originals siguin els del manifest. Executats sobre una còpia neta del repositori, donen exactament les dades d'aquesta pàgina. Les instruccions són al <a href="https://github.com/pautorrex/deficit_fiscal_balears#com-reproduir-ho">README</a>.</li>
+  <li><strong>La metodologia completa</strong>, amb les fórmules, els criteris de repartiment i les proves de sensibilitat, és a <a id="link-metod" href="https://github.com/pautorrex/deficit_fiscal_balears/blob/main/METODOLOGIA.md">METODOLOGIA.md</a> (balances amb l'Estat) i a <a href="https://github.com/pautorrex/deficit_fiscal_balears/blob/main/BALANCA_ENTRE_ILLES.md">BALANCA_ENTRE_ILLES.md</a> (balances de cada illa).</li>
+  <li><strong>Si hi trobau un error</strong> o una dada que no quadra, es pot comunicar obrint una <a href="https://github.com/pautorrex/deficit_fiscal_balears/issues">incidència</a> al repositori.</li>
+</ul>
 
 
 <h2 id="fonts" style="margin-top:2.6rem">Fonts</h2>
