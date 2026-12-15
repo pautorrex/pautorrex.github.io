@@ -81,6 +81,8 @@
   td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;}
   tr.petit td{color:var(--muted);}
 
+  p.avis{font-family:var(--sans);font-size:.92rem;line-height:1.55;color:var(--ink2);background:#f5f3ee;border-left:3px solid var(--ink);padding:.8rem 1rem;margin:1.2rem 0 1.4rem;}
+  p.avis b{color:var(--ink);}
   p.nota{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--muted);margin-top:1.1rem;}
   ul.que-illes.nota{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--muted);margin:.4rem 0 0;padding-left:1.2rem;}
   ul.que-illes li{margin:.15rem 0;}
