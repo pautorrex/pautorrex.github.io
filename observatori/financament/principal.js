@@ -340,8 +340,8 @@
 
   // ---------------------------------------------------------------- càrrega
   var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  Promise.all([fetch(DADES + "saldos.json?v=13").then(function (r) { return r.json(); }), fonts,
-    fetch(DADES + "variant_iva_turistes.json?v=12").then(function (r) { return r.json(); }).catch(function () { return { anys: {} }; })
+  Promise.all([fetch(DADES + "saldos.json?v=14").then(function (r) { return r.json(); }), fonts,
+    fetch(DADES + "variant_iva_turistes.json?v=13").then(function (r) { return r.json(); }).catch(function () { return { anys: {} }; })
   ]).then(function (res) {
     var raw = res[0];
     if (raw.preus) { BASE = raw.preus.base; FACT = raw.preus.factor; }

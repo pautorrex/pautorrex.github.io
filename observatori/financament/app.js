@@ -812,7 +812,7 @@ function renderAdv() {
 }
 
 async function init() {
-  const res = await fetch(DADES + "saldos.json?v=13");
+  const res = await fetch(DADES + "saldos.json?v=14");
   const raw = await res.json();
   if (raw.preus) PREUS = { base: raw.preus.base, factor: raw.preus.factor };
   DB = { series: raw.series, territoris: raw.territoris, files: raw.files.map((r) => Object.fromEntries(raw.columnes.map((c, i) => [c, r[i]]))) };
